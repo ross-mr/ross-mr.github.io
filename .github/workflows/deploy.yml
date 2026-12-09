@@ -36,6 +36,7 @@ jobs:
         if: steps.sync.outputs.publish == 'true'
         with:
           node-version: '24'
+          package-manager-cache: false
       - uses: pnpm/action-setup@v4
         if: steps.sync.outputs.publish == 'true'
       - name: Configure GitHub Pages
