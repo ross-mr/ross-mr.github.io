@@ -1,0 +1,22 @@
+---
+import AttemptIllustration from './AttemptIllustration.astro';
+import StageExplorer from './StageExplorer.astro';
+
+const steps = [
+  { label: 'Observe', caption: 'The mug slips during a lift. The robot also detects moisture on the tray.' },
+  { label: 'Store', caption: 'The robot saves the damp tray, the grasp, and the slip as one event. The cause is still unknown.' },
+  { label: 'Recall', caption: 'When it sees another damp tray, the robot retrieves the event and checks its grasp before lifting.' },
+] as const;
+---
+<section class="memory-explorer" aria-labelledby="memory-explorer-title">
+  <h2 id="memory-explorer-title">From a slip to a memory</h2>
+  <StageExplorer id="thesis-robot-memory" title="Choose a stage" steps={steps} sideBySide>
+    <AttemptIllustration slot="first" pose="slip" />
+    <AttemptIllustration slot="second" pose="store" />
+    <AttemptIllustration slot="third" pose="check" />
+  </StageExplorer>
+</section>
+<style>
+  .memory-explorer { border-block: 1px solid var(--line); padding-block: 1rem; }
+  h2 { font-size: clamp(1.4rem, 3vw, 2.15rem); margin-bottom: .85rem; }
+</style>

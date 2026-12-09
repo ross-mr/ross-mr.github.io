@@ -1,0 +1,38 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHeading from '../components/PageHeading.astro';
+import CopyIcon from '../components/CopyIcon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ResourceLinks from '../components/ResourceLinks.astro';
+import { getProfile, pathTo } from '../site';
+const { data } = await getProfile();
+---
+<Site title="CV & Contact" description="Academic CV and contact information for Miranda Martínez.">
+  <div class="shell interior">
+    <PageHeading title="CV & Contact" lead="Academic CV, institutional email and professional profiles." />
+    <div class="detail-grid">
+      {data.cv && <section class="box">
+        <h2>Curriculum vitae</h2>
+        <a class="button primary" href={pathTo(data.cv)} download>Download CV (PDF)</a>
+      </section>}
+      <section class="box">
+        <h2>Get in touch</h2>
+        <div class="email-actions">
+          <a id="contact-email" href={`mailto:${data.email}`}>{data.email}</a>
+          <CopyIcon target="contact-email" label="Copy email address" />
+        </div>
+        <p><a href={data.affiliationUrl}>{data.affiliation}</a><br />{data.city}, Spain</p>
+        <h3 class="profile-heading">Profiles</h3>
+        <ResourceLinks links={data.alphaxiv ? [...data.profiles, { label: 'alphaXiv', url: data.alphaxiv }] : data.profiles} />
+        <ContactForm email={data.email} endpoint={data.contactEndpoint} />
+      </section>
+    </div>
+  </div>
+</Site>
+
+<style>
+  .email-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; }
+  .email-actions a { overflow-wrap: anywhere; }
+  .profile-heading { font-size: 1.15rem; }
+  .profile-heading + :global(.resource-links) { margin-top: .5rem; }
+</style>

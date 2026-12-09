@@ -1,0 +1,81 @@
+---
+import { pathTo } from '../site';
+
+interface Props { question: string; }
+const { question } = Astro.props;
+const prompts = [
+  {
+    label: 'Remember an experience',
+    title: 'What should a robot remember after it finishes a task?',
+    description: 'A robot could use a past success or failure to make sense of what happens the next time it faces a similar task.',
+    linkLabel: 'Explore my PhD research',
+    path: 'research/robot-memory/',
+  },
+  {
+    label: 'Represent what it knows',
+    title: 'How can a system turn a sentence into knowledge it can check?',
+    description: 'A knowledge graph makes relationships explicit so they can be checked and reused.',
+    linkLabel: 'Try the MAVer-KG walkthrough',
+    path: 'publications/maver-kg/#maver-kg-demo',
+  },
+  {
+    label: 'Predict what comes next',
+    title: 'Can an agent use a model of its world to anticipate change?',
+    description: 'World models give agents a way to predict possible outcomes before acting.',
+    linkLabel: 'Browse papers on world models',
+    path: 'favorite-papers/?topic=World+models',
+  },
+];
+---
+<section class="question-board" aria-labelledby="question-board-title">
+  <header>
+    <h2 id="question-board-title">Explore a research question</h2>
+    <p>{question}</p>
+  </header>
+  <div class="prompts">
+    {prompts.map((prompt, index) => <details name="homepage-research-question" open={index === 0}>
+      <summary>{prompt.label}</summary>
+      <div class="prompt-answer answer-reveal">
+        <h3>{prompt.title}</h3>
+        <p>{prompt.description}</p>
+        <a class="text-link" href={pathTo(prompt.path)}>{prompt.linkLabel}</a>
+      </div>
+    </details>)}
+  </div>
+</section>
+
+<style>
+  .question-board {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(1.25rem, 5vw, 4rem);
+    padding-block: clamp(1.2rem, 3vw, 2.3rem);
+    border-block: 1px solid var(--line);
+  }
+  header h2 { font-size: clamp(1.85rem, 4vw, 3.25rem); }
+  header p {
+    margin-top: .8rem;
+    color: var(--accent);
+    font: italic clamp(1.38rem, 2.5vw, 2.05rem)/1.14 var(--serif);
+  }
+  .prompts { display: grid; align-content: start; gap: .45rem; }
+  details {
+    border-bottom: 1px solid var(--line);
+    transition: border-color var(--motion-time);
+  }
+  summary {
+    padding: .6rem .85rem;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--heading);
+    font-weight: 650;
+  }
+  summary::marker { color: var(--accent); }
+  details[open] summary { color: var(--accent); }
+  .prompt-answer { padding: .2rem .85rem 1rem; }
+  .prompt-answer h3 { font-size: clamp(1.16rem, 2vw, 1.5rem); }
+  .prompt-answer p { color: var(--muted); margin-block: .45rem .6rem; }
+  @media (max-width: 760px) {
+    .question-board { grid-template-columns: 1fr; }
+  }
+</style>

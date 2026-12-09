@@ -1,0 +1,179 @@
+---
+const stages = [
+  { title: 'Extract', action: 'Verify candidates', summary: 'The extractor proposes a triple. The normalizer maps “is equipped with” to hasPart.' },
+  { title: 'Verify', action: 'Infer a relationship', summary: 'The commonsense verifier accepts the wheels relationship and rejects the fruit candidate.' },
+  { title: 'Infer', action: 'Match and update', summary: 'The reasoner proposes a category for Car. The inferred triple goes through the verifier too.' },
+  { title: 'Update', action: 'Start over', summary: 'The matcher checks which verified triples already exist. The curator and updater prepare and add the new entries.' },
+] as const;
+const triples = [
+  { relation: 'hasPart', object: 'Wheels' },
+  { relation: 'isA', object: 'Fruit' },
+  { relation: 'isA', object: 'Vehicle' },
+] as const;
+---
+<maver-walkthrough class="walkthrough" aria-labelledby="maver-walkthrough-title">
+  <h2 id="maver-walkthrough-title">From a sentence to a graph</h2>
+  <p class="intro-text">Step through the paper’s car example and see which relationships reach the graph.</p>
+  <div class="source"><span>Source sentence</span><blockquote>“Car is equipped with wheels.”</blockquote></div>
+
+  <div class="stages" role="group" aria-label="Pipeline stages" data-stages hidden>
+    {stages.map(({ title }, index) => <button type="button" data-stage={index} aria-pressed={index === 0}>{title}</button>)}
+  </div>
+
+  <div class="workspace">
+    <div class="candidates">
+      <h3>Candidate triples</h3>
+      <p class="stage-summary" data-summary>{stages[0].summary}</p>
+      <ul class="ledger">
+        {triples.map(({ relation, object }, index) => <li data-candidate={index} hidden={index !== 0}>
+          <div class="triple"><span>Car</span><code>{relation}</code><span>{object}</span></div>
+          <span class="verdict" data-verdict>{index === 0 ? 'Normalized' : ''}</span>
+        </li>)}
+      </ul>
+    </div>
+
+    <div class="graph">
+      <h3>Stored graph</h3>
+      <label data-seed-control hidden><input type="checkbox" data-seed checked /> Start with Car classified as Vehicle</label>
+      <div class="graph-board" role="group" aria-label="Relationships stored in the graph">
+        <span class="graph-node graph-root">Car</span>
+        <div class="graph-edges">
+          <div class="graph-edge" data-vehicle><code><span>isA</span></code><span class="graph-node">Vehicle</span></div>
+          <div class="graph-edge" data-wheels hidden><code><span>hasPart</span></code><span class="graph-node">Wheels</span></div>
+          <p data-empty hidden>Car has no stored relationships yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-controls" data-footer hidden>
+    <button class="button primary" type="button" data-next>{stages[0].action}</button>
+    <p data-status role="status"></p>
+  </div>
+  <p class="walkthrough-note">Illustrated walkthrough using preset triples from the architecture figure. The starting-graph toggle lets you compare the same inference with and without a duplicate.</p>
+  {stages.map(({ action, summary }, index) => <template data-copy={index} data-action={action}>{summary}</template>)}
+</maver-walkthrough>
+
+<style>
+  .walkthrough { display: block; padding: clamp(1rem, 3.5vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+  h2 { font-size: clamp(1.55rem, 3.5vw, 2.5rem); }
+  h3 { font-size: 1.15rem; }
+  .intro-text, .stage-summary, .walkthrough-note { color: var(--muted); }
+  .intro-text { margin-top: .35rem; }
+  .source { margin-block: 1rem; padding: .65rem .85rem; border-inline-start: 3px solid var(--accent); background: var(--band); }
+  .source span { font-size: .79rem; color: var(--muted); }
+  blockquote { margin: .1rem 0 0; font-size: 1.02rem; }
+  .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; padding: .25rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--band); margin-bottom: .85rem; }
+  .stages button { min-height: 44px; padding: .15rem; border: 1px solid transparent; border-radius: .4rem; background: transparent; color: var(--heading); font: 650 .85rem/1.2 var(--sans); cursor: pointer; }
+  .stages button[aria-pressed="true"] { border-color: var(--line); background: var(--surface); color: var(--accent); }
+  .workspace { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: .75rem; }
+  .workspace > div { border: 1px solid var(--line); border-radius: .75rem; padding: .9rem; }
+  .stage-summary { margin: .4rem 0 .65rem; font-size: .91rem; }
+  .ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .ledger li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .65rem; border: 1px solid var(--line); border-radius: .4rem; padding: .3rem .55rem; }
+  .triple { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; font-size: .86rem; }
+  code { color: var(--accent); font-size: .8rem; }
+  .verdict { color: var(--muted); font-size: .77rem; }
+  [data-state="accepted"] .verdict, [data-state="added"] .verdict { color: var(--accent); font-weight: 650; }
+  [data-state="rejected"] .verdict { color: light-dark(#93412a, #ffc0a1); font-weight: 650; }
+  .graph label { display: flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .82rem; cursor: pointer; }
+  input { flex: none; accent-color: var(--action); }
+  .graph-board {
+    --node-size: clamp(3.2rem, 19cqi, 4.65rem);
+    --root-gap: .72rem;
+    container-type: inline-size;
+    min-height: 10rem; display: grid; grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--root-gap); align-items: center; padding: .8rem;
+    background: radial-gradient(circle, color-mix(in srgb, var(--teal) 25%, transparent) 1px, transparent 1px) var(--band) 0 0 / 16px 16px;
+    border-radius: .55rem;
+  }
+  .graph-node {
+    width: var(--node-size); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+    color: var(--heading); background: var(--surface); border: 1px solid var(--teal);
+    font-size: clamp(.72rem, 3cqi, .9rem); font-weight: 650;
+  }
+  .graph-root { position: relative; color: var(--on-button); background: var(--action); border-color: var(--action); }
+  .graph-board:has(.graph-edge:not([hidden])) .graph-root::after {
+    content: ''; position: absolute; left: 100%; top: 50%; width: calc(var(--root-gap) + 1px); border-top: 1px solid var(--teal);
+  }
+  .graph-edges { position: relative; display: grid; gap: .55rem; }
+  .graph-edges:has(.graph-edge:not([hidden]) + .graph-edge:not([hidden]))::before {
+    content: ''; position: absolute; inset: calc(var(--node-size) / 2) auto calc(var(--node-size) / 2) 0;
+    border-left: 1px solid var(--teal);
+  }
+  .graph-edges p { font-size: .83rem; color: var(--muted); }
+  .graph-edge { display: grid; grid-template-columns: minmax(0, 1fr) var(--node-size); align-items: center; }
+  .graph-edge code { position: relative; height: 0; border-top: 1px solid var(--teal); text-align: center; }
+  .graph-edge code span { position: absolute; width: 100%; left: 0; bottom: .28rem; font-size: clamp(.65rem, 2.8cqi, .8rem); }
+  .graph-edge code::after {
+    content: ''; position: absolute; right: 3px; top: -.24rem; width: .38rem; height: .38rem;
+    transform: rotate(45deg); border-top: 1px solid var(--teal); border-right: 1px solid var(--teal);
+  }
+  .graph-edge[data-new] { animation: answer-in var(--motion-time) var(--motion-ease); }
+  .graph-edge[data-new] .graph-node { border: 2px solid var(--accent); }
+  .footer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin-top: .85rem; }
+  .footer-controls button { cursor: pointer; border-radius: .4rem; }
+  .footer-controls p { font-size: .82rem; }
+  .walkthrough-note { margin-top: .7rem; font-size: .82rem; }
+  @media (max-width: 720px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  class MaverWalkthrough extends HTMLElement {
+    connectedCallback() {
+      const stages = this.querySelector<HTMLElement>('[data-stages]');
+      const footer = this.querySelector<HTMLElement>('[data-footer]');
+      const seedControl = this.querySelector<HTMLElement>('[data-seed-control]');
+      const seed = this.querySelector<HTMLInputElement>('[data-seed]');
+      const next = this.querySelector<HTMLButtonElement>('[data-next]');
+      const summary = this.querySelector<HTMLElement>('[data-summary]');
+      const status = this.querySelector<HTMLElement>('[data-status]');
+      const vehicle = this.querySelector<HTMLElement>('[data-vehicle]');
+      const wheels = this.querySelector<HTMLElement>('[data-wheels]');
+      const empty = this.querySelector<HTMLElement>('[data-empty]');
+      if (!stages?.hidden || !footer || !seedControl || !seed || !next || !summary || !status || !vehicle || !wheels || !empty) return;
+
+      let current = 0;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+      const candidates = [...this.querySelectorAll<HTMLElement>('[data-candidate]')];
+      const copy = [...this.querySelectorAll<HTMLTemplateElement>('[data-copy]')];
+      const render = (announce = true) => {
+        const updated = current === 3;
+        const outcomes = [
+          updated ? ['added', 'Added'] : current === 0 ? ['normalized', 'Normalized'] : ['accepted', 'Passed verifier'],
+          ['rejected', 'Rejected by verifier'],
+          updated
+            ? seed.checked ? ['duplicate', 'Already stored'] : ['added', 'Added']
+            : ['accepted', 'Inferred · passed verifier'],
+        ];
+        candidates.forEach((row, index) => {
+          row.hidden = index > current;
+          row.dataset.state = outcomes[index][0];
+          const verdict = row.querySelector('[data-verdict]');
+          if (verdict) verdict.textContent = outcomes[index][1];
+        });
+        vehicle.hidden = !seed.checked && !updated;
+        vehicle.toggleAttribute('data-new', !seed.checked && updated);
+        wheels.hidden = !updated;
+        wheels.toggleAttribute('data-new', updated);
+        empty.hidden = seed.checked || updated;
+        summary.textContent = copy[current].content.textContent;
+        next.textContent = copy[current].dataset.action ?? '';
+        buttons.forEach((button, index) => { button.setAttribute('aria-pressed', String(index === current)); });
+        if (announce) {
+          status.textContent = updated
+            ? seed.checked ? 'One relationship added. One duplicate skipped.' : 'Two relationships added.'
+            : buttons[current].textContent + ' stage selected.';
+        }
+      };
+      buttons.forEach((button, index) => {
+        button.addEventListener('click', () => { current = index; render(); });
+      });
+      next.addEventListener('click', () => { current = (current + 1) % buttons.length; render(); });
+      seed.addEventListener('change', () => render());
+      stages.hidden = footer.hidden = seedControl.hidden = false;
+      render(false);
+    }
+  }
+  customElements.define('maver-walkthrough', MaverWalkthrough);
+</script>

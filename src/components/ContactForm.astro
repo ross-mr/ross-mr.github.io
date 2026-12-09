@@ -1,0 +1,58 @@
+---
+interface Props { email: string; endpoint?: string; }
+const { email, endpoint } = Astro.props;
+---
+<details class="contact-form">
+  <summary>Write a message <span>(or give me a music recommendation!)</span></summary>
+  <form method="post" action={endpoint} data-draft-recipient={endpoint ? undefined : email} hidden={!endpoint}>
+    <div class="contact-fields">
+      <label for="contact-name">Name</label>
+      <input id="contact-name" name="name" autocomplete="name" required maxlength="100" />
+      <label for="contact-reply">Your email</label>
+      <input id="contact-reply" type="email" name="email" autocomplete="email" required maxlength="254" />
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="5" required maxlength="2000"></textarea>
+    </div>
+    {!endpoint && <p class="muted">Opens a draft in your email app so you can send it yourself.</p>}
+    <button class="button primary" type="submit">{endpoint ? 'Send message' : 'Open email draft'}</button>
+  </form>
+  {!endpoint && <noscript><p>Use the email address above to get in touch.</p></noscript>}
+</details>
+
+<style>
+  summary { min-height: 44px; padding-block: .5rem; border-block-start: 1px solid var(--line); cursor: pointer; color: var(--heading); font-weight: 650; }
+  summary span { color: var(--muted); font-weight: 400; }
+  form { padding-block: .4rem; }
+  .contact-fields { display: grid; gap: .3rem; margin-bottom: .85rem; }
+  label { font-size: .92rem; font-weight: 620; }
+  input, textarea {
+    width: 100%;
+    margin-bottom: .45rem;
+    padding: .55rem .65rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+  }
+  input { min-height: 44px; }
+  textarea { resize: vertical; }
+  form p { margin-bottom: .7rem; font-size: .88rem; }
+  button { cursor: pointer; }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-draft-recipient]');
+  const recipient = form?.dataset.draftRecipient;
+  if (form && recipient) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const name = String(fields.get('name') ?? '').trim();
+      const email = String(fields.get('email') ?? '').trim();
+      const message = String(fields.get('message') ?? '').trim();
+      const subject = encodeURIComponent('Message from your academic website');
+      const body = encodeURIComponent(`Name: ${name}\r\nEmail: ${email}\r\n\r\n${message.replace(/\r?\n/g, '\r\n')}`);
+      location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+    form.hidden = false;
+  }
+</script>

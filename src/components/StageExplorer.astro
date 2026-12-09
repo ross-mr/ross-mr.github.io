@@ -1,0 +1,94 @@
+---
+interface Step { label: string; caption: string; }
+interface Props { id: string; title: string; steps: readonly [Step, Step, Step]; sideBySide?: boolean; }
+const { id, title, steps, sideBySide } = Astro.props;
+---
+<fieldset class:list={['stage-explorer', sideBySide && 'side-by-side']}>
+  <legend>{title}</legend>
+  <div class="stages">
+    {steps.map(({ label }, index) => <label>
+      <input type="radio" name={id} value={index} checked={index === 0} aria-describedby={`${id}-caption-${index}`} />
+      <span>{label}</span>
+    </label>)}
+  </div>
+  <figure class="explorer-panel" data-stage="0"><slot name="first" /><figcaption id={`${id}-caption-0`}>{steps[0].caption}</figcaption></figure>
+  <figure class="explorer-panel" data-stage="1"><slot name="second" /><figcaption id={`${id}-caption-1`}>{steps[1].caption}</figcaption></figure>
+  <figure class="explorer-panel" data-stage="2"><slot name="third" /><figcaption id={`${id}-caption-2`}>{steps[2].caption}</figcaption></figure>
+</fieldset>
+
+<style>
+  .stage-explorer {
+    min-inline-size: 0;
+    margin: 0;
+    padding: .85rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  legend {
+    padding-inline: 0 .55rem;
+    color: var(--accent);
+    font-size: .86rem;
+    font-weight: 650;
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+    margin-bottom: .85rem;
+  }
+  .stages label {
+    position: relative;
+    min-width: 0;
+  }
+  .stages input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .stages span {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .2rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--heading);
+    font-size: .88rem;
+    font-weight: 620;
+  }
+  .stages label:hover span {
+    border-color: var(--accent);
+  }
+  .stages input:checked + span {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+  }
+  .stages input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .explorer-panel { display: none; }
+  .stage-explorer:has(input[value="0"]:checked) [data-stage="0"],
+  .stage-explorer:has(input[value="1"]:checked) [data-stage="1"],
+  .stage-explorer:has(input[value="2"]:checked) [data-stage="2"] {
+    display: block;
+  }
+  figcaption {
+    padding-block: .65rem .1rem;
+    color: var(--muted);
+    font-size: .93rem;
+  }
+  @media (min-width: 700px) {
+    .side-by-side:has(input[value="0"]:checked) [data-stage="0"],
+    .side-by-side:has(input[value="1"]:checked) [data-stage="1"],
+    .side-by-side:has(input[value="2"]:checked) [data-stage="2"] {
+      display: grid;
+      grid-template-columns: minmax(0, 27rem) minmax(0, 25rem);
+      align-items: center;
+      gap: 1.25rem;
+    }
+  }
+</style>

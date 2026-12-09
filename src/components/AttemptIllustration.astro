@@ -1,0 +1,7 @@
+---
+import RobotScene from './RobotScene.astro';
+
+interface Props { pose: 'slip' | 'store' | 'return' | 'check'; }
+const { pose } = Astro.props;
+---
+<RobotScene pose={pose} />

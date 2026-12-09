@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sync favorite papers
+        id: sync
+        env:
+          ALPHAXIV_API_KEY: ${{ secrets.ALPHAXIV_API_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ -n "$ALPHAXIV_API_KEY" ]; then
+            python3 scripts/sync-alphaxiv.py
+          elif [ "$EVENT_NAME" = "schedule" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        if: steps.sync.outputs.publish == 'true'
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        if: steps.sync.outputs.publish == 'true'
+      - name: Configure GitHub Pages
+        if: steps.sync.outputs.publish == 'true'
+        id: pages
+        uses: actions/configure-pages@v5
+      - run: pnpm install --frozen-lockfile
+        if: steps.sync.outputs.publish == 'true'
+      - run: pnpm build
+        if: steps.sync.outputs.publish == 'true'
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.sync.outputs.publish == 'true'
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

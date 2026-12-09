@@ -1,0 +1,221 @@
+---
+import { pathTo } from '../site';
+
+const episodes = [
+  {
+    id: 'voice',
+    label: 'Episode A',
+    summary: 'The arm pauses mid-reach.',
+    events: ['The robot starts bringing the tray closer.', 'Speech recognition logs “wait.”', 'The controller pauses the arm.'],
+    trigger: 'Speech recognition logs “wait.”',
+    check: 'ready',
+    feedback: 'The person says they’re ready. The robot resumes the handover.',
+    missing: 'The path is clear, but the person asked the robot to wait. It still needs their go-ahead.',
+  },
+  {
+    id: 'contact',
+    label: 'Episode B',
+    summary: 'The arm pauses near the table.',
+    events: ['The robot starts bringing the tray closer.', 'The force signal crosses the contact threshold.', 'The controller pauses the arm.'],
+    trigger: 'The force signal crosses the contact threshold.',
+    check: 'clear',
+    feedback: 'The tray is clear of the table. The robot resumes the handover.',
+    missing: 'The person is ready, but that tells the robot nothing about the tray’s clearance. It checks the path before resuming.',
+  },
+] as const;
+---
+<memory-challenge class="challenge" aria-labelledby="memory-challenge-title">
+  <h2 id="memory-challenge-title">When should the robot continue?</h2>
+  <p class="lead">An assistive robot pauses while offering a tray. Recall the episode and choose what it should check before continuing.</p>
+  <div class="challenge-grid" data-interaction hidden>
+    <div class="challenge-scene" data-scene data-episode="voice">
+      <div class="scene-art" aria-hidden="true">
+        <div class="arm"><i></i><b></b></div>
+        <div class="tray"><i></i></div>
+        <div class="desk"></div>
+        <div class="signal" data-signal>“Wait”</div>
+      </div>
+      <p class="scene-status" data-status role="status">Ready to replay</p>
+    </div>
+    <div class="record">
+      <div class="choices" role="group" aria-label="Choose an episode">
+        {episodes.map(({ id, label }, index) => <button type="button" class="button secondary" data-pick={id} aria-pressed={index === 0}>{label}</button>)}
+      </div>
+      {episodes.map(({ id, summary, events, trigger, check, feedback, missing }, index) => <section data-panel={id} data-relevant-check={check} hidden={index !== 0}>
+        <h3>{summary}</h3>
+        <ol aria-label="Robot’s event log" data-log hidden>
+          {events.map((event) => <li data-trigger={event === trigger ? '' : undefined}>{event}</li>)}
+        </ol>
+        <div class="checks" data-checks hidden>
+          <p>What should the robot check now?</p>
+          <button type="button" class="button secondary" data-check="ready">Check if the person is ready</button>
+          <button type="button" class="button secondary" data-check="clear">Check if the tray path is clear</button>
+        </div>
+        <p class="answer" data-answer role="status"></p>
+        <template data-feedback>{feedback}</template>
+        <template data-missing>{missing}</template>
+      </section>)}
+      <div class="actions">
+        <button type="button" class="button secondary" data-replay>Replay</button>
+        <button type="button" class="button primary" data-recall>Recall episode</button>
+      </div>
+    </div>
+  </div>
+  <a class="text-link thesis-link" href={pathTo('research/robot-memory/#robot-memory-demo')}>Explore the handover demo</a>
+</memory-challenge>
+
+<style>
+  .challenge { display: block; padding: clamp(1rem, 3.5vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+  h2 { font-size: clamp(1.55rem, 3.5vw, 2.5rem); }
+  .lead { color: var(--muted); margin: .4rem 0 1rem; }
+  .challenge-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(.85rem, 3vw, 1.4rem); }
+  .challenge-scene { overflow: hidden; border-radius: .75rem; background: #102928; color: #e8faf5; }
+  .scene-art {
+    position: relative; overflow: hidden; isolation: isolate; min-height: 165px; aspect-ratio: 1.95;
+    background: radial-gradient(ellipse at 63% 45%, #52877764, transparent 75%),
+      linear-gradient(#d5fffa0d 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, #d5fffa0d 1px, transparent 1px) 0 0 / 24px 24px, #153331;
+  }
+  .arm { position: absolute; z-index: 1; left: -9%; top: 54%; width: 63%; height: 13%; border: 1px solid #76a99b; border-radius: 0 1rem 1rem 0; background: linear-gradient(#b0d7cb, #48736b 70%); }
+  .arm i { position: absolute; left: 70%; top: 50%; width: 11%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #8cc0ae; transform: translateY(-50%); background: #416d65; }
+  .arm b { position: absolute; left: 94%; top: 15%; width: 19%; height: 58%; border-radius: .2rem; background: #91b9ae; }
+  .tray { position: absolute; z-index: 2; left: 44%; top: 52%; width: 29%; height: 7%; border: 1px solid #a9ddd0; border-radius: .1rem .1rem .4rem .4rem; background: #639d8b; }
+  .tray i { position: absolute; right: 20%; bottom: 100%; width: 28%; height: 230%; border: 1px solid #6fc1ce; border-radius: .25rem .25rem .45rem .45rem; background: linear-gradient(100deg, #83d2d7, #c0f1ee 40%, #5796a0); }
+  .desk { position: absolute; right: -2%; top: 59%; width: 19%; height: 10%; border: 1px solid #9a8161; border-radius: .2rem 0 0 .2rem; background: linear-gradient(#937b60, #614c36); }
+  .desk::after { content: ''; position: absolute; left: 27%; top: 100%; width: 14%; height: 400%; background: #775f45; }
+  .signal { position: absolute; top: 13%; right: 8%; padding: .18rem .55rem; border: 1px solid #639888; border-radius: 999px; background: #0c2623; font-size: .75rem; opacity: 0; transition: opacity var(--motion-time); }
+  [data-state="paused"] .signal { opacity: 1; }
+  .arm, .tray { transform: translateX(0); }
+  [data-state="moving"] .arm, [data-state="moving"] .tray { transform: translateX(14%); transition: transform 850ms var(--motion-ease); }
+  [data-state="moving"] .arm { transform: translateX(6.45%); }
+  [data-episode="contact"][data-state="moving"] .tray { transform: translateX(35%); }
+  [data-episode="contact"][data-state="moving"] .arm { transform: translateX(16.1%); }
+  [data-state="paused"] .tray { transform: translateX(14%); }
+  [data-state="paused"] .arm { transform: translateX(6.45%); }
+  [data-episode="contact"][data-state="paused"] .tray { transform: translateX(35%); }
+  [data-episode="contact"][data-state="paused"] .arm { transform: translateX(16.1%); }
+  [data-state="resumed"] .tray { transform: translate(42%, -135%); transition: transform 650ms var(--motion-ease); }
+  [data-state="resumed"] .arm { transform: translate(19.3%, -73%); transition: transform 650ms var(--motion-ease); }
+  .scene-status { padding: .55rem .75rem; border-top: 1px solid #426b61; font-size: .8rem; font-weight: 650; }
+  .record { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); }
+  .choices { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .65rem; }
+  .choices button, .actions button { min-height: 44px; padding: .4rem .7rem; cursor: pointer; border-radius: .4rem; }
+  .choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--band); color: var(--accent); }
+  h3 { font-size: 1.07rem; }
+  ol { margin: .5rem 0 0; padding-left: 1.3rem; }
+  li { color: var(--muted); font-size: .87rem; }
+  li[data-trigger] { color: var(--accent); font-weight: 650; }
+  .answer:not(:empty) { margin-top: .55rem; padding: .45rem .65rem; border-inline-start: 2px solid var(--accent); background: var(--band); font-size: .9rem; }
+  .checks { margin-top: .55rem; }
+  .checks p { color: var(--muted); font-size: .9rem; margin-bottom: .28rem; }
+  .checks button { min-height: 44px; margin: .15rem .2rem .15rem 0; padding: .3rem .55rem; border-radius: .4rem; cursor: pointer; }
+  .checks button[aria-pressed="true"] { border-color: var(--accent); background: var(--band); }
+  .actions { margin-top: .65rem; }
+  .thesis-link { display: inline-block; margin-top: .75rem; }
+  @media (max-width: 720px) { .challenge-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  class MemoryChallenge extends HTMLElement {
+    private frame = 0;
+    private timer = 0;
+
+    connectedCallback() {
+      const interaction = this.querySelector<HTMLElement>('[data-interaction]');
+      const scene = this.querySelector<HTMLElement>('[data-scene]');
+      const signal = this.querySelector<HTMLElement>('[data-signal]');
+      const status = this.querySelector<HTMLElement>('[data-status]');
+      const replay = this.querySelector<HTMLButtonElement>('[data-replay]');
+      const recall = this.querySelector<HTMLButtonElement>('[data-recall]');
+      if (!interaction?.hidden || !scene || !signal || !status || !replay || !recall) return;
+      const choices = [...this.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+      const panels = [...this.querySelectorAll<HTMLElement>('[data-panel]')];
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      replay.textContent = reducedMotion.matches ? 'Show stop' : 'Replay';
+      reducedMotion.addEventListener('change', () => {
+        replay.textContent = reducedMotion.matches ? 'Show stop' : 'Replay';
+      });
+
+      const stopPlayback = () => {
+        cancelAnimationFrame(this.frame);
+        window.clearTimeout(this.timer);
+        delete scene.dataset.state;
+      };
+      const showStopped = () => {
+        scene.dataset.state = 'paused';
+        status.textContent = 'Robot pauses';
+      };
+
+      const resetEvidence = (panel: HTMLElement) => {
+        panel.querySelector<HTMLElement>('[data-log]')?.setAttribute('hidden', '');
+        panel.querySelector<HTMLElement>('[data-checks]')?.setAttribute('hidden', '');
+        const answer = panel.querySelector<HTMLElement>('[data-answer]');
+        if (answer) answer.textContent = '';
+        for (const check of panel.querySelectorAll('[data-check]')) check.setAttribute('aria-pressed', 'false');
+      };
+      for (const choice of choices) {
+        choice.addEventListener('click', () => {
+          stopPlayback();
+          scene.dataset.episode = choice.dataset.pick;
+          signal.textContent = choice.dataset.pick === 'contact' ? 'Contact detected' : '“Wait”';
+          status.textContent = 'Ready to replay';
+          for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
+          for (const panel of panels) {
+            panel.hidden = panel.dataset.panel !== choice.dataset.pick;
+            resetEvidence(panel);
+          }
+        });
+      }
+      replay.addEventListener('click', () => {
+        stopPlayback();
+        for (const panel of panels) resetEvidence(panel);
+        if (reducedMotion.matches) {
+          showStopped();
+          return;
+        }
+        status.textContent = 'Robot offers the tray';
+        this.frame = requestAnimationFrame(() => {
+          this.frame = requestAnimationFrame(() => {
+            scene.dataset.state = 'moving';
+            this.timer = window.setTimeout(showStopped, 850);
+          });
+        });
+      });
+      recall.addEventListener('click', () => {
+        stopPlayback();
+        showStopped();
+        const panel = panels.find((item) => item.dataset.panel === scene.dataset.episode);
+        if (!panel) return;
+        resetEvidence(panel);
+        panel.querySelector('[data-log]')?.removeAttribute('hidden');
+        panel.querySelector('[data-checks]')?.removeAttribute('hidden');
+      });
+      for (const panel of panels) {
+        const checks = [...panel.querySelectorAll<HTMLButtonElement>('[data-check]')];
+        const answer = panel.querySelector<HTMLElement>('[data-answer]');
+        for (const check of checks) {
+          check.setAttribute('aria-pressed', 'false');
+          check.addEventListener('click', () => {
+            const relevant = check.dataset.check === panel.dataset.relevantCheck;
+            const template = panel.querySelector<HTMLTemplateElement>(relevant ? '[data-feedback]' : '[data-missing]');
+            for (const option of checks) option.setAttribute('aria-pressed', String(check === option));
+            if (answer && template) answer.textContent = template.content.textContent?.trim() ?? '';
+            if (relevant) {
+              scene.dataset.state = 'resumed';
+              status.textContent = 'Robot resumes';
+            } else {
+              showStopped();
+            }
+          });
+        }
+      }
+      interaction.hidden = false;
+    }
+
+    disconnectedCallback() {
+      cancelAnimationFrame(this.frame);
+      window.clearTimeout(this.timer);
+    }
+  }
+  customElements.define('memory-challenge', MemoryChallenge);
+</script>

@@ -1,0 +1,194 @@
+---
+import { pathTo } from '../site';
+import { interests } from '../visitor-memory';
+---
+<visitor-graph class="visitor-graph" aria-labelledby="visitor-graph-title">
+  <h2 id="visitor-graph-title">What can this website remember?</h2>
+  <p class="intro-text">Pick a topic to build a knowledge graph. See how the site uses one connection to suggest what to explore next.</p>
+  <div class="graph-demo" data-controls hidden>
+    <div class="graph-controls">
+      <fieldset>
+        <legend>Pick a topic</legend>
+        {interests.map(({ id, label }) => <button type="button" class="topic" data-topic={id} aria-pressed="false">{label}</button>)}
+      </fieldset>
+      <label class="save-setting"><input type="checkbox" data-save /> Remember me on this browser</label>
+      <p class="storage-info">When enabled, this demo remembers your topic and visits to Research, Publications, and Favorite papers on this site.</p>
+      <button class="clear" type="button" data-clear hidden>Clear graph</button>
+    </div>
+    <div class="graph-results">
+      <div class="map" role="group" aria-label="Your knowledge graph">
+        <div class="origin">You</div>
+        <p class="empty" data-empty>Choose a topic to add a connection.</p>
+        <ul class="edges" data-edges hidden></ul>
+      </div>
+      <div class="next" data-next hidden>
+        <p data-reason></p>
+        {interests.map(({ id, path, link }) => <a class="text-link" href={pathTo(path)} data-recommendation={id} hidden>{link}</a>)}
+      </div>
+      <p class="feedback" data-feedback role="status"></p>
+    </div>
+  </div>
+  <noscript><p>JavaScript enables the interactive graph.</p></noscript>
+</visitor-graph>
+
+<style>
+  .visitor-graph { display: block; padding: clamp(1rem, 3.5vw, 2rem); background: var(--surface); border: 1px solid var(--line); }
+  h2 { font-size: clamp(1.55rem, 3.5vw, 2.5rem); }
+  .intro-text { color: var(--muted); margin-block: .45rem 1.15rem; }
+  .graph-demo { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(1rem, 4vw, 2.5rem); }
+  fieldset { border: 0; margin: 0 0 .85rem; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  legend { color: var(--heading); font-weight: 650; padding: 0 0 .35rem; }
+  button { cursor: pointer; min-height: 44px; font: 600 .88rem/1.3 var(--sans); }
+  .topic { border: 1px solid var(--line); border-radius: 999px; padding: .35rem .7rem; background: var(--paper); color: var(--heading); }
+  .topic:hover { border-color: var(--accent); }
+  .topic[aria-pressed="true"], .origin { color: var(--on-button); background: var(--action); border-color: var(--action); }
+  .save-setting { min-height: 44px; display: flex; gap: .55rem; align-items: center; cursor: pointer; }
+  input { accent-color: var(--action); width: 1.05rem; height: 1.05rem; margin: 0; flex: none; }
+  .storage-info, .feedback { font-size: .85rem; color: var(--muted); }
+  .clear { padding: .3rem 0; color: var(--accent); background: none; border: 0; text-decoration: underline; }
+  .map {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(.55rem, 2vw, 1.3rem);
+    padding: clamp(.75rem, 3vw, 1.5rem); min-height: 8rem; border: 1px solid var(--line); border-radius: .75rem;
+    background: radial-gradient(circle, color-mix(in srgb, var(--teal) 23%, transparent) 1px, transparent 1px) var(--band) 0 0 / 16px 16px;
+  }
+  .origin { border-radius: 999px; display: grid; place-items: center; padding: .55rem .8rem; font-weight: 650; }
+  .empty { color: var(--muted); font-size: .9rem; }
+  .edges { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  :global(.visitor-graph .edge) {
+    display: grid; grid-template-columns: minmax(3.2rem, .7fr) minmax(0, 1.3fr); gap: .35rem; align-items: center;
+    animation: answer-in var(--motion-time) var(--motion-ease);
+  }
+  :global(.visitor-graph .relation) {
+    position: relative; padding-bottom: .15rem; border-bottom: 1px solid var(--teal); color: var(--muted);
+    font-size: .72rem; text-align: center;
+  }
+  :global(.visitor-graph .relation)::after {
+    content: ''; position: absolute; right: 0; bottom: -.24rem; width: .42rem; height: .42rem;
+    transform: rotate(45deg); border-top: 1px solid var(--teal); border-right: 1px solid var(--teal);
+  }
+  :global(.visitor-graph .destination) {
+    border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); color: var(--heading);
+    padding: .3rem .55rem; font-size: .85rem; font-weight: 620; overflow-wrap: anywhere;
+  }
+  .next { margin-top: .75rem; }
+  .next p { color: var(--muted); font-size: .88rem; }
+  .feedback:not(:empty) { margin-top: .4rem; }
+  @media (max-width: 720px) { .graph-demo { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  import { interests, sections, memoryKey, readMemory, recommend, startMemory, storeMemory } from '../visitor-memory';
+  class VisitorGraph extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>('[data-controls]');
+      const save = this.querySelector<HTMLInputElement>('[data-save]');
+      const clear = this.querySelector<HTMLButtonElement>('[data-clear]');
+      const edges = this.querySelector<HTMLElement>('[data-edges]');
+      const empty = this.querySelector<HTMLElement>('[data-empty]');
+      const next = this.querySelector<HTMLElement>('[data-next]');
+      const reason = this.querySelector<HTMLElement>('[data-reason]');
+      const feedback = this.querySelector<HTMLElement>('[data-feedback]');
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+      const links = this.querySelectorAll<HTMLElement>('[data-recommendation]');
+      if (!controls?.hidden || !save || !clear || !edges || !empty || !next || !reason || !feedback) return;
+
+      const stored = readMemory();
+      let memory = stored ?? startMemory();
+      save.checked = Boolean(stored);
+      controls.hidden = false;
+
+      const render = () => {
+        const chosen = interests.find(({ id }) => id === memory.interest);
+        const facts: [string, string][] = chosen ? [['chose', chosen.label]] : [];
+        for (const id of memory.visits) {
+          const section = sections.find((item) => item.id === id);
+          if (section) facts.push(['visited', section.label]);
+        }
+        edges.replaceChildren(...facts.map(([verb, object]) => {
+          const row = document.createElement('li');
+          row.className = 'edge';
+          const relation = document.createElement('span');
+          relation.className = 'relation';
+          relation.textContent = verb;
+          const destination = document.createElement('span');
+          destination.className = 'destination';
+          destination.textContent = object;
+          row.append(relation, destination);
+          return row;
+        }));
+        const suggestion = recommend(memory);
+        empty.hidden = Boolean(facts.length);
+        edges.hidden = !facts.length;
+        clear.hidden = !facts.length && !save.checked;
+        next.hidden = !suggestion;
+        reason.textContent = suggestion?.reason ?? '';
+        links.forEach((link) => { link.hidden = link.dataset.recommendation !== suggestion?.id; });
+        buttons.forEach((button) => { button.setAttribute('aria-pressed', String(button.dataset.topic === memory.interest)); });
+        return suggestion;
+      };
+
+      const forget = () => {
+        try {
+          localStorage.removeItem(memoryKey);
+          return true;
+        } catch {
+          feedback.textContent = 'This browser could not clear stored data.';
+          return false;
+        }
+      };
+      const persist = () => {
+        if (storeMemory(memory)) return true;
+        save.checked = false;
+        feedback.textContent = 'Browser storage is unavailable. You can still try the graph on this page.';
+        return false;
+      };
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          const topic = interests.find(({ id }) => id === button.dataset.topic);
+          if (!topic) return;
+          memory.interest = memory.interest === topic.id ? null : topic.id;
+          const suggestion = render();
+          if (!save.checked || persist()) {
+            feedback.textContent = suggestion ? 'Suggested next: ' + suggestion.link + '.' : '';
+          }
+        });
+      }
+      save.addEventListener('change', () => {
+        if (save.checked) {
+          if (persist()) feedback.textContent = 'This browser will remember your topic and qualifying page visits.';
+        } else if (forget()) {
+          memory = { ...memory, visits: [] };
+          feedback.textContent = 'Browser memory is off. Your topic is visible until you leave this page.';
+        } else {
+          save.checked = true;
+        }
+        render();
+      });
+      clear.addEventListener('click', () => {
+        if (!save.checked || forget()) {
+          memory = startMemory();
+          save.checked = false;
+          buttons[0]?.focus();
+          feedback.textContent = 'Graph cleared.';
+          render();
+        }
+      });
+      const restore = () => {
+        const latest = readMemory();
+        if (!latest && !save.checked) return;
+        memory = latest ?? startMemory();
+        save.checked = Boolean(latest);
+        feedback.textContent = '';
+        render();
+      };
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) restore();
+      });
+      window.addEventListener('storage', (event) => {
+        if (event.key === memoryKey || event.key === null) restore();
+      });
+      render();
+    }
+  }
+  customElements.define('visitor-graph', VisitorGraph);
+</script>

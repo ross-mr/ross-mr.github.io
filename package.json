@@ -1,0 +1,9 @@
+{
+  "name": "miranda-martinez-research",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": { "astro": "^6.0.0", "@fontsource-variable/instrument-sans": "^5.2.0", "@fontsource/instrument-serif": "^5.2.0" }
+}

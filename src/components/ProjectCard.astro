@@ -1,0 +1,30 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import LabArt from './LabArt.astro';
+import MemoryCover from './MemoryCover.astro';
+import { pathTo } from '../site';
+interface Props { entry: CollectionEntry<'research'>; }
+const { entry } = Astro.props;
+const { title, topic, summary, artwork, status, publication } = entry.data;
+const paper = publication && await getEntry(publication);
+const visiblePaper = paper && !paper.data.draft ? paper : undefined;
+const target = visiblePaper ? `publications/${visiblePaper.id}/` : `research/${entry.id}/`;
+---
+<article class="project-card">
+  <a href={pathTo(target)}>
+    {entry.data.walkthrough === 'robot-memory' ? <MemoryCover /> : <LabArt kind={artwork} />}
+    <div class="project-body">
+      <p class="eyebrow">{topic}</p>
+      <h3>{title}</h3>
+      <p>{summary}</p>
+      <div class="project-status card-status">
+        <span>{status}</span>
+        {visiblePaper?.data.status === 'Published' && <span class="published-badge">Published</span>}
+      </div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card-status { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .45rem .7rem; }
+</style>

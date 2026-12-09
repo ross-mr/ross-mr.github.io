@@ -1,0 +1,108 @@
+---
+interface Props {
+  state: 'extracted' | 'stated' | 'inferred' | 'rejected';
+}
+const { state } = Astro.props;
+const descriptions = {
+  extracted: 'Car hasPart Wheels is extracted and normalized from the source sentence.',
+  stated: 'Car hasPart Wheels is supported by the source sentence.',
+  inferred: 'Car isA Vehicle is plausible and already exists in the graph.',
+  rejected: 'Car isA Fruit is rejected by the commonsense verifier.',
+};
+
+---
+<div class="claim-graph" data-graph-state={state} role="img" aria-label={descriptions[state]}>
+  <div class="graph-track" aria-hidden="true">
+    <span class="node wheels">Wheels</span>
+    <span class="edge has-part"><span>hasPart</span></span>
+    <span class="node car">Car</span>
+    <span class="edge is-a"><span>isA</span></span>
+    <span class="node category">{state === 'rejected' ? 'Fruit' : 'Vehicle'}</span>
+    {state === 'inferred' && <span class="graph-status">Already in graph</span>}
+    {state === 'rejected' && <span class="graph-status">Rejected</span>}
+  </div>
+</div>
+
+<style>
+  .claim-graph {
+    --node-size: clamp(2.85rem, 12cqi, 4.2rem);
+    --graph-paper: var(--band);
+    --graph-quiet: var(--muted);
+    --graph-ink: var(--ink);
+    --graph-accent: var(--accent);
+    --graph-reject: light-dark(#92452c, #ffb38f);
+    container-type: inline-size;
+    background-color: var(--graph-paper);
+    background-image:
+      radial-gradient(circle, color-mix(in srgb, var(--teal) 16%, transparent) 1px, transparent 1px);
+    background-size: 15px 15px;
+    color: var(--graph-ink);
+    padding: .8rem clamp(.5rem, 3%, 1.15rem);
+    min-height: 8.6rem;
+    display: grid;
+    align-items: start;
+  }
+  .graph-track {
+    display: grid;
+    grid-template-columns: repeat(2, var(--node-size) minmax(0, 1fr)) var(--node-size);
+    align-items: center;
+    position: relative;
+    min-width: 0;
+  }
+  .node {
+    z-index: 1;
+    width: var(--node-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    border: 1px solid var(--graph-quiet);
+    background: var(--surface);
+    text-align: center;
+    font-size: clamp(.67rem, 2.85cqi, .87rem);
+    line-height: 1.1;
+    font-weight: 650;
+  }
+  .edge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2rem;
+    color: var(--graph-quiet);
+    font-size: clamp(.62rem, 2.55cqi, .82rem);
+  }
+  .edge span { align-self: start; color: var(--graph-ink); line-height: 1; }
+  .edge::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    inset-inline: 0;
+    border-top: 1px solid currentColor;
+  }
+  .edge::after {
+    content: '';
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    width: .32rem;
+    height: .32rem;
+    border-right: 1px solid currentColor;
+    border-top: 1px solid currentColor;
+    transform: translateY(-45%) rotate(45deg);
+  }
+  :is([data-graph-state="extracted"], [data-graph-state="stated"]) :is(.is-a, .category) { visibility: hidden; }
+  .has-part { color: var(--graph-accent); }
+  .has-part::after { right: auto; left: 2px; transform: translateY(-45%) rotate(-135deg); }
+  .car { border-color: var(--graph-accent); background: color-mix(in srgb, var(--accent) 15%, var(--surface)); }
+  [data-graph-state="stated"] .wheels { border-color: var(--graph-accent); }
+  [data-graph-state="inferred"] :is(.is-a, .category) { color: var(--graph-accent); border-color: var(--graph-accent); }
+  [data-graph-state="inferred"] .is-a::before, [data-graph-state="rejected"] .is-a::before { border-top-style: dashed; }
+  [data-graph-state="rejected"] :is(.is-a, .category, .graph-status) { color: var(--graph-reject); border-color: var(--graph-reject); }
+  .graph-status {
+    position: absolute;
+    top: calc(100% + .35rem);
+    right: 0;
+    color: var(--graph-accent);
+    font-size: .73rem;
+  }
+</style>

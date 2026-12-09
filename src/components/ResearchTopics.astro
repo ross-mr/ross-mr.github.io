@@ -1,0 +1,41 @@
+---
+interface Props { interests: { title: string; summary: string }[]; }
+const { interests } = Astro.props;
+---
+<div class="topic-console">
+  {interests.map(({ title, summary }, index) => <details name="research-topics" open={index === 0}>
+    <summary>{title}</summary>
+    <p>{summary}</p>
+  </details>)}
+</div>
+
+<style>
+  .topic-console {
+    max-width: 58rem;
+    display: grid;
+    gap: .55rem;
+  }
+  details {
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    padding: .95rem 3rem .95rem 1.1rem;
+    color: var(--heading);
+    font-size: 1.12rem;
+    font-weight: 630;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 1.1rem;
+    color: var(--accent);
+  }
+  details[open] { background: var(--band); }
+  details[open] summary::after { content: '−'; }
+  details p { padding: 0 1.1rem 1rem; color: var(--muted); }
+</style>

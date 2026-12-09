@@ -1,0 +1,72 @@
+---
+const episodes = [
+  'A red mug slips during a lift from a damp tray',
+  'A blue mug stays steady on the dry tray',
+  'A bowl moves safely on the dry tray',
+  'A plate stays steady on the dry tray',
+  'A cup moves safely on the dry tray',
+  'A bowl stays steady on the dry tray',
+];
+---
+<memory-budget class="budget" aria-labelledby="memory-budget-title">
+  <h2 id="memory-budget-title">What happens when memory fills up?</h2>
+  <p>Move the slider to see when the robot forgets the slip.</p>
+  <div class="budget-control" hidden>
+    <label for="episode-limit">Recent experiences to keep</label>
+    <output for="episode-limit">{episodes.length} of {episodes.length}</output>
+    <input id="episode-limit" type="range" min="1" max={episodes.length} value={episodes.length} />
+  </div>
+  <ol aria-label="Experiences in the order they happened">
+    {episodes.map((episode) => <li><span>{episode}</span><small data-episode-state hidden>Kept</small></li>)}
+  </ol>
+  <p class="budget-result" role="status" hidden></p>
+</memory-budget>
+
+<script>
+  class MemoryBudget extends HTMLElement {
+    connectedCallback() {
+      const control = this.querySelector<HTMLElement>('.budget-control');
+      const slider = this.querySelector<HTMLInputElement>('input');
+      const count = this.querySelector<HTMLOutputElement>('output');
+      const result = this.querySelector<HTMLElement>('.budget-result');
+      const states = [...this.querySelectorAll<HTMLElement>('[data-episode-state]')];
+      if (!control || !slider || !count || !result || !states.length || !control.hidden) return;
+      const update = () => {
+        const kept = slider.valueAsNumber;
+        const cutoff = states.length - kept;
+        count.value = `${kept} of ${states.length}`;
+        slider.setAttribute('aria-valuetext', count.value);
+        states.forEach((state, index) => {
+          state.textContent = index >= cutoff ? 'Kept' : 'Dropped';
+          state.closest('li')?.classList.toggle('dropped', index < cutoff);
+        });
+        result.textContent = cutoff === 0
+          ? 'Slip remembered. A damp tray can remind the robot to check its grasp.'
+          : 'Slip forgotten. A damp tray can no longer bring back that experience.';
+      };
+      control.hidden = false;
+      states.forEach((state) => { state.hidden = false; });
+      result.hidden = false;
+      slider.addEventListener('input', update);
+      update();
+    }
+  }
+  customElements.define('memory-budget', MemoryBudget);
+</script>
+
+<style>
+  .budget { display: block; padding: clamp(1.05rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); }
+  h2 { font-size: clamp(1.55rem, 3.5vw, 2.6rem); }
+  .budget > p { margin-top: .65rem; max-width: 64ch; }
+  .budget-control { margin-top: 1.15rem; display: grid; grid-template-columns: 1fr auto; gap: .3rem .6rem; }
+  .budget-control label, output { font-weight: 650; }
+  output { color: var(--accent); }
+  input { grid-column: 1 / -1; width: 100%; min-height: 36px; accent-color: var(--action); }
+  ol { padding-left: 1.45rem; margin-block: .9rem; }
+  li { border-top: 1px solid var(--line); padding-block: .42rem; }
+  li:first-child { font-weight: 620; }
+  li.dropped { color: var(--muted); }
+  li small { display: inline-block; margin-inline-start: .55rem; font-size: .79rem; color: var(--accent); }
+  li.dropped small { color: var(--muted); }
+  .budget-result { padding: .8rem 1rem; background: var(--band); border-inline-start: 3px solid var(--accent); }
+</style>

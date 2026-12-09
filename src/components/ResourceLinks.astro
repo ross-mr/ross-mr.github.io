@@ -1,0 +1,9 @@
+---
+interface Props { links: { label: string; url?: string }[]; }
+const { links } = Astro.props;
+---
+{links.length > 0 && <ul class="resource-links" aria-label="Resources">
+  {links.map(({ label, url }) => <li>
+    {url ? <a href={url}>{label}</a> : <span>{label} <small>· Unverified</small></span>}
+  </li>)}
+</ul>}

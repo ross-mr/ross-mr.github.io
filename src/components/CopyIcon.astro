@@ -1,0 +1,60 @@
+---
+interface Props { target: string; label: string; }
+const { target, label } = Astro.props;
+---
+<copy-icon data-target={target}>
+  <button type="button" aria-label={label} title={label} hidden><span aria-hidden="true"></span></button>
+  <span class="copy-status" role="status"></span>
+</copy-icon>
+
+<style>
+  copy-icon { display: inline-flex; align-items: center; gap: .3rem; max-width: 100%; }
+  button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: .25rem;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  button:hover { background: var(--band); }
+  button span { position: relative; width: 19px; height: 19px; }
+  button span::before, button span::after {
+    content: '';
+    position: absolute;
+    width: 11px;
+    height: 13px;
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+  }
+  button span::before { top: 0; left: 0; }
+  button span::after { top: 4px; left: 4px; background: var(--surface); }
+  button:hover span::after { background: var(--band); }
+  .copy-status { color: var(--muted); font-size: .83rem; }
+  .copy-status:empty { display: none; }
+</style>
+<script>
+  class CopyIcon extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      const status = this.querySelector('[role="status"]');
+      const target = document.getElementById(this.dataset.target ?? '');
+      if (!button?.hidden || !status || !target || !navigator.clipboard) return;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        status.textContent = '';
+        try {
+          await navigator.clipboard.writeText(target.textContent?.trim() ?? '');
+          status.textContent = 'Copied.';
+        } catch {
+          status.textContent = 'Select the text to copy it manually.';
+        }
+      });
+    }
+  }
+  customElements.define('copy-icon', CopyIcon);
+</script>

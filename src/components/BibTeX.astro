@@ -1,0 +1,33 @@
+---
+import CopyIcon from './CopyIcon.astro';
+
+interface Props { citation: string; }
+const { citation } = Astro.props;
+---
+<details class="bibtex">
+  <summary>BibTeX citation</summary>
+  <div class="bibtex-entry">
+    <CopyIcon target="bibtex-citation" label="Copy BibTeX" />
+    <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex-citation">{citation.trim()}</code></pre>
+  </div>
+</details>
+
+<style>
+  .bibtex {
+    border-block: 1px solid var(--line);
+    padding-block: .8rem;
+  }
+  summary { color: var(--heading); font-weight: 650; cursor: pointer; }
+  .bibtex-entry { display: grid; gap: .25rem; margin-top: .4rem; }
+  .bibtex-entry :global(copy-icon) { justify-self: end; }
+  pre {
+    margin: 0;
+    background: var(--band);
+    padding: clamp(.65rem, 2vw, 1.1rem);
+    color: var(--ink);
+    font: .82rem/1.53 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  code { font: inherit; }
+</style>

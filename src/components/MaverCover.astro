@@ -1,0 +1,75 @@
+<div class="maver-cover" role="img" aria-label="Example knowledge graph from MAVer-KG. A car has wheels and is a vehicle.">
+  <div class="cover-graph" aria-hidden="true">
+    <span class="node">Wheels</span>
+    <span class="edge to-left"><span>hasPart</span></span>
+    <span class="node center">Car</span>
+    <span class="edge to-right"><span>isA</span></span>
+    <span class="node">Vehicle</span>
+  </div>
+</div>
+
+<style>
+  .maver-cover {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.75;
+    min-height: 9.5rem;
+    padding-inline: clamp(.55rem, 3vw, 1.8rem);
+    container-type: inline-size;
+    color: var(--heading);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(circle, var(--line) 1px, transparent 1px) 50% 50% / 16px 16px,
+      var(--band);
+  }
+  .cover-graph {
+    --node: clamp(2.85rem, 14cqi, 4.65rem);
+    display: grid;
+    grid-template-columns: var(--node) minmax(0, 1fr) var(--node) minmax(0, .8fr) var(--node);
+    align-items: center;
+    width: min(100%, 24rem);
+  }
+  .node {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: var(--surface);
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    font-size: clamp(.74rem, 3.1cqi, 1rem);
+    font-weight: 650;
+  }
+  .node.center { background: var(--action); border-color: var(--action); color: var(--on-button); }
+  .edge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2.5rem;
+    color: var(--muted);
+  }
+  .edge span {
+    align-self: start;
+    color: var(--accent);
+    font: 650 clamp(.62rem, 2.8cqi, .81rem)/1 ui-monospace, Menlo, monospace;
+  }
+  .edge::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    border-top: 1px solid currentColor;
+  }
+  .edge::after {
+    content: '';
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    width: .32rem;
+    height: .32rem;
+    border-right: 1px solid currentColor;
+    border-top: 1px solid currentColor;
+    transform: translateY(-45%) rotate(45deg);
+  }
+  .to-left::after { right: auto; left: 2px; transform: translateY(-45%) rotate(-135deg); }
+</style>

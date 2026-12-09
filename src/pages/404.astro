@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { pathTo } from '../site';
+---
+<Site title="Page not found">
+  <div class="shell interior">
+    <PageHeading title="Page not found" lead="This page may have moved or been removed." />
+    <a class="button primary" href={pathTo()}>Return home</a>
+  </div>
+</Site>

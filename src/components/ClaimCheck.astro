@@ -1,0 +1,51 @@
+---
+import ClaimGraph from './ClaimGraph.astro';
+---
+<section class="claim-check" aria-labelledby="claim-check-title">
+  <h2 id="claim-check-title">Follow a claim to its source</h2>
+  <blockquote aria-label="Example source text">
+    <span class="source-a">Car is equipped with wheels.</span>
+    <span class="source-b">The starting graph already classifies Car as Vehicle.</span>
+  </blockquote>
+  <div class="claim-visual">
+    <div data-visual="direct"><ClaimGraph state="stated" /></div>
+    <div data-visual="inferred"><ClaimGraph state="inferred" /></div>
+    <div data-visual="rejected"><ClaimGraph state="rejected" /></div>
+  </div>
+  <div class="answers">
+    <details name="maver-claim-check" data-claim="direct" open>
+      <summary>Car → hasPart → Wheels</summary>
+      <p class="answer-reveal"><strong>Stated.</strong> The source sentence supports this relationship once the predicate is normalized.</p>
+    </details>
+    <details name="maver-claim-check" data-claim="inferred">
+      <summary>Car → isA → Vehicle</summary>
+      <p class="answer-reveal"><strong>Already known.</strong> The reasoner proposes this relationship and the matcher finds it already exists in the graph.</p>
+    </details>
+    <details name="maver-claim-check" data-claim="rejected">
+      <summary>Car → isA → Fruit</summary>
+      <p class="answer-reveal"><strong>Rejected.</strong> The commonsense check rejects the claim that a car is a fruit.</p>
+    </details>
+  </div>
+</section>
+<style>
+  .claim-check { padding-block: 1rem; border-block: 1px solid var(--line); }
+  h2 { font-size: clamp(1.3rem, 3vw, 2rem); }
+  blockquote { margin: .85rem 0; padding-inline-start: .7rem; border-inline-start: 2px solid var(--accent); }
+  blockquote span { display: inline; border-radius: .15rem; transition: background-color var(--motion-time), color var(--motion-time); }
+  .claim-check:has([data-claim="direct"][open]) .source-a,
+  .claim-check:has([data-claim="inferred"][open]) .source-b {
+    background: var(--action);
+    color: var(--on-button);
+  }
+  .claim-visual > div { display: none; }
+  .claim-check:not(:has(details[open])) [data-visual="direct"],
+  .claim-check:has([data-claim="direct"][open]) [data-visual="direct"],
+  .claim-check:has([data-claim="inferred"][open]) [data-visual="inferred"],
+  .claim-check:has([data-claim="rejected"][open]) [data-visual="rejected"] { display: block; }
+  .claim-visual { margin-bottom: .65rem; }
+  .answers { display: grid; gap: .45rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { padding: .6rem .8rem; cursor: pointer; min-height: 44px; font-weight: 620; }
+  summary::marker { color: var(--accent); }
+  details p { padding: 0 .8rem .75rem; }
+</style>

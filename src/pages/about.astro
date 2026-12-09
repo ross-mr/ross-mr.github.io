@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import ResearchJourney from '../components/ResearchJourney.astro';
+import ProfilePortrait from '../components/ProfilePortrait.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { getProfile } from '../site';
+const profile = await getProfile();
+const { data } = profile;
+const { Content } = await render(profile);
+---
+<Site title="About" description={data.introduction}>
+  <div class="shell interior">
+    <div class:list={['about-intro', data.portrait && 'detail-grid']}>
+      <PageHeading title="About" lead={data.introduction} />
+      {data.portrait && <ProfilePortrait name={data.name} portrait={data.portrait} variants={data.portraitVariants} class="about-portrait" sizes="(max-width: 388px) calc(100vw - 36px), (max-width: 680px) 352px, (max-width: 900px) calc(34vw - 22px), (max-width: 1148px) calc(34vw - 38px), 352px" />}
+    </div>
+    <div class="prose about-bio">
+      <Content />
+      {data.lab && <p>I’m part of the <a href={data.lab.url}>{data.lab.name}</a> at IRI.</p>}
+      {data.project && <p>I’m a {data.project.role} on the <a href={data.project.url}>{data.project.name} project</a>.</p>}
+    </div>
+    <section class="home-section" aria-labelledby="trajectory">
+      <div class="section-head"><h2 id="trajectory">Research & career timeline</h2></div>
+      <ResearchJourney milestones={data.journey} />
+    </section>
+  </div>
+</Site>
+
+<style>
+  .about-intro { align-items: center; gap: clamp(1.1rem, 3vw, 2.4rem); border-bottom: 1px solid var(--line); padding-bottom: 1.2rem; }
+  .about-intro :global(.page-heading) { border: 0; margin: 0; padding: 0; }
+  .about-intro :global(.profile-portrait) { border: 0; padding-bottom: 0; }
+  .about-bio { max-width: none; margin-top: 1.35rem; }
+  @media (min-width: 681px) {
+    .about-intro { grid-template-columns: minmax(0, 1fr) minmax(0, min(34%, 22rem)); }
+  }
+  @media (max-width: 680px) {
+    .about-intro :global(.about-portrait) { max-width: 22rem; }
+  }
+</style>

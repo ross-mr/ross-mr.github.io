@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import MaverCover from '../../components/MaverCover.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import { pathTo } from '../../site';
+const papers = (await getCollection('publications', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
+---
+<Site title="Publications" description="Selected publications by Miranda Martínez.">
+  <div class="shell interior">
+    <PageHeading title="Publications" lead="Selected papers and their supporting resources." />
+    {papers.map(({ id, data }) => <article class="publication">
+      <a class:list={['publication-entry', id === 'maver-kg' && 'with-cover']} href={pathTo(`publications/${id}/`)} aria-labelledby={`publication-${id}`}>
+        {id === 'maver-kg' && <div class="publication-cover"><MaverCover /></div>}
+        <div class="publication-copy">
+          <div class="publication-meta">
+            <time datetime={String(data.year)}>{data.year}</time>
+            {data.status === 'Published' ?
+              <span class="published-badge">Published</span> : <span>{data.status}</span>}
+          </div>
+          <h2 id={`publication-${id}`}>{data.title}</h2>
+          <p>{data.authors.join(', ')}</p>
+          <p class="muted">{data.venue}</p>
+          {data.summary && <p class="publication-summary">{data.summary}</p>}
+          <span class="text-link">Read the paper overview</span>
+        </div>
+      </a>
+    </article>)}
+  </div>
+</Site>
+
+<style>
+  .publication {
+    padding-bottom: 1.65rem;
+    margin-bottom: 1.65rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .publication-entry { display: block; color: var(--ink); text-decoration: none; }
+  .publication-entry:hover h2 { color: var(--accent); }
+  .publication-entry:hover .text-link, .publication-entry:focus-visible .text-link { text-decoration: underline; }
+  .publication-entry.with-cover { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: clamp(1.15rem, 3.8vw, 3rem); }
+  .publication-cover { min-width: 0; }
+  .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; color: var(--muted); font-size: .88rem; }
+  .publication h2 { font-size: clamp(1.5rem, 3vw, 2.45rem); margin-block: .35rem .55rem; }
+  .publication-summary { margin-block: .58rem; color: var(--muted); }
+  .publication-copy .text-link { display: inline-block; margin-top: .5rem; }
+  @media (max-width: 740px) { .publication-entry.with-cover { grid-template-columns: minmax(0, 1fr); } }
+</style>

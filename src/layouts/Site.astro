@@ -1,0 +1,80 @@
+---
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/instrument-sans';
+import '../styles/site.css';
+import { getProfile, pathTo } from '../site';
+
+interface Props { title?: string; description?: string; }
+const { title, description } = Astro.props;
+const { data } = await getProfile();
+const nav = [
+  ['Home', ''], ['Research', 'research/'], ['Publications', 'publications/'],
+  ['About', 'about/'], ['Favorite papers', 'favorite-papers/'], ['Contact', 'cv-contact/'],
+];
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const fontOptions = new Set(['avenir', 'editorial', 'instrument']);
+const fontPreview = import.meta.env.DEV ? Astro.url.searchParams.get('font') : null;
+const font = fontPreview && fontOptions.has(fontPreview) ? fontPreview : 'avenir';
+---
+<!doctype html>
+<html lang="en" data-font={font}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description ?? data.introduction} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={pathTo('miranda-icon-v3.png')} type="image/png" sizes="64x64" />
+    <link rel="icon" href={pathTo('miranda-icon-v3.svg')} type="image/svg+xml" sizes="any" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <title>{title ? `${title} | ${data.name}` : `${data.name} | Robotics Research`}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('mm-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href={pathTo()} aria-label={`${data.name} home`}>MRMR</a>
+        <nav aria-label="Main navigation">
+          {nav.map(([label, slug]) => {
+            const href = pathTo(slug);
+            const current = Astro.url.pathname === href ? 'page' :
+              slug && Astro.url.pathname.startsWith(href) ? 'location' : undefined;
+            return <a href={href} aria-current={current}>{label}</a>;
+          })}
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a href={`mailto:${data.email}`}>Email</a>
+      </div>
+    </footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      if (button) {
+        const root = document.documentElement;
+        const preferences = matchMedia('(prefers-color-scheme: dark)');
+        const isDark = () => (root.dataset.theme ?? (preferences.matches ? 'dark' : 'light')) === 'dark';
+        const sync = () => button.setAttribute('aria-pressed', String(isDark()));
+        button.hidden = false;
+        sync();
+        preferences.addEventListener('change', sync);
+        button.addEventListener('click', () => {
+          root.dataset.theme = isDark() ? 'light' : 'dark';
+          try { localStorage.setItem('mm-theme', root.dataset.theme); } catch {}
+          sync();
+        });
+      }
+    </script>
+  </body>
+</html>

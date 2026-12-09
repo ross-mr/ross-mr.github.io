@@ -1,0 +1,27 @@
+---
+import AttemptIllustration from './AttemptIllustration.astro';
+import StageExplorer from './StageExplorer.astro';
+import { pathTo } from '../site';
+
+const steps = [
+  { label: 'First attempt', caption: 'A mug slips during a lift from a damp tray.' },
+  { label: 'Remembers the slip', caption: 'The robot remembers the failure and pauses before retrying.' },
+  { label: 'Remembers the tray', caption: 'A similar damp tray brings back the slip. The robot checks its grasp before lifting.' },
+] as const;
+---
+<section id="second-attempt" class="second-attempt home-section" aria-labelledby="second-attempt-title">
+  <h2 id="second-attempt-title">What should a robot remember?</h2>
+  <p>Compare what the robot does next with two different memories.</p>
+  <StageExplorer id="home-robot-memory" title="Choose a scene" steps={steps} sideBySide>
+    <AttemptIllustration slot="first" pose="slip" />
+    <AttemptIllustration slot="second" pose="return" />
+    <AttemptIllustration slot="third" pose="check" />
+  </StageExplorer>
+  <a class="text-link" href={pathTo('research/robot-memory/#robot-memory-demo')}>How the robot recalls an experience</a>
+</section>
+<style>
+  .second-attempt { border: 1px solid var(--line); background: var(--surface); padding: clamp(1rem, 3.5vw, 2rem); }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.5rem); }
+  p { color: var(--muted); margin-block: .4rem 1rem; }
+  a { display: inline-block; margin-top: .75rem; }
+</style>

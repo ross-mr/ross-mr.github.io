@@ -1,0 +1,15 @@
+---
+import { pathTo } from '../../site';
+const destination = pathTo('publications/maver-kg/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <link rel="canonical" href={Astro.site ? new URL(destination, Astro.site) : destination} />
+    <title>MAVer-KG paper overview</title>
+  </head>
+  <body><a href={destination}>Open the MAVer-KG paper overview</a></body>
+</html>

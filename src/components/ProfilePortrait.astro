@@ -1,0 +1,20 @@
+---
+import { pathTo } from '../site';
+
+interface Props {
+  name: string;
+  portrait: string;
+  variants?: { src: string; width: number }[];
+  sizes: string;
+  priority?: boolean;
+  class?: string;
+}
+const { name, portrait, variants, sizes, priority, class: className } = Astro.props;
+const srcset = variants?.map(({ src, width }) => `${pathTo(src)} ${width}w`).join(', ');
+---
+<figure class:list={['profile-portrait', className]}>
+  <picture>
+    {srcset && <source type="image/webp" srcset={srcset} sizes={sizes} />}
+    <img class="portrait-photo" src={pathTo(portrait)} alt={`Portrait of ${name}`} width="1254" height="1254" fetchpriority={priority ? 'high' : undefined} />
+  </picture>
+</figure>

@@ -1,0 +1,38 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import MemoryCover from '../../components/MemoryCover.astro';
+import { getProfile, getResearch, pathTo } from '../../site';
+
+const { data } = await getProfile();
+const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'robot-memory');
+---
+<Site title="Research" description={data.question}>
+  <div class="shell interior">
+    <PageHeading title="Research" lead={data.question} />
+    {thesis && <section class="thesis-feature" aria-labelledby="thesis-feature-title">
+      <div>
+        <p class="eyebrow">{thesis.data.status}</p>
+        <h2 id="thesis-feature-title">{thesis.data.title}</h2>
+        <p>{thesis.data.summary}</p>
+        <div class="actions">
+          <a class="button primary" href={pathTo(`research/${thesis.id}/`)}>Read about my PhD</a>
+        </div>
+      </div>
+      <MemoryCover />
+    </section>}
+  </div>
+</Site>
+
+<style>
+  .thesis-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(1.25rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  .thesis-feature h2 { font-size: clamp(1.9rem, 4vw, 3.5rem); margin-block: .45rem; }
+  .thesis-feature p:not(.eyebrow) { color: var(--muted); max-width: 53ch; }
+  .thesis-feature .actions { align-items: center; }
+  @media (max-width: 720px) { .thesis-feature { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,157 @@
+---
+const poses = {
+  slip: { elbow: [33, 13], wrist: [62, 24], mug: [76, 35.5], tilt: 22 },
+  store: { elbow: [23, 12], wrist: [52, 18], mug: [76, 35.5], tilt: 22 },
+  return: { elbow: [30, 13], wrist: [59, 23], mug: [70, 35.5], tilt: 0 },
+  check: { elbow: [36, 12], wrist: [67, 25], mug: [70, 35.5], tilt: 0 },
+  lift: { elbow: [38, 9], wrist: [70, 18], mug: [70, 26], tilt: 0 },
+} as const;
+
+interface Props { label?: string; pose: keyof typeof poses; }
+const { label, pose } = Astro.props;
+const { elbow, wrist, mug, tilt } = poses[pose];
+
+function armSegment(start: readonly [number, number], end: readonly [number, number]) {
+  const x = end[0] - start[0];
+  const y = end[1] - start[1];
+  return { length: Math.hypot(x, y), angle: Math.atan2(y, x) * 180 / Math.PI };
+}
+
+const upper = armSegment([19, 34], elbow);
+const lower = armSegment(elbow, wrist);
+const variables = {
+  '--elbow-x': elbow[0] + '%',
+  '--elbow-y': elbow[1] * 2 + '%',
+  '--wrist-x': wrist[0] + '%',
+  '--wrist-y': wrist[1] * 2 + '%',
+  '--mug-x': mug[0] + '%',
+  '--mug-y': mug[1] * 2 + '%',
+  '--upper-length': upper.length + '%',
+  '--upper-angle': upper.angle + 'deg',
+  '--lower-length': lower.length + '%',
+  '--lower-angle': lower.angle + 'deg',
+  '--mug-tilt': tilt + 'deg',
+};
+---
+<div class="robot-scene" data-robot-pose={pose} style={variables} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <div class="tabletop"></div>
+  <div class="tray"></div>
+  <div class="wet-patch"></div>
+  <div class="sensor-ring"></div>
+  <div class="robot-base"></div>
+  <div class="arm-link upper"></div>
+  <div class="arm-link lower"></div>
+  <div class="joint shoulder"></div>
+  <div class="joint elbow"></div>
+  <div class="tool"></div>
+  <div class="object"></div>
+</div>
+
+<style>
+  .robot-scene {
+    --metal: color-mix(in srgb, var(--teal) 52%, var(--surface));
+    --joint: var(--teal);
+    position: relative;
+    aspect-ratio: 2;
+    container-type: inline-size;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(circle, color-mix(in srgb, var(--teal) 25%, transparent) 1px, transparent 1px) 0 0 / 16px 16px,
+      var(--surface);
+  }
+  .tabletop { position: absolute; inset: 84% 8% 0; border-top: 1px solid var(--muted); background: linear-gradient(var(--band), transparent); }
+  .tray {
+    position: absolute;
+    top: 79%;
+    left: 47%;
+    width: 43%;
+    height: 7%;
+    border: 1px solid var(--muted);
+    border-radius: 0 0 1rem 1rem;
+    background: var(--band);
+  }
+  .wet-patch { position: absolute; left: 65%; top: 78%; width: 17%; height: 3%; border-radius: 50%; background: var(--teal); opacity: .42; }
+  .robot-base {
+    position: absolute;
+    left: 11%;
+    top: 67%;
+    width: 16%;
+    height: 18%;
+    border: 1px solid var(--joint);
+    border-radius: .5rem .5rem .16rem .16rem;
+    background: linear-gradient(90deg, var(--metal), var(--surface) 48%, var(--metal));
+  }
+  .arm-link {
+    position: absolute;
+    z-index: 1;
+    height: 6.1cqw;
+    border: 1px solid var(--joint);
+    border-radius: 999px;
+    background: linear-gradient(var(--surface), var(--metal));
+    transform-origin: left center;
+  }
+  .upper { left: 19%; top: 68%; width: var(--upper-length); transform: translateY(-50%) rotate(var(--upper-angle)); }
+  .lower { left: var(--elbow-x); top: var(--elbow-y); width: var(--lower-length); transform: translateY(-50%) rotate(var(--lower-angle)); }
+  .joint {
+    position: absolute;
+    z-index: 2;
+    width: 6.7cqw;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--joint);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--surface) 22%, var(--joint) 24% 40%, var(--metal) 43%);
+  }
+  .shoulder { left: 19%; top: 68%; }
+  .elbow { left: var(--elbow-x); top: var(--elbow-y); }
+  .tool {
+    position: absolute;
+    z-index: 3;
+    left: var(--wrist-x);
+    top: var(--wrist-y);
+    width: 7cqw;
+    height: 6cqw;
+    transform: translate(-50%, -15%);
+    border-block-start: 2cqw solid var(--joint);
+    border-inline: .64cqw solid var(--joint);
+    border-radius: 45% 45% .55rem .55rem;
+  }
+  [data-robot-pose="lift"] .tool { width: 5.85cqw; }
+  .object {
+    position: absolute;
+    z-index: 2;
+    left: var(--mug-x);
+    top: var(--mug-y);
+    width: 6.7cqw;
+    height: 8cqw;
+    transform-origin: center bottom;
+    transform: translate(-50%, -50%) rotate(var(--mug-tilt));
+    border: 1px solid var(--accent);
+    border-radius: .08rem .08rem .5rem .5rem;
+    background: linear-gradient(120deg, var(--surface) -25%, var(--action) 75%);
+  }
+  .object::after {
+    content: '';
+    position: absolute;
+    top: 16%;
+    left: 100%;
+    width: 44%;
+    height: 49%;
+    border: 1px solid var(--accent);
+    border-left: 0;
+    border-radius: 0 .45rem .45rem 0;
+  }
+  .sensor-ring {
+    position: absolute;
+    left: 59%;
+    top: 60%;
+    width: 27%;
+    height: 23%;
+    border: 1px dashed var(--teal);
+    border-radius: 50%;
+    opacity: 0;
+  }
+  [data-robot-pose="check"] .sensor-ring { opacity: 1; }
+</style>
