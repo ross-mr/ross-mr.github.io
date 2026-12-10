@@ -15,6 +15,10 @@ export const collections = {
       tagline: z.string(), introduction: z.string(), question: z.string(),
       portrait: z.string().optional(), email: z.string().email(),
       portraitVariants: z.array(z.object({ src: z.string(), width: z.number().int().positive() })).optional(),
+      paperOfTheMonth: z.object({
+        arxiv: z.string().regex(/^\d{4}\.\d{4,5}(v\d+)?$/),
+        month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+      }).optional(),
       spotifyPlaylist: z.string().url().refine((value) => {
         if (!URL.canParse(value)) return false;
         const url = new URL(value);

@@ -35,4 +35,9 @@ const { data } = await getProfile();
   .email-actions a { overflow-wrap: anywhere; }
   .profile-heading { font-size: 1.15rem; }
   .profile-heading + :global(.resource-links) { margin-top: .5rem; }
+  @media (max-width: 680px) {
+    .detail-grid { gap: .4rem; }
+    .box h2 { font-size: 1.4rem; }
+    .email-actions a { min-height: 44px; display: inline-flex; align-items: center; }
+  }
 </style>

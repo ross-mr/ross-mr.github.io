@@ -38,6 +38,10 @@ const { email, endpoint } = Astro.props;
   textarea { resize: vertical; }
   form p { margin-bottom: .7rem; font-size: .88rem; }
   button { cursor: pointer; }
+  @media (max-width: 680px) {
+    input, textarea { font-size: 1rem; border-radius: .35rem; }
+    .contact-fields { gap: .25rem; }
+  }
 </style>
 <script>
   const form = document.querySelector<HTMLFormElement>('form[data-draft-recipient]');

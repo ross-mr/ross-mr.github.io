@@ -115,7 +115,15 @@ const triples = [
   .footer-controls button { cursor: pointer; border-radius: .4rem; }
   .footer-controls p { font-size: .82rem; }
   .walkthrough-note { margin-top: .7rem; font-size: .82rem; }
-  @media (max-width: 720px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .walkthrough { padding: .9rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+    .workspace { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+    .workspace > div { border: 0; border-radius: 0; padding: 0; }
+    .stages { padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+    .stages button { border-radius: 0; }
+    .stages button[aria-pressed="true"] { border-color: transparent; border-bottom-color: var(--accent); background: transparent; }
+    .ledger li { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; }
+  }
 </style>
 
 <script>

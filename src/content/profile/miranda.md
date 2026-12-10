@@ -22,6 +22,9 @@ portraitVariants:
   - { src: images/miranda-martinez-880.webp, width: 880 }
   - { src: images/miranda-martinez-1254.webp, width: 1254 }
 alphaxiv: https://www.alphaxiv.org/@miranda-rossana-martinez-rodriguez
+paperOfTheMonth:
+  arxiv: "1606.04460"
+  month: "2026-12"
 spotifyPlaylist: https://open.spotify.com/playlist/0mgYc2uyt8x2cUOEInZxsS
 profiles:
   - label: GitHub

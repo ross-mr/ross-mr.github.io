@@ -178,7 +178,16 @@ const stages = [
   .notes { margin-top: .85rem; font-size: .9rem; }
   .notes summary { padding-block: .4rem; width: fit-content; color: var(--accent); cursor: pointer; }
   .notes p { max-width: 72ch; }
-  @media (max-width: 720px) { .layout { grid-template-columns: minmax(0, 1fr); } .evidence { min-height: 0; } }
+  @media (max-width: 720px) {
+    .episode-review { padding: .9rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .steps { gap: .4rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0; background: none; }
+    .steps button { min-width: 0; min-height: 48px; border-radius: 0; padding-inline: .15rem; font-size: .82rem; }
+    .steps button[aria-pressed="true"] { border-color: transparent; border-bottom-color: var(--accent); background: transparent; box-shadow: none; }
+    .evidence { min-height: 0; padding: .4rem 0 .65rem; border: 0; background: transparent; }
+    .notes { margin-top: 0; border-top: 1px solid var(--line); }
+    .notes summary { min-height: 44px; }
+  }
 </style>
 
 <script>

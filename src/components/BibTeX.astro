@@ -17,7 +17,7 @@ const { citation } = Astro.props;
     border-block: 1px solid var(--line);
     padding-block: .8rem;
   }
-  summary { color: var(--heading); font-weight: 650; cursor: pointer; }
+  summary { min-height: 44px; padding-block: .4rem; color: var(--heading); font-weight: 650; cursor: pointer; }
   .bibtex-entry { display: grid; gap: .25rem; margin-top: .4rem; }
   .bibtex-entry :global(copy-icon) { justify-self: end; }
   pre {

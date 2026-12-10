@@ -13,7 +13,7 @@ const { Content } = await render(profile);
   <div class="shell interior">
     <div class:list={['about-intro', data.portrait && 'detail-grid']}>
       <PageHeading title="About" lead={data.introduction} />
-      {data.portrait && <ProfilePortrait name={data.name} portrait={data.portrait} variants={data.portraitVariants} class="about-portrait" sizes="(max-width: 388px) calc(100vw - 36px), (max-width: 680px) 352px, (max-width: 900px) calc(34vw - 22px), (max-width: 1148px) calc(34vw - 38px), 352px" />}
+      {data.portrait && <ProfilePortrait name={data.name} portrait={data.portrait} variants={data.portraitVariants} class="about-portrait" sizes="(max-width: 680px) 145px, (max-width: 900px) calc(34vw - 22px), (max-width: 1148px) calc(34vw - 38px), 352px" />}
     </div>
     <div class="prose about-bio">
       <Content />
@@ -36,6 +36,8 @@ const { Content } = await render(profile);
     .about-intro { grid-template-columns: minmax(0, 1fr) minmax(0, min(34%, 22rem)); }
   }
   @media (max-width: 680px) {
-    .about-intro :global(.about-portrait) { max-width: 22rem; }
+    .about-intro.detail-grid { grid-template-columns: minmax(0, 1fr) clamp(76px, 23vw, 145px); gap: .75rem; align-items: start; }
+    .about-intro :global(.portrait-photo) { border-radius: .5rem; }
+    .about-intro :global(.page-heading p) { font-size: 1rem; }
   }
 </style>

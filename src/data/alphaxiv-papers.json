@@ -1,1 +1,170 @@
-[]
+[
+  {
+    "arxiv": "2608.26545",
+    "title": "Memory Anchors for Continual Robot Learning",
+    "year": 2026,
+    "topics": [
+      "Continual learning"
+    ]
+  },
+  {
+    "arxiv": "2604.11306",
+    "title": "Learning to Forget -- Hierarchical Episodic Memory for Lifelong Robot Deployment",
+    "year": 2026,
+    "topics": [
+      "Continual learning"
+    ]
+  },
+  {
+    "arxiv": "2104.04132",
+    "title": "Replay in Deep Learning: Current Approaches and Missing Biological  Elements",
+    "year": 2021,
+    "topics": [
+      "Continual learning"
+    ]
+  },
+  {
+    "arxiv": "1805.09692",
+    "title": "Been There, Done That: Meta-Learning with Episodic Recall",
+    "year": 2018,
+    "topics": [
+      "Continual learning"
+    ]
+  },
+  {
+    "arxiv": "1606.04460",
+    "title": "Model-Free Episodic Control",
+    "year": 2016,
+    "topics": [
+      "Continual learning"
+    ]
+  },
+  {
+    "arxiv": "2606.18960",
+    "title": "Mem-World: Memory-Augmented Action-Conditioned World Models for Persistent Robot Manipulation",
+    "year": 2026,
+    "topics": [
+      "World models"
+    ]
+  },
+  {
+    "arxiv": "2506.09985",
+    "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction  and Planning",
+    "year": 2025,
+    "topics": [
+      "World models"
+    ]
+  },
+  {
+    "arxiv": "1911.12247",
+    "title": "Contrastive Learning of Structured World Models",
+    "year": 2019,
+    "topics": [
+      "World models"
+    ]
+  },
+  {
+    "arxiv": "1802.04687",
+    "title": "Neural Relational Inference for Interacting Systems",
+    "year": 2018,
+    "topics": [
+      "World models"
+    ]
+  },
+  {
+    "arxiv": "1612.00222",
+    "title": "Interaction Networks for Learning about Objects, Relations and Physics",
+    "year": 2016,
+    "topics": [
+      "World models"
+    ]
+  },
+  {
+    "arxiv": "2606.18328",
+    "title": "Recover, Discover, Plan: Learning Skills and Concepts from Robot Failures",
+    "year": 2026,
+    "topics": [
+      "Robot planning"
+    ]
+  },
+  {
+    "arxiv": "2509.24219",
+    "title": "ViReSkill: Vision-Grounded Replanning with Skill Memory for LLM-Based Planning in Lifelong Robot Learning",
+    "year": 2025,
+    "topics": [
+      "Robot planning"
+    ]
+  },
+  {
+    "arxiv": "2501.00296",
+    "title": "From Pixels to Predicates: Learning Symbolic World Models via Pretrained Vision-Language Models",
+    "year": 2024,
+    "topics": [
+      "Robot planning"
+    ]
+  },
+  {
+    "arxiv": "2410.23156",
+    "title": "VisualPredicator: Learning Abstract World Models with Neuro-Symbolic  Predicates for Robot Planning",
+    "year": 2024,
+    "topics": [
+      "Robot planning"
+    ]
+  },
+  {
+    "arxiv": "2608.10886",
+    "title": "GESTO: Human-Centric Spatio-Temporal Memory for Reasoning in Dynamic Scenes",
+    "year": 2026,
+    "topics": [
+      "Memory"
+    ]
+  },
+  {
+    "arxiv": "2606.03787",
+    "title": "Worth Remembering: Surprise-Gated Robot Episodic Memory",
+    "year": 2026,
+    "topics": [
+      "Memory"
+    ]
+  },
+  {
+    "arxiv": "2601.06411",
+    "title": "Structured Episodic Event Memory",
+    "year": 2026,
+    "topics": [
+      "Memory"
+    ]
+  },
+  {
+    "arxiv": "2510.15828",
+    "title": "GENESIS: A Generative Model of Episodic-Semantic Interaction",
+    "year": 2025,
+    "topics": [
+      "Memory"
+    ]
+  },
+  {
+    "arxiv": "2508.19236",
+    "title": "MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation",
+    "year": 2025,
+    "topics": [
+      "Memory"
+    ]
+  },
+  {
+    "arxiv": "2508.01415",
+    "title": "RoboMemory: A Brain-inspired Multi-memory Agentic Framework for Interactive Environmental Learning in Physical Embodied Systems",
+    "year": 2025,
+    "topics": [
+      "Memory"
+    ]
+  },
+  {
+    "arxiv": "2101.10511",
+    "title": "Generic Event Boundary Detection: A Benchmark for Event Segmentation",
+    "year": 2021,
+    "topics": [
+      "Memory"
+    ]
+  }
+]
