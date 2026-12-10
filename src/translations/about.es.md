@@ -1,3 +1,1 @@
-Quiero que los robots aprendan a ayudar mejor a las personas con el tiempo. Cuando un robot vuelve a una tarea conocida, me gustaría que aprovechara lo aprendido, reconociera qué ha cambiado y adaptara su forma de ayudar. Esa es la visión de la cognición robótica que orienta mi trabajo.
-
-Llegué a la robótica a través de la ingeniería mecatrónica en Ciudad de México, donde ayudé a construir un brazo robótico de bajo coste con mi equipo universitario. Durante mi máster en Suecia, trabajé en convertir documentos técnicos en grafos de conocimiento. Ahora realizo mi doctorado en Barcelona, donde reúno esas dos perspectivas para preguntarme cómo los robots dan sentido a lo que ocurre a su alrededor.
+Quiero que los robots aprendan a ayudar mejor a las personas con el tiempo. Cuando vuelvan a una tarea conocida, deberían poder aprovechar lo aprendido, reconocer qué ha cambiado y adaptar su forma de ayudar.

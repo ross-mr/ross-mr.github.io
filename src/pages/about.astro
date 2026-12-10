@@ -1,9 +1,6 @@
 ---
 import { render } from 'astro:content';
 import Site from '../layouts/Site.astro';
-import ResearchThread from '../components/ResearchThread.astro';
-import ResearchJourney from '../components/ResearchJourney.astro';
-import PageHeading from '../components/PageHeading.astro';
 import { getProfile, pathTo, translator, isSpanish } from '../site';
 import { Content as SpanishBio } from '../translations/about.es.md';
 const t = translator(Astro.url.pathname);
@@ -12,10 +9,13 @@ const profile = await getProfile();
 const { data } = profile;
 const { Content } = await render(profile);
 ---
-<Site title={t("About", "Sobre mí")} description={t('My path from mechatronics to robot cognition, through Mexico City, Sweden, and Barcelona.', 'Mi trayectoria de la mecatrónica a la cognición robótica, entre Ciudad de México, Suecia y Barcelona.')}>
+<Site title={t("About", "Sobre mí")} description={t('My vision for robots that get better at helping people over time.', 'Mi visión de robots que aprenden a ayudar mejor a las personas con el tiempo.')}>
   <div class="shell interior">
     <div class="about-intro">
-      <PageHeading title={t("About", "Sobre mí")} lead={data.affiliation} />
+      <div id="bio" class="prose about-bio">
+        <h1>{t('About', 'Sobre mí')}</h1>
+        {spanish ? <SpanishBio /> : <Content />}
+      </div>
       <img
         class="about-photo"
         src={pathTo('images/miranda-presenting-420.webp')}
@@ -25,35 +25,21 @@ const { Content } = await render(profile);
         height="560"
         alt={t(`${data.name} presenting a knowledge graph beside a projection screen`, `${data.name} presenta un grafo de conocimiento junto a una pantalla de proyección`)}
       />
-      <div id="bio" class="prose about-bio">
-        {spanish ? <SpanishBio /> : <Content />}
-        <div class="about-thread"><ResearchThread /></div>
-        {data.lab && <p>{t('I’m part of the ', 'Formo parte del ')}<a href={data.lab.url}>{data.lab.name}</a>{t(' at IRI.', ' en el IRI.')}</p>}
-        {data.project && <p>{t('I’m a collaborator on the ', 'Colaboro en el proyecto ')}<a href={data.project.url}>{data.project.name}{t(' project', '')}</a>.</p>}
-      </div>
     </div>
-    <section id="timeline" class="home-section" aria-labelledby="trajectory">
-      <div class="section-head"><h2 id="trajectory">{t('Research & career timeline', 'Trayectoria académica y profesional')}</h2></div>
-      <ResearchJourney milestones={data.journey} />
-    </section>
   </div>
 </Site>
 
 <style>
-  .about-intro { display: grid; align-content: start; gap: 1rem clamp(1.2rem, 5vw, 4rem); }
-  .about-intro :global(.page-heading) { grid-area: heading; border: 0; margin: 0; padding: 0; }
-  .about-photo { grid-area: photo; display: block; width: 100%; height: auto; border-radius: .5rem; }
-  .about-bio { grid-area: bio; max-width: 68ch; }
-  .about-thread { max-width: 28rem; }
-  .about-bio > :global(p:first-child) { color: var(--heading); font-size: clamp(1.1rem, 2vw, 1.42rem); line-height: 1.5; }
-  @media (min-width: 681px) {
-    .about-intro {
-      grid-template: "heading photo" auto "bio photo" 1fr / minmax(0, 1fr) minmax(0, min(37%, 420px));
-    }
+  .about-intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(39%, 420px));
+    align-items: center; gap: clamp(1.2rem, 6vw, 4.5rem);
   }
+  .about-photo { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  .about-bio { max-width: 46ch; }
+  h1 { font-size: clamp(2.5rem, 7vw, 5rem); margin-bottom: .85rem; }
+  .about-bio > :global(p) { color: var(--heading); font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.55; }
   @media (max-width: 680px) {
-    .about-intro { grid-template: "heading" "photo" "bio" / minmax(0, 1fr); }
+    .about-intro { grid-template-columns: minmax(0, 1fr); }
     .about-photo { max-width: 390px; }
-    .about-intro :global(.page-heading p) { font-size: 1rem; }
   }
 </style>

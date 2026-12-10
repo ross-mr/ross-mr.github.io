@@ -72,6 +72,4 @@ journey:
       href: /research/robot-memory/
 ---
 
-I want robots to get better at helping people as they spend time with them. When a robot returns to a familiar task, I want it to draw on what it learned before, notice what has changed, and adapt how it helps. That’s the kind of robot cognition I want to work toward.
-
-I came to robotics through mechatronics in Mexico City, where I helped build a low-cost robotic arm with my university team. During my master’s in Sweden, I worked on turning technical documents into knowledge graphs. I’m now based in Barcelona for my PhD, bringing those two perspectives together through questions about how robots make sense of what happens around them.
+I want robots to get better at helping people over time. When they return to a familiar task, they should be able to draw on what they learned, notice what has changed, and adapt how they help.
