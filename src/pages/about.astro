@@ -2,23 +2,30 @@
 import { render } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import ResearchJourney from '../components/ResearchJourney.astro';
-import ProfilePortrait from '../components/ProfilePortrait.astro';
 import PageHeading from '../components/PageHeading.astro';
-import { getProfile } from '../site';
+import { getProfile, pathTo } from '../site';
 const profile = await getProfile();
 const { data } = profile;
 const { Content } = await render(profile);
 ---
 <Site title="About" description={data.introduction}>
   <div class="shell interior">
-    <div class:list={['about-intro', data.portrait && 'detail-grid']}>
+    <div class="about-intro">
       <PageHeading title="About" lead={data.affiliation} />
-      {data.portrait && <ProfilePortrait name={data.name} portrait={data.portrait} variants={data.portraitVariants} class="about-portrait" sizes="(max-width: 680px) 145px, (max-width: 900px) calc(34vw - 22px), (max-width: 1148px) calc(34vw - 38px), 352px" />}
-    </div>
-    <div id="bio" class="prose about-bio">
-      <Content />
-      {data.lab && <p>I’m part of the <a href={data.lab.url}>{data.lab.name}</a> at IRI.</p>}
-      {data.project && <p>I’m a {data.project.role} on the <a href={data.project.url}>{data.project.name} project</a>.</p>}
+      <img
+        class="about-photo"
+        src={pathTo('images/miranda-presenting-420.webp')}
+        srcset={`${pathTo('images/miranda-presenting-420.webp')} 420w, ${pathTo('images/miranda-presenting-840.webp')} 840w`}
+        sizes="(max-width: 440px) 90vw, (max-width: 680px) 390px, (max-width: 1150px) 36vw, 420px"
+        width="420"
+        height="560"
+        alt={`${data.name} presenting a knowledge graph beside a projection screen`}
+      />
+      <div id="bio" class="prose about-bio">
+        <Content />
+        {data.lab && <p>I’m part of the <a href={data.lab.url}>{data.lab.name}</a> at IRI.</p>}
+        {data.project && <p>I’m a {data.project.role} on the <a href={data.project.url}>{data.project.name} project</a>.</p>}
+      </div>
     </div>
     <section id="timeline" class="home-section" aria-labelledby="trajectory">
       <div class="section-head"><h2 id="trajectory">Research & career timeline</h2></div>
@@ -28,17 +35,19 @@ const { Content } = await render(profile);
 </Site>
 
 <style>
-  .about-intro { align-items: center; gap: clamp(1.1rem, 3vw, 2.4rem); padding-bottom: 1.2rem; }
-  .about-intro :global(.page-heading) { border: 0; margin: 0; padding: 0; }
-  .about-intro :global(.profile-portrait) { border: 0; padding-bottom: 0; }
-  .about-bio { max-width: 68ch; margin-top: 1.35rem; }
+  .about-intro { display: grid; align-content: start; gap: 1rem clamp(1.2rem, 5vw, 4rem); }
+  .about-intro :global(.page-heading) { grid-area: heading; border: 0; margin: 0; padding: 0; }
+  .about-photo { grid-area: photo; display: block; width: 100%; height: auto; border-radius: .5rem; }
+  .about-bio { grid-area: bio; max-width: 68ch; }
   .about-bio > :global(p:first-child) { color: var(--heading); font-size: clamp(1.1rem, 2vw, 1.42rem); line-height: 1.5; }
   @media (min-width: 681px) {
-    .about-intro { grid-template-columns: minmax(0, 1fr) minmax(0, min(34%, 22rem)); }
+    .about-intro {
+      grid-template: "heading photo" auto "bio photo" 1fr / minmax(0, 1fr) minmax(0, min(37%, 420px));
+    }
   }
   @media (max-width: 680px) {
-    .about-intro.detail-grid { grid-template-columns: minmax(0, 1fr) clamp(76px, 23vw, 145px); gap: .75rem; align-items: start; }
-    .about-intro :global(.portrait-photo) { border-radius: .5rem; }
+    .about-intro { grid-template: "heading" "photo" "bio" / minmax(0, 1fr); }
+    .about-photo { max-width: 390px; }
     .about-intro :global(.page-heading p) { font-size: 1rem; }
   }
 </style>
