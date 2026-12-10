@@ -53,7 +53,7 @@ const stages = [
         <p class:list={[phase === 'reflection' && 'reflection']}>{details}</p>
         {events.length > 0 && <>
           <ol class="event-log" aria-label="Recorded events">{events.map((event) => <li data-event>{event}</li>)}</ol>
-          <button type="button" class="button secondary replay" data-replay hidden>▶ Play handover</button>
+          <button type="button" class="button secondary replay" data-replay hidden>Play handover</button>
         </>}
         {phase === 'retry' && <div class="retry-controls">
           <button type="button" class="button secondary" data-contact>Detect contact</button>
@@ -72,7 +72,7 @@ const stages = [
 
 <style>
   .episode-review { display: block; padding-block: clamp(.85rem, 2vw, 1.4rem); border-top: 1px solid var(--line); }
-  h2 { font: 400 clamp(2rem, 4vw, 3.4rem)/1 var(--display-font); }
+  h2 { font: 650 clamp(1.45rem, 3vw, 2.45rem)/1.08 var(--display-font); }
   .intro-text { color: var(--muted); margin: .4rem 0 1.15rem; }
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; border-bottom: 1px solid var(--line); margin-bottom: .85rem; }
   button { cursor: pointer; }
@@ -312,7 +312,7 @@ const stages = [
             this.frame = requestAnimationFrame(draw);
           } else {
             settle();
-            replay.textContent = '↻ Replay handover';
+            replay.textContent = 'Replay handover';
           }
         };
         draw(started);

@@ -4,7 +4,6 @@ import Site from '../layouts/Site.astro';
 import ResearchJourney from '../components/ResearchJourney.astro';
 import ProfilePortrait from '../components/ProfilePortrait.astro';
 import PageHeading from '../components/PageHeading.astro';
-import SectionIndex from '../components/SectionIndex.astro';
 import { getProfile } from '../site';
 const profile = await getProfile();
 const { data } = profile;
@@ -13,10 +12,9 @@ const { Content } = await render(profile);
 <Site title="About" description={data.introduction}>
   <div class="shell interior">
     <div class:list={['about-intro', data.portrait && 'detail-grid']}>
-      <PageHeading title="About" lead={data.introduction} />
+      <PageHeading title="About" lead={data.affiliation} />
       {data.portrait && <ProfilePortrait name={data.name} portrait={data.portrait} variants={data.portraitVariants} class="about-portrait" sizes="(max-width: 680px) 145px, (max-width: 900px) calc(34vw - 22px), (max-width: 1148px) calc(34vw - 38px), 352px" />}
     </div>
-    <SectionIndex sections={[{ id: 'bio', label: 'Bio' }, { id: 'timeline', label: 'Timeline' }]} />
     <div id="bio" class="prose about-bio">
       <Content />
       {data.lab && <p>I’m part of the <a href={data.lab.url}>{data.lab.name}</a> at IRI.</p>}

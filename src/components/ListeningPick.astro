@@ -6,7 +6,7 @@ const playlistId = playlist && new URL(playlist).pathname.split('/').filter(Bool
 <section id="listening-pick" class="home-section listening" aria-labelledby="listening-title">
   <header class="section-head">
     <h2 id="listening-title">Listening corner</h2>
-    {playlist && <a class="text-link" href={playlist}>Open in Spotify ↗</a>}
+    {playlist && <a class="text-link" href={playlist}>Open in Spotify</a>}
   </header>
   {playlistId ? <iframe
     title="Listening corner player"

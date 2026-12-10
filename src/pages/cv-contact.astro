@@ -2,22 +2,15 @@
 import Site from '../layouts/Site.astro';
 import CopyIcon from '../components/CopyIcon.astro';
 import ContactForm from '../components/ContactForm.astro';
-import SectionIndex from '../components/SectionIndex.astro';
 import { getProfile, pathTo } from '../site';
 const { data } = await getProfile();
 const profiles = data.alphaxiv ? [...data.profiles, { label: 'alphaXiv', url: data.alphaxiv }] : data.profiles;
-const sections = [
-  { id: 'message', label: 'Write a message' },
-  ...(profiles.length ? [{ id: 'profiles', label: 'Profiles' }] : []),
-  ...(data.cv ? [{ id: 'cv', label: 'CV' }] : []),
-];
 ---
 <Site title="CV & Contact" description="Academic CV and contact information for Miranda Martínez.">
   <div class="shell interior contact-page">
     <header class="contact-hero">
       <div>
         <h1>Let’s talk.</h1>
-        <p>Get in touch about robotics, research, or collaboration.</p>
       </div>
       <div class="contact-address">
         <p>{data.city}, Spain</p>
@@ -29,28 +22,24 @@ const sections = [
       </div>
     </header>
 
-    <SectionIndex sections={sections} />
 
-    <section class="contact-section" id="message" aria-labelledby="message-title">
-      <div>
-        <h2 id="message-title">Write a message</h2>
-        <p>(or give me a music recommendation!)</p>
-      </div>
+    <details class="contact-compose">
+      <summary>Write a message <span>(or give me a music recommendation!)</span></summary>
       <ContactForm email={data.email} endpoint={data.contactEndpoint} />
-    </section>
+    </details>
 
     {profiles.length > 0 && <section class="contact-section" id="profiles" aria-labelledby="profiles-title">
       <h2 id="profiles-title">Profiles</h2>
       <ul class="profile-list">
         {profiles.map(({ label, url }) => <li>
-          {url ? <a href={url}>{label}<span aria-hidden="true">↗</span></a> : <span>{label}</span>}
+          {url ? <a href={url}>{label}</a> : <span>{label}</span>}
         </li>)}
       </ul>
     </section>}
 
     {data.cv && <section class="contact-section" id="cv" aria-labelledby="cv-title">
       <h2 id="cv-title">Curriculum vitae</h2>
-      <div><a class="button secondary" href={pathTo(data.cv)} download>Download CV (PDF) <span aria-hidden="true">↓</span></a></div>
+      <div><a class="button secondary" href={pathTo(data.cv)} download>Download CV (PDF) </a></div>
     </section>}
   </div>
 </Site>
@@ -58,22 +47,22 @@ const sections = [
 <style>
   .contact-hero, .contact-section { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(.85rem, 6vw, 5rem); }
   .contact-hero { align-items: end; padding-block: .4rem clamp(1rem, 4vw, 3rem); }
-  h1 { font-size: clamp(4rem, 10.7vw, 8.25rem); line-height: .88; letter-spacing: -.04em; }
+  h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: .88; letter-spacing: -.04em; }
   .contact-hero p, .contact-section p { color: var(--muted); }
-  .contact-hero h1 + p { font-size: clamp(1rem, 2vw, 1.25rem); margin-top: .75rem; }
   .contact-address { min-width: 0; overflow-wrap: anywhere; }
   .contact-address > a { display: inline-block; font-size: .91rem; }
   .email-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin-top: .2rem; }
   .email-actions > a { color: var(--accent); font-weight: 650; display: inline-flex; align-items: center; min-height: 44px; }
   .contact-section { padding-block: clamp(1.25rem, 4vw, 2.8rem); border-bottom: 1px solid var(--line); }
-  h2 { font: 400 clamp(1.9rem, 3.6vw, 3.15rem)/1 var(--display-font); }
+  h2 { font: 650 clamp(1.35rem, 2.8vw, 2rem)/1 var(--display-font); }
   .contact-section h2 + p { margin-top: .4rem; }
   .profile-list { list-style: none; padding: 0; margin: 0; }
   .profile-list li + li { border-top: 1px solid var(--line); }
   .profile-list li > :is(a, span) { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; text-decoration: none; }
-  .profile-list a span { color: var(--accent); transition: transform var(--motion-time); }
-  @media (hover: hover) { .profile-list a:hover span { transform: translate(.15rem, -.15rem); } }
-  #cv .button { gap: .75rem; }
+  .contact-compose { border-block: 1px solid var(--line); padding-block: .55rem; }
+  .contact-compose summary { cursor: pointer; min-height: 44px; padding-block: .5rem; color: var(--heading); font-weight: 650; }
+  .contact-compose summary span { color: var(--muted); font-weight: 400; }
+  .contact-compose :global(form) { max-width: 38rem; padding-block: .7rem; }
   @media (max-width: 680px) {
     .contact-hero, .contact-section { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
     .contact-address { margin-top: .35rem; }

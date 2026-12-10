@@ -23,7 +23,7 @@ const papers = (await getCollection('publications', ({ data }) => !data.draft))
           <p>{data.authors.join(', ')}</p>
           <p class="muted">{data.venue}</p>
           {data.summary && <p class="publication-summary">{data.summary}</p>}
-          <span class="text-link">Read the paper overview <span aria-hidden="true">↗</span></span>
+          <span class="text-link">Read the paper overview </span>
         </div>
       </a>
     </article>)}
@@ -43,7 +43,7 @@ const papers = (await getCollection('publications', ({ data }) => !data.draft))
   .publication-copy { grid-area: 1 / 1; }
   .publication-cover { grid-area: 1 / 2; min-width: 0; overflow: hidden; border-radius: .5rem; }
   .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; color: var(--muted); font-size: .88rem; }
-  .publication h2 { font: 400 clamp(2rem, 4.1vw, 3.75rem)/.98 var(--display-font); margin-block: .45rem .7rem; }
+  .publication h2 { font: 650 clamp(2rem, 4.1vw, 3.75rem)/.98 var(--display-font); margin-block: .45rem .7rem; }
   .publication-summary { margin-block: .58rem; color: var(--muted); }
   .publication-copy .text-link { display: inline-block; margin-top: .5rem; }
   @media (max-width: 740px) {

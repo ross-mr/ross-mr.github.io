@@ -2,46 +2,22 @@
 import Site from '../layouts/Site.astro';
 import ProfilePortrait from '../components/ProfilePortrait.astro';
 import ListeningPick from '../components/ListeningPick.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SectionIndex from '../components/SectionIndex.astro';
-import { getProfile, getResearch, pathTo } from '../site';
+import { getProfile, pathTo } from '../site';
 const { data } = await getProfile();
-const featured = (await getResearch()).filter(({ data }) => data.featured);
-const sections = [
-  ...(featured.length ? [{ id: 'phd-research', label: 'Research' }] : []),
-  { id: 'research-interests', label: 'Interests' },
-  { id: 'listening-pick', label: 'Listening' },
-];
+
 ---
 <Site>
   <div class="shell">
     <section class:list={['hero', !data.portrait && 'hero-without-portrait']} aria-labelledby="name">
       <div class="hero-copy">
-        <p class="eyebrow">{data.role}</p>
         <h1 id="name">{data.name}</h1>
-        <p class="tagline">{data.tagline}</p>
         <p class="intro">{data.introduction}</p>
-        {data.lab && <p class="hero-lab"><a class="text-link" href={data.lab.url}>{data.lab.name}</a></p>}
         <div class="actions">
-          <a class="button primary" href={featured.length ? '#phd-research' : pathTo('research/')}>Explore research</a>
-          {data.cv && <a class="hero-cv text-link" href={pathTo(data.cv)}>View CV (PDF) <span aria-hidden="true">↗</span></a>}
+          <a class="button primary" href={pathTo('research/')}>Explore research</a>
+          {data.cv && <a class="hero-cv text-link" href={pathTo(data.cv)}>View CV (PDF)</a>}
         </div>
       </div>
       {data.portrait && <ProfilePortrait name={data.name} portrait={data.portrait} variants={data.portraitVariants} class="home-portrait" priority sizes="(max-width: 680px) 124px, (max-width: 814px) 270px, (max-width: 900px) calc((100vw - 92px) / 2.65), (max-width: 1312px) calc((95vw - 112px) / 2.65), 428px" />}
-    </section>
-    <SectionIndex sections={sections} />
-    {featured.length > 0 && <section id="phd-research" class="home-section featured-research" aria-labelledby="selected">
-      <div class="section-head">
-        <h2 id="selected">PhD research</h2>
-        <a class="text-link" href={pathTo('research/')}>All research</a>
-      </div>
-      <div class:list={['project-grid', featured.length === 1 && 'single-feature']}>{featured.map((entry) => <ProjectCard entry={entry} />)}</div>
-    </section>}
-    <section id="research-interests" class="home-section" aria-labelledby="interests">
-      <div class="section-head"><h2 id="interests">Research interests</h2></div>
-      <div class="interest-grid">
-        {data.interests.map(({ title, summary }) => <article><h3>{title}</h3><p>{summary}</p></article>)}
-      </div>
     </section>
     <ListeningPick playlist={data.spotifyPlaylist} />
   </div>
@@ -54,26 +30,16 @@ const sections = [
   .hero :global(.home-portrait) { border: 0; padding: 0; position: relative; }
   .hero :global(.portrait-photo) { border-radius: 48% 48% .5rem .5rem; }
   .hero :global(.home-portrait)::after { content: ''; position: absolute; inset: .55rem -.55rem -.55rem .55rem; z-index: -1; border: 1px solid var(--line); border-radius: 48% 48% .5rem .5rem; }
-  .featured-research { margin-top: 0; scroll-margin-top: 1rem; }
-  .single-feature { grid-template-columns: minmax(0, 1fr); }
   @media (max-width: 680px) {
     .hero { padding-block: 1.6rem 2rem; gap: .25rem .75rem; }
     .hero:not(.hero-without-portrait) { grid-template-columns: minmax(0, 1fr) clamp(70px, 22vw, 124px); }
     .hero-copy { display: contents; }
-    .hero h1 { grid-column: 1; grid-row: 2; margin-block: .13em; }
-    .hero .eyebrow { grid-column: 1; grid-row: 1; align-self: end; }
-    .hero .tagline { grid-column: 1; grid-row: 3; }
-    .hero :is(.intro, .hero-lab, .actions) { grid-column: 1 / -1; }
+    .hero h1 { grid-column: 1; grid-row: 1; margin-block: .13em; }
+    .hero :is(.intro, .actions) { grid-column: 1 / -1; }
     .hero .intro { margin-top: .8rem; }
     .hero .actions { margin-top: .8rem; gap: .5rem; }
     .hero .actions a { padding-inline: .75rem; }
-    .hero :global(.home-portrait) { grid-column: 2; grid-row: 1 / 4; padding: 0; border: 0; }
+    .hero :global(.home-portrait) { grid-column: 2; grid-row: 1; padding: 0; border: 0; }
     .hero :global(.home-portrait)::after { inset: .25rem -.25rem -.25rem .25rem; }
-    .single-feature :global(.project-card > a) { display: flex; flex-direction: column-reverse; gap: .3rem; padding-bottom: .85rem; }
-    .single-feature :global(.project-body) { padding: .25rem 0 .45rem; }
-  }
-  @media (min-width: 760px) {
-    .single-feature :global(.project-card > a) { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-bottom: 1.25rem; }
-    .single-feature :global(.lab-art) { aspect-ratio: 1.95; }
   }
 </style>

@@ -1,6 +1,4 @@
 ---
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource-variable/instrument-sans';
 import '../styles/site.css';
 import { getProfile, pathTo } from '../site';
@@ -13,12 +11,9 @@ const nav = [
   ['About', 'about/'], ['Favorite papers', 'favorite-papers/'], ['Contact', 'cv-contact/'],
 ];
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const fontOptions = new Set(['avenir', 'editorial', 'instrument']);
-const fontPreview = import.meta.env.DEV ? Astro.url.searchParams.get('font') : null;
-const font = fontPreview && fontOptions.has(fontPreview) ? fontPreview : 'avenir';
 ---
 <!doctype html>
-<html lang="en" data-font={font}>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -68,6 +63,13 @@ const font = fontPreview && fontOptions.has(fontPreview) ? fontPreview : 'avenir
       </div>
     </footer>
     <script>
+      const revealDemo = () => {
+        const demo = document.getElementById(location.hash.slice(1));
+        if (demo instanceof HTMLDetailsElement && demo.matches('[data-demo]')) demo.open = true;
+      };
+      revealDemo();
+      window.addEventListener('hashchange', revealDemo);
+
       const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
       const menuLabel = menu?.querySelector('[data-menu-label]');
       const header = menu?.closest('.site-header');

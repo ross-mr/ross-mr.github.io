@@ -5,7 +5,6 @@ import PageHeading from '../../components/PageHeading.astro';
 import ResourceLinks from '../../components/ResourceLinks.astro';
 import BibTeX from '../../components/BibTeX.astro';
 import KnowledgeGraphExplorer from '../../components/KnowledgeGraphExplorer.astro';
-import SectionIndex from '../../components/SectionIndex.astro';
 import { pathTo } from '../../site';
 
 export async function getStaticPaths() {
@@ -16,10 +15,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
-const sections = [
-  { id: 'maver-kg-demo', label: 'Walkthrough' },
-  { id: 'paper-overview', label: 'Overview' },
-];
+
 ---
 <Site title={data.title} description={data.summary ?? data.title}>
   <article class="shell interior paper-page">
@@ -31,10 +27,10 @@ const sections = [
       <p class="muted">{data.venue}</p>
       <ResourceLinks links={data.links} />
     </div>
-    {data.walkthrough === 'maver-kg' && <SectionIndex sections={sections} />}
-    {data.walkthrough === 'maver-kg' && <section class="paper-interactions" id="maver-kg-demo" aria-label="Interactive paper walkthrough">
+    {data.walkthrough === 'maver-kg' && <details class="demo-disclosure paper-interactions" id="maver-kg-demo" data-demo>
+      <summary>Try the MAVer-KG walkthrough</summary>
       <KnowledgeGraphExplorer />
-    </section>}
+    </details>}
     <div class:list={['paper-details', data.figures.length > 0 && 'detail-grid']}>
       <div id="paper-overview" class="paper-content prose"><Content /></div>
       {(data.figures.length > 0 || data.bibtex) && <aside id="paper-reference" class="paper-reference" aria-label="Figure and citation">

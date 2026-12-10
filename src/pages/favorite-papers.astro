@@ -57,7 +57,7 @@ const recommendationBody = encodeURIComponent('Paper title or link:\r\n\r\nWhy y
         <h2 id="monthly-title">{featuredPaper.title}</h2>
         {featuredPaper.authors && <p class="muted">{featuredPaper.authors}</p>}
       </div>
-      <a class="text-link" href={`https://www.alphaxiv.org/abs/${featuredPaper.arxiv}`}>Read on alphaXiv ↗</a>
+      <a class="text-link" href={`https://www.alphaxiv.org/abs/${featuredPaper.arxiv}`}>Read on alphaXiv</a>
     </section>}
     {hasSuggestions && <p class="shelf-note">Suggested readings are marked while I put together my personal picks.</p>}
     <div class="paper-shelf" data-paper-shelf>
@@ -149,7 +149,7 @@ const recommendationBody = encodeURIComponent('Paper title or link:\r\n\r\nWhy y
     gap: .35rem 1rem; padding: .8rem 1rem .85rem; margin-bottom: 1.15rem;
     background: var(--band); border-inline-start: 2px solid var(--accent);
   }
-  .monthly-paper h2 { font: 400 clamp(1.8rem, 4vw, 3.15rem)/1 var(--display-font); overflow-wrap: anywhere; margin-block: .35rem; }
+  .monthly-paper h2 { font: 650 clamp(1.8rem, 4vw, 3.15rem)/1 var(--display-font); overflow-wrap: anywhere; margin-block: .35rem; }
   .monthly-paper a { min-height: 44px; display: inline-flex; align-items: center; }
   .shelf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.4rem, 5vw, 4rem); margin-top: .75rem; }
   .shelf-filters {
