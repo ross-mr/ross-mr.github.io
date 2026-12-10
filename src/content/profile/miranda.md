@@ -12,8 +12,8 @@ project:
   role: collaborator
   url: https://arise-robotics.eu/
 tagline: Memory, learning and cognition in robots.
-introduction: I’m a PhD researcher at the Institut de Robòtica i Informàtica Industrial (CSIC–UPC), exploring how robots can learn from, organize and reason over their experiences.
-question: How can robots turn experience into knowledge they can use again?
+introduction: I’m a PhD researcher at the Institut de Robòtica i Informàtica Industrial (CSIC–UPC). I study robot memory and introspection, with a focus on how robots can reflect on their own actions by revisiting past experiences.
+question: How can robots learn from experience and use episodic memory to reflect on their own actions?
 email: mmartinez@iri.upc.edu
 cv: files/miranda-martinez-cv.pdf
 portrait: images/miranda-martinez.png
@@ -43,13 +43,13 @@ interests:
   - title: Continual learning
     summary: How agents can adapt and reason across new experiences.
 journey:
-  - title: Mechatronics at Universidad La Salle
+  - title: Mechatronics Engineering at Universidad La Salle
     period: January 2019–June 2023
     summary: I studied mechatronics engineering in Mexico City, joined the robotics team and helped develop a low-cost robotic arm prototype.
   - title: AI Engineering at Jönköping University
     period: August 2023–June 2025
     summary: I moved to Sweden for a master’s in AI Engineering, where I focused on knowledge representation and machine learning.
-  - title: AI Engineering internship at Husqvarna Group
+  - title: Internship at Husqvarna Group
     period: August–October 2024
     summary: I developed an anomaly detection model and analyzed production data to support quality control.
   - title: Master’s thesis with Volvo Cars
@@ -72,6 +72,6 @@ journey:
       href: /research/robot-memory/
 ---
 
-My research connects knowledge representation with robot learning. I’m interested in how an agent can turn a stream of observations into something it can reason about and use in future interactions.
+My research focuses on robot memory and introspection. I study how a robot can revisit a specific episode to examine what it did, what it observed, and what it should check before acting again. I use latent and structured representations to explore how robots can encode and reason about their experiences.
 
-Before my doctoral research in Barcelona, I worked on multi-agent approaches to knowledge graph construction and verification. That work and my current research share a question about how intelligent systems can build structured, reusable knowledge from the information they encounter.
+Before starting my PhD in Barcelona, I worked on multi-agent methods for building and verifying knowledge graphs. That work informs how I think about structuring information that robots can reason about.

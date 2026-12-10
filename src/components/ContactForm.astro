@@ -13,7 +13,7 @@ const { email, endpoint } = Astro.props;
         <select name="subject">
           <option value="Hello">{t("Say hello", "Saludar")}</option>
           <option value="Research">{t("Talk research", "Hablar de investigación")}</option>
-          <option value="Music recommendation">{t("Recommend a song", "Recomendar una canción")}</option>
+          <option value="Music recommendation">{t("Recommend a song / playlist", "Recomendar una canción / lista de reproducción")}</option>
         </select>
       </label>
       <label class="wide">{t('Message', 'Mensaje')}<textarea name="message" rows="4" required maxlength="2000"></textarea></label>

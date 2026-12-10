@@ -1,14 +1,14 @@
 export const spanishJourney: Record<string, [string, string, string, string?]> = {
-  'Mechatronics at Universidad La Salle': [
-    'Mecatrónica en la Universidad La Salle', 'Enero de 2019 – junio de 2023',
+  'Mechatronics Engineering at Universidad La Salle': [
+    'Ingeniería Mecatrónica en la Universidad La Salle', 'Enero de 2019 – junio de 2023',
     'Estudié ingeniería mecatrónica en Ciudad de México, formé parte del equipo de robótica y colaboré en el desarrollo de un prototipo de brazo robótico de bajo coste.',
   ],
   'AI Engineering at Jönköping University': [
     'Ingeniería de IA en la Universidad de Jönköping', 'Agosto de 2023 – junio de 2025',
     'Me mudé a Suecia para cursar un máster en ingeniería de inteligencia artificial, con énfasis en representación del conocimiento y aprendizaje automático.',
   ],
-  'AI Engineering internship at Husqvarna Group': [
-    'Prácticas en ingeniería de IA en Husqvarna Group', 'Agosto – octubre de 2024',
+  'Internship at Husqvarna Group': [
+    'Prácticas en Husqvarna Group', 'Agosto – octubre de 2024',
     'Desarrollé un modelo de detección de anomalías y analicé datos de producción para apoyar el control de calidad.',
   ],
   'Master’s thesis with Volvo Cars': [

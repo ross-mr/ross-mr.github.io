@@ -1,7 +1,7 @@
 ---
 title: Long-term memory and introspection
 topic: Robot cognition
-summary: My PhD research explores how robots can use episodic memory to reflect on their own actions and decide what to check or do next.
+summary: I study how episodic memory can support robot introspection. Robots can revisit past actions to decide what to check or do next. I use latent and structured representations to explore how robots can encode those experiences.
 artwork: memory
 status: PhD thesis in progress
 order: 1

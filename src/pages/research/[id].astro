@@ -17,7 +17,7 @@ const spanish = isSpanish(Astro.url.pathname);
 const { Content } = await render(entry);
 const isThesis = data.walkthrough === 'robot-memory';
 const title = isThesis ? t(data.title, 'Memoria a largo plazo e introspección') : data.title;
-const summary = isThesis ? t(data.summary, 'Investigo cómo los robots pueden usar la memoria episódica para revisar sus propias acciones y decidir qué comprobar o hacer después.') : data.summary;
+const summary = isThesis ? t(data.summary, 'Estudio cómo la memoria episódica puede apoyar la introspección robótica: revisar acciones pasadas para decidir qué comprobar o hacer después. Uso representaciones latentes y estructuradas para explorar cómo los robots pueden codificar esas experiencias.') : data.summary;
 ---
 <Site title={title} description={summary}>
   <article class:list={['shell', 'interior', isThesis && 'thesis-page']}>

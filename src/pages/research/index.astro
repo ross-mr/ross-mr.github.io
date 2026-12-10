@@ -8,7 +8,7 @@ import { getProfile, getResearch, translator, isSpanish, localPath } from '../..
 const { data } = await getProfile();
 const t = translator(Astro.url.pathname);
 const spanish = isSpanish(Astro.url.pathname);
-const question = t(data.question, '¿Cómo pueden los robots convertir sus experiencias en conocimiento reutilizable?');
+const question = t(data.question, '¿Cómo pueden los robots aprender de sus experiencias y usar la memoria episódica para reflexionar sobre sus propias acciones?');
 const spanishSummaries: Record<string, string> = {
   'Robot memory & cognition': 'Cómo organizan, recuperan y revisan sus experiencias los robots.',
   'World models': 'Cómo las representaciones latentes capturan los cambios del entorno.',
@@ -24,7 +24,7 @@ const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'ro
       <div>
         <p class="eyebrow">{t(thesis.data.status, 'Tesis doctoral en curso')}</p>
         <h2 id="thesis-feature-title">{t(thesis.data.title, 'Memoria a largo plazo e introspección')}</h2>
-        <p>{t(thesis.data.summary, 'Investigo cómo los robots pueden usar la memoria episódica para revisar sus propias acciones y decidir qué comprobar o hacer después.')}</p>
+        <p>{t(thesis.data.summary, 'Estudio cómo la memoria episódica puede apoyar la introspección robótica: revisar acciones pasadas para decidir qué comprobar o hacer después. Uso representaciones latentes y estructuradas para explorar cómo los robots pueden codificar esas experiencias.')}</p>
         <div class="actions">
           <a class="button primary" href={localPath(`research/${thesis.id}/`, spanish)}>{t('Read about my PhD', 'Conocer mi investigación doctoral')}</a>
         </div>

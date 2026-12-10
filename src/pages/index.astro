@@ -13,7 +13,7 @@ const spanish = isSpanish(Astro.url.pathname);
     <section class:list={['hero', !data.portrait && 'hero-without-portrait']} aria-labelledby="name">
       <div class="hero-copy">
         <h1 id="name">{data.name}</h1>
-        <p class="intro">{t(data.introduction, 'Soy investigadora doctoral en el Institut de Robòtica i Informàtica Industrial (CSIC–UPC). Estudio cómo los robots pueden aprender de sus experiencias, organizarlas y razonar a partir de ellas.')}</p>
+        <p class="intro">{t(data.introduction, 'Soy investigadora doctoral en el Institut de Robòtica i Informàtica Industrial (CSIC–UPC). Investigo la memoria y la introspección robótica, con especial interés en cómo los robots pueden reflexionar sobre sus propias acciones al revisar experiencias pasadas.')}</p>
         <div class="actions">
           <a class="button primary" href={localPath('research/', spanish)}>{t('Explore research', 'Explorar investigación')}</a>
           {data.cv && <a class="hero-cv text-link" href={pathTo(data.cv)}>{t('View CV (PDF)', 'Ver CV (PDF)')}</a>}
