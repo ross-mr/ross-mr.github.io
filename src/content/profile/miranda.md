@@ -72,4 +72,4 @@ journey:
       href: /research/robot-memory/
 ---
 
-I’m interested in robot cognition, especially how robots make sense of what happens when they work with people. I want to help build robots that notice when someone’s needs or routines change and adapt how they help.
+What should a robot remember from one experience to know when to act differently the next time? That question drives my interest in memory and robot cognition. I want to understand how a robot can revisit the evidence it acted on, recognize what it overlooked, and use that insight when it encounters a similar situation again.
