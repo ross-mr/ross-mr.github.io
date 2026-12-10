@@ -20,6 +20,6 @@ links:
 
 My PhD thesis is titled *Bridging long-term memories with proactive and explainable robot introspection*.
 
-A robot that works with people over long periods needs ways to recall what happened and understand why it matters for what comes next. My doctoral research explores how different kinds of long-term memory can support that process.
+My thesis asks how robots can use long-term memory to reflect on their own behavior and inform future actions. I bring together latent world models and structured knowledge to represent experience, episodic memory to organize and retrieve it, and neurosymbolic reasoning to examine it. Continual learning matters because the robot needs to keep learning as it encounters new situations over time.
 
 I’m particularly interested in how a robot can revisit a specific experience to inspect what it did, what it observed, and what it still needs to check before acting again.

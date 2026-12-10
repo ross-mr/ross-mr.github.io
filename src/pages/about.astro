@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Site from '../layouts/Site.astro';
+import ResearchThread from '../components/ResearchThread.astro';
 import ResearchJourney from '../components/ResearchJourney.astro';
 import PageHeading from '../components/PageHeading.astro';
 import { getProfile, pathTo, translator, isSpanish } from '../site';
@@ -26,6 +27,7 @@ const { Content } = await render(profile);
       />
       <div id="bio" class="prose about-bio">
         {spanish ? <SpanishBio /> : <Content />}
+        <div class="about-thread"><ResearchThread /></div>
         {data.lab && <p>{t('I’m part of the ', 'Formo parte del ')}<a href={data.lab.url}>{data.lab.name}</a>{t(' at IRI.', ' en el IRI.')}</p>}
         {data.project && <p>{t('I’m a collaborator on the ', 'Colaboro en el proyecto ')}<a href={data.project.url}>{data.project.name}{t(' project', '')}</a>.</p>}
       </div>
@@ -42,6 +44,7 @@ const { Content } = await render(profile);
   .about-intro :global(.page-heading) { grid-area: heading; border: 0; margin: 0; padding: 0; }
   .about-photo { grid-area: photo; display: block; width: 100%; height: auto; border-radius: .5rem; }
   .about-bio { grid-area: bio; max-width: 68ch; }
+  .about-thread { max-width: 28rem; }
   .about-bio > :global(p:first-child) { color: var(--heading); font-size: clamp(1.1rem, 2vw, 1.42rem); line-height: 1.5; }
   @media (min-width: 681px) {
     .about-intro {

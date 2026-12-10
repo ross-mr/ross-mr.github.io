@@ -1,20 +1,13 @@
 ---
 import Site from '../../layouts/Site.astro';
 import PageHeading from '../../components/PageHeading.astro';
-import { topicLabel } from '../../translations/topics';
-import MemoryCover from '../../components/MemoryCover.astro';
+import ResearchThread from '../../components/ResearchThread.astro';
 import { getProfile, getResearch, translator, isSpanish, localPath } from '../../site';
 
 const { data } = await getProfile();
 const t = translator(Astro.url.pathname);
 const spanish = isSpanish(Astro.url.pathname);
 const question = t(data.question, '¿Cómo pueden los robots usar lo que recuerdan para reflexionar sobre lo que hicieron y decidir qué hacer después?');
-const spanishSummaries: Record<string, string> = {
-  'Robot memory & cognition': 'Cómo organizan, recuperan y revisan sus experiencias los robots.',
-  'World models': 'Cómo las representaciones latentes capturan los cambios del entorno.',
-  'Neurosymbolic AI': 'Cómo las representaciones aprendidas pueden servir para el razonamiento estructurado.',
-  'Continual learning': 'Cómo los agentes se adaptan y razonan a partir de nuevas experiencias.',
-};
 const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'robot-memory');
 ---
 <Site title={t("Research", "Investigación")} description={question}>
@@ -29,14 +22,8 @@ const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'ro
           <a class="button primary" href={localPath(`research/${thesis.id}/`, spanish)}>{t('Read about my PhD', 'Conocer mi investigación doctoral')}</a>
         </div>
       </div>
-      <MemoryCover />
+      <ResearchThread detailed />
     </section>}
-    <section id="research-interests" class="home-section" aria-labelledby="interests">
-      <div class="section-head"><h2 id="interests">{t('Research interests', 'Áreas de interés')}</h2></div>
-      <div class="interest-grid">
-        {data.interests.map(({ title, summary }) => <article><h3>{topicLabel(title, spanish)}</h3><p>{spanish ? spanishSummaries[title] ?? summary : summary}</p></article>)}
-      </div>
-    </section>
   </div>
 </Site>
 
@@ -50,7 +37,6 @@ const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'ro
   .thesis-feature h2 { font: 650 clamp(1.8rem, 4vw, 3.25rem)/.98 var(--display-font); margin-block: .45rem .7rem; }
   .thesis-feature p:not(.eyebrow) { color: var(--muted); max-width: 53ch; }
   .thesis-feature .actions { align-items: center; }
-  .thesis-feature :global(.robot-scene) { border-radius: .55rem; }
   @media (max-width: 720px) {
     .thesis-feature { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
     .thesis-feature .actions { margin-top: .85rem; }

@@ -1,0 +1,90 @@
+---
+import { translator } from '../site';
+
+interface Props { detailed?: boolean; }
+const { detailed = false } = Astro.props;
+const t = translator(Astro.url.pathname);
+const steps = [
+  {
+    key: 'represent',
+    label: t('Represent', 'Representar'),
+    detail: t(
+      'Use latent world models and structured knowledge to capture what happened and how the world changed.',
+      'Usar modelos latentes del mundo y conocimiento estructurado para representar qué ocurrió y cómo cambió el entorno.',
+    ),
+  },
+  {
+    key: 'remember',
+    label: t('Remember', 'Recordar'),
+    detail: t(
+      'Organize experience into episodes a robot can retrieve and use as it continues learning.',
+      'Organizar la experiencia en episodios que el robot pueda recuperar y utilizar a medida que sigue aprendiendo.',
+    ),
+  },
+  {
+    key: 'reflect',
+    label: t('Reflect', 'Reflexionar'),
+    detail: t(
+      'Reason over remembered episodes to examine past actions and decide what to check or do next.',
+      'Razonar a partir de episodios recordados para examinar acciones pasadas y decidir qué comprobar o hacer después.',
+    ),
+  },
+];
+---
+<figure class:list={['research-thread', detailed && 'detailed']}>
+  <figcaption>{t('From experience to action', 'De la experiencia a la acción')}</figcaption>
+  <ol>
+    {steps.map(({ key, label, detail }) => <li>
+      <span class:list={['thread-mark', key]} aria-hidden="true"><i></i><i></i><i></i></span>
+      <strong>{label}</strong>
+      {detailed && <p>{detail}</p>}
+    </li>)}
+  </ol>
+</figure>
+
+<style>
+  .research-thread {
+    margin: 0;
+    padding: .8rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  figcaption {
+    margin-bottom: .65rem;
+    color: var(--muted);
+    font-size: .79rem;
+    font-weight: 650;
+  }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin: 0; padding: 0; list-style: none; }
+  li { position: relative; display: grid; justify-items: start; align-content: start; gap: .38rem; min-width: 0; }
+  li + li::before {
+    content: ''; position: absolute; top: 20px; right: calc(100% + .18rem);
+    width: calc(100% - 44px); border-top: 1px dashed var(--line);
+  }
+  .thread-mark {
+    position: relative; z-index: 1; display: grid; place-items: center;
+    width: 40px; height: 40px; color: var(--accent); background: var(--band); border-radius: 50%;
+  }
+  .thread-mark i { position: absolute; display: block; }
+  .represent i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .represent i:nth-child(1) { transform: translate(-7px, 5px); }
+  .represent i:nth-child(2) { transform: translate(0, -6px); }
+  .represent i:nth-child(3) { transform: translate(7px, 3px); }
+  .remember i { width: 19px; height: 9px; border: 1px solid currentColor; border-radius: 2px; background: var(--band); }
+  .remember i:nth-child(1) { transform: translateY(5px); }
+  .remember i:nth-child(2) { transform: translateY(1px); }
+  .remember i:nth-child(3) { transform: translateY(-4px); }
+  .reflect i:first-child { width: 19px; height: 19px; border: 1px solid currentColor; border-radius: 50%; }
+  .reflect i:nth-child(2) { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .reflect i:nth-child(3) { width: 8px; height: 1px; background: currentColor; transform: translate(10px, 9px) rotate(45deg); }
+  strong { color: var(--heading); font-size: clamp(.78rem, 2.8vw, .93rem); overflow-wrap: anywhere; }
+  p { color: var(--muted); line-height: 1.5; font-size: .91rem; }
+  .detailed { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+  .detailed ol { gap: clamp(.65rem, 3vw, 2rem); }
+  @media (max-width: 520px) {
+    .detailed ol { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    .detailed li { grid-template-columns: 40px minmax(0, 1fr); gap: .12rem .65rem; }
+    .detailed .thread-mark { grid-row: span 2; }
+    .detailed li + li::before { top: auto; bottom: calc(100% + .18rem); left: 20px; width: 0; height: .55rem; border-top: 0; border-left: 1px dashed var(--line); }
+    .detailed p { grid-column: 2; }
+  }
+</style>
