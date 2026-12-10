@@ -1,1 +1,1 @@
-Quiero que los robots aprendan a ayudar mejor a las personas con el tiempo. Cuando vuelvan a una tarea conocida, deberían poder aprovechar lo aprendido, reconocer qué ha cambiado y adaptar su forma de ayudar.
+Me interesa la cognición robótica, en especial cómo los robots dan sentido a lo que ocurre cuando trabajan con personas. Quiero contribuir a crear robots que reconozcan cuándo cambian las necesidades o rutinas de una persona y adapten su forma de ayudar.

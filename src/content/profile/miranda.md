@@ -72,4 +72,4 @@ journey:
       href: /research/robot-memory/
 ---
 
-I want robots to get better at helping people over time. When they return to a familiar task, they should be able to draw on what they learned, notice what has changed, and adapt how they help.
+I’m interested in robot cognition, especially how robots make sense of what happens when they work with people. I want to help build robots that notice when someone’s needs or routines change and adapt how they help.
