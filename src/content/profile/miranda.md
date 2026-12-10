@@ -12,8 +12,8 @@ project:
   role: collaborator
   url: https://arise-robotics.eu/
 tagline: Memory, learning and cognition in robots.
-introduction: I’m a PhD researcher at the Institut de Robòtica i Informàtica Industrial (CSIC–UPC). I study robot memory and introspection, with a focus on how robots can reflect on their own actions by revisiting past experiences.
-question: How can robots learn from experience and use episodic memory to reflect on their own actions?
+introduction: I’m a PhD researcher at the Institut de Robòtica i Informàtica Industrial (CSIC–UPC). I study how memory can support robot cognition. My goal is to help robots learn from experience, reflect on their own actions, and use what they learn to guide future interactions.
+question: How can robots use what they remember to reflect on what they did and decide what to do next?
 email: mmartinez@iri.upc.edu
 cv: files/miranda-martinez-cv.pdf
 portrait: images/miranda-martinez.png
@@ -72,6 +72,6 @@ journey:
       href: /research/robot-memory/
 ---
 
-My research focuses on robot memory and introspection. I study how a robot can revisit a specific episode to examine what it did, what it observed, and what it should check before acting again. I use latent and structured representations to explore how robots can encode and reason about their experiences.
+I’m interested in robot cognition, especially how memory helps robots connect past experience with present decisions. In my current work on episodic memory, I study how a robot can revisit a specific experience to examine what it did, what it observed, and what it should check before acting again. I use latent and structured representations to explore how robots can encode and reason about those experiences.
 
 Before starting my PhD in Barcelona, I worked on multi-agent methods for building and verifying knowledge graphs. That work informs how I think about structuring information that robots can reason about.

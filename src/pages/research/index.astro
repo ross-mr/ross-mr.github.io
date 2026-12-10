@@ -8,7 +8,7 @@ import { getProfile, getResearch, translator, isSpanish, localPath } from '../..
 const { data } = await getProfile();
 const t = translator(Astro.url.pathname);
 const spanish = isSpanish(Astro.url.pathname);
-const question = t(data.question, '¿Cómo pueden los robots aprender de sus experiencias y usar la memoria episódica para reflexionar sobre sus propias acciones?');
+const question = t(data.question, '¿Cómo pueden los robots usar lo que recuerdan para reflexionar sobre lo que hicieron y decidir qué hacer después?');
 const spanishSummaries: Record<string, string> = {
   'Robot memory & cognition': 'Cómo organizan, recuperan y revisan sus experiencias los robots.',
   'World models': 'Cómo las representaciones latentes capturan los cambios del entorno.',
