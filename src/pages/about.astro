@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Site from '../layouts/Site.astro';
+import ResearchJourney from '../components/ResearchJourney.astro';
 import { getProfile, pathTo, translator, isSpanish } from '../site';
 import { Content as SpanishBio } from '../translations/about.es.md';
 const t = translator(Astro.url.pathname);
@@ -26,6 +27,10 @@ const { Content } = await render(profile);
         alt={t(`${data.name} presenting a knowledge graph beside a projection screen`, `${data.name} presenta un grafo de conocimiento junto a una pantalla de proyección`)}
       />
     </div>
+    {data.journey.length > 0 && <section id="timeline" class="home-section" aria-labelledby="trajectory">
+      <div class="section-head"><h2 id="trajectory">{t('Research & career timeline', 'Trayectoria académica y profesional')}</h2></div>
+      <ResearchJourney milestones={data.journey} />
+    </section>}
   </div>
 </Site>
 

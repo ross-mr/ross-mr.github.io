@@ -1,7 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
 import CopyIcon from '../components/CopyIcon.astro';
-import ResearchJourney from '../components/ResearchJourney.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { getProfile, pathTo, translator } from '../site';
 const { data } = await getProfile();
@@ -42,10 +41,6 @@ const profiles = data.alphaxiv ? [...data.profiles, { label: 'alphaXiv', url: da
     {data.cv && <section class="contact-section" id="cv" aria-labelledby="cv-title">
       <h2 id="cv-title">{t('Curriculum vitae', 'Currículum')}</h2>
       <div><a class="button secondary" href={pathTo(data.cv)} download>{t('Download CV (PDF) ', 'Descargar CV (PDF)')}</a></div>
-    </section>}
-    {data.journey.length > 0 && <section id="timeline" class="home-section" aria-labelledby="trajectory">
-      <div class="section-head"><h2 id="trajectory">{t('Research & career timeline', 'Trayectoria académica y profesional')}</h2></div>
-      <ResearchJourney milestones={data.journey} />
     </section>}
   </div>
 </Site>
