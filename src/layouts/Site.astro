@@ -17,6 +17,7 @@ const route = Astro.url.pathname.slice(localPath('', spanish).length);
 const alternateRoute = route === '404.html' ? '' : route;
 const alternate = localPath(alternateRoute, !spanish);
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const tabTitle = title ? `${title} | ${data.name}` : `${data.name} | ${t('Robot Memory and Cognition', 'Memoria y cognición robótica')}`;
 ---
 <!doctype html>
 <html lang={spanish ? "es" : "en"}>
@@ -25,14 +26,14 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? t(data.introduction, 'Investigación sobre aprendizaje y memoria en robótica.')} />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href={pathTo('miranda-icon-v3.png')} type="image/png" sizes="64x64" />
-    <link rel="icon" href={pathTo('miranda-icon-v3.svg')} type="image/svg+xml" sizes="any" />
+    <link rel="icon" href={pathTo('mrmr-mark.png')} type="image/png" sizes="64x64" />
+    <link rel="icon" href={pathTo('mrmr-mark.svg')} type="image/svg+xml" sizes="any" />
     {canonical && <link rel="canonical" href={canonical} />}
     {Astro.site && route !== '404.html' && <>
       <link rel="alternate" hreflang="en" href={new URL(localPath(route, false), Astro.site)} />
       <link rel="alternate" hreflang="es" href={new URL(localPath(route, true), Astro.site)} />
     </>}
-    <title>{title ? `${title} | ${data.name}` : `${data.name} | ${t('Robotics Research', 'Investigación en robótica')}`}</title>
+    <title>{tabTitle}</title>
     <script is:inline>
       try {
         const theme = localStorage.getItem('mm-theme');
@@ -44,7 +45,10 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <a class="skip" href="#main">{t('Skip to content', 'Saltar al contenido')}</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href={localPath('', spanish)} aria-label={t('Miranda Martínez home', 'Inicio de Miranda Martínez')}>MRMR</a>
+        <a class="brand" href={localPath('', spanish)} aria-label={t('Miranda Martínez home', 'Inicio de Miranda Martínez')}>
+          <img src={pathTo('mrmr-mark.svg')} width="24" height="24" alt="" />
+          <span>MRMR</span>
+        </a>
         <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
           <span class="menu-icon" aria-hidden="true"></span>
           <span data-menu-label>{t("Menu", "Menú")}</span>

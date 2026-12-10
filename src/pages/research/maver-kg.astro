@@ -10,7 +10,8 @@ const destination = pathTo('publications/maver-kg/');
     <meta name="robots" content="noindex" />
     <meta http-equiv="refresh" content={`0;url=${destination}`} />
     <link rel="canonical" href={Astro.site ? new URL(destination, Astro.site) : destination} />
-    <title>MAVer-KG paper overview</title>
+    <link rel="icon" href={pathTo('mrmr-mark.svg')} type="image/svg+xml" />
+    <title>MAVer-KG | Miranda Martínez</title>
   </head>
   <body><a href={destination}>Open the MAVer-KG paper overview</a></body>
 </html>

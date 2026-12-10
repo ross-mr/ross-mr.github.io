@@ -12,7 +12,7 @@ const profile = await getProfile();
 const { data } = profile;
 const { Content } = await render(profile);
 ---
-<Site title={t("About", "Sobre mí")} description={data.introduction}>
+<Site title={t("About", "Sobre mí")} description={t('My path from mechatronics to robot cognition, through Mexico City, Sweden, and Barcelona.', 'Mi trayectoria de la mecatrónica a la cognición robótica, entre Ciudad de México, Suecia y Barcelona.')}>
   <div class="shell interior">
     <div class="about-intro">
       <PageHeading title={t("About", "Sobre mí")} lead={data.affiliation} />

@@ -72,6 +72,6 @@ journey:
       href: /research/robot-memory/
 ---
 
-My vision is for robots to learn from the time they spend with people. I’m interested in robot cognition because it brings together the abilities this takes: making sense of experience, reflecting on past actions, and adapting when a new situation calls for a different response.
+I want robots to get better at helping people as they spend time with them. When a robot returns to a familiar task, I want it to draw on what it learned before, notice what has changed, and adapt how it helps. That’s the kind of robot cognition I want to work toward.
 
-Before starting my PhD in Barcelona, I worked on multi-agent methods for building and verifying knowledge graphs. That work informs how I think about structuring information that robots can reason about.
+I came to robotics through mechatronics in Mexico City, where I helped build a low-cost robotic arm with my university team. During my master’s in Sweden, I worked on turning technical documents into knowledge graphs. I’m now based in Barcelona for my PhD, bringing those two perspectives together through questions about how robots make sense of what happens around them.
