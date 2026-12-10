@@ -1,13 +1,15 @@
 ---
+import { translator } from '../site';
+const t = translator(Astro.url.pathname);
 import CopyIcon from './CopyIcon.astro';
 
 interface Props { citation: string; }
 const { citation } = Astro.props;
 ---
 <details class="bibtex">
-  <summary>BibTeX citation</summary>
+  <summary>{t("BibTeX citation", "Cita en formato BibTeX")}</summary>
   <div class="bibtex-entry">
-    <CopyIcon target="bibtex-citation" label="Copy BibTeX" />
+    <CopyIcon target="bibtex-citation" label={t("Copy BibTeX", "Copiar BibTeX")} />
     <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex-citation">{citation.trim()}</code></pre>
   </div>
 </details>

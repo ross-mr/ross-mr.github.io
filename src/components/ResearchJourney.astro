@@ -1,5 +1,7 @@
 ---
-import { pathTo } from '../site';
+import { isSpanish, localPath } from '../site';
+import { spanishJourney } from '../translations/journey';
+const spanish = isSpanish(Astro.url.pathname);
 
 interface Milestone {
   title: string;
@@ -9,7 +11,12 @@ interface Milestone {
 }
 interface Props { milestones: Milestone[]; }
 const { milestones } = Astro.props;
-const latestFirst = [...milestones].reverse();
+const latestFirst = [...milestones].reverse().map((milestone) => {
+  const translation = spanish && spanishJourney[milestone.title];
+  if (!translation) return milestone;
+  const [title, period, summary, label] = translation;
+  return { title, period, summary, link: milestone.link && { ...milestone.link, label: label ?? milestone.link.label } };
+});
 ---
 <ol class="career-timeline">
   {latestFirst.map(({ title, period, summary, link }, index) => <li>
@@ -20,7 +27,7 @@ const latestFirst = [...milestones].reverse();
       </summary>
       <div class="milestone-detail answer-reveal">
         <p>{summary}</p>
-        {link && <a class="text-link" href={link.href.startsWith('/') ? pathTo(link.href) : link.href}>{link.label}</a>}
+        {link && <a class="text-link" href={link.href.startsWith('/') ? localPath(link.href, spanish) : link.href}>{link.label}</a>}
       </div>
     </details>
   </li>)}

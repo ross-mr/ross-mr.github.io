@@ -1,30 +1,40 @@
 ---
 import Site from '../../layouts/Site.astro';
 import PageHeading from '../../components/PageHeading.astro';
+import { topicLabel } from '../../translations/topics';
 import MemoryCover from '../../components/MemoryCover.astro';
-import { getProfile, getResearch, pathTo } from '../../site';
+import { getProfile, getResearch, translator, isSpanish, localPath } from '../../site';
 
 const { data } = await getProfile();
+const t = translator(Astro.url.pathname);
+const spanish = isSpanish(Astro.url.pathname);
+const question = t(data.question, '¿Cómo pueden los robots convertir sus experiencias en conocimiento reutilizable?');
+const spanishSummaries: Record<string, string> = {
+  'Robot memory & cognition': 'Cómo organizan, recuperan y revisan sus experiencias los robots.',
+  'World models': 'Cómo las representaciones latentes capturan los cambios del entorno.',
+  'Neurosymbolic AI': 'Cómo las representaciones aprendidas pueden servir para el razonamiento estructurado.',
+  'Continual learning': 'Cómo los agentes se adaptan y razonan a partir de nuevas experiencias.',
+};
 const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'robot-memory');
 ---
-<Site title="Research" description={data.question}>
+<Site title={t("Research", "Investigación")} description={question}>
   <div class="shell interior">
-    <PageHeading title="Research" lead={data.question} />
+    <PageHeading title={t("Research", "Investigación")} lead={question} />
     {thesis && <section class="thesis-feature" aria-labelledby="thesis-feature-title">
       <div>
-        <p class="eyebrow">{thesis.data.status}</p>
-        <h2 id="thesis-feature-title">{thesis.data.title}</h2>
-        <p>{thesis.data.summary}</p>
+        <p class="eyebrow">{t(thesis.data.status, 'Tesis doctoral en curso')}</p>
+        <h2 id="thesis-feature-title">{t(thesis.data.title, 'Memoria a largo plazo e introspección')}</h2>
+        <p>{t(thesis.data.summary, 'Investigo cómo los robots pueden usar la memoria episódica para revisar sus propias acciones y decidir qué comprobar o hacer después.')}</p>
         <div class="actions">
-          <a class="button primary" href={pathTo(`research/${thesis.id}/`)}>Read about my PhD</a>
+          <a class="button primary" href={localPath(`research/${thesis.id}/`, spanish)}>{t('Read about my PhD', 'Conocer mi investigación doctoral')}</a>
         </div>
       </div>
       <MemoryCover />
     </section>}
     <section id="research-interests" class="home-section" aria-labelledby="interests">
-      <div class="section-head"><h2 id="interests">Research interests</h2></div>
+      <div class="section-head"><h2 id="interests">{t('Research interests', 'Áreas de interés')}</h2></div>
       <div class="interest-grid">
-        {data.interests.map(({ title, summary }) => <article><h3>{title}</h3><p>{summary}</p></article>)}
+        {data.interests.map(({ title, summary }) => <article><h3>{topicLabel(title, spanish)}</h3><p>{spanish ? spanishSummaries[title] ?? summary : summary}</p></article>)}
       </div>
     </section>
   </div>

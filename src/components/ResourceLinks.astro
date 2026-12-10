@@ -1,9 +1,11 @@
 ---
+import { translator } from '../site';
+const t = translator(Astro.url.pathname);
 interface Props { links: { label: string; url?: string }[]; }
 const { links } = Astro.props;
 ---
-{links.length > 0 && <ul class="resource-links" aria-label="Resources">
+{links.length > 0 && <ul class="resource-links" aria-label={t("Resources", "Recursos")}>
   {links.map(({ label, url }) => <li>
-    {url ? <a href={url}>{label}</a> : <span>{label} <small>· Unverified</small></span>}
+    {url ? <a href={url}>{label}</a> : <span>{label} <small>{t("· Unverified", "· Sin verificar")}</small></span>}
   </li>)}
 </ul>}

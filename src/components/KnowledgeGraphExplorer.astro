@@ -1,9 +1,11 @@
 ---
+import { translator } from '../site';
+const t = translator(Astro.url.pathname);
 const stages = [
-  { title: 'Extract', action: 'Verify candidates', summary: 'The extractor proposes a triple. The normalizer maps “is equipped with” to hasPart.' },
-  { title: 'Verify', action: 'Infer a relationship', summary: 'The commonsense verifier accepts the wheels relationship and rejects the fruit candidate.' },
-  { title: 'Infer', action: 'Match and update', summary: 'The reasoner proposes a category for Car. The inferred triple goes through the verifier too.' },
-  { title: 'Update', action: 'Start over', summary: 'The matcher checks which verified triples already exist. The curator and updater prepare and add the new entries.' },
+  { title: t("Extract", "Extraer"), action: t("Verify candidates", "Verificar candidatos"), summary: t("The extractor proposes a triple. The normalizer maps “is equipped with” to hasPart.", "El extractor propone un triple. El normalizador convierte «is equipped with» en hasPart.") },
+  { title: t("Verify", "Verificar"), action: t("Infer a relationship", "Inferir una relación"), summary: t("The commonsense verifier accepts the wheels relationship and rejects the fruit candidate.", "El verificador de sentido común acepta la relación con las ruedas y rechaza la propuesta sobre la fruta.") },
+  { title: t("Infer", "Inferir"), action: t("Match and update", "Comparar y actualizar"), summary: t("The reasoner proposes a category for Car. The inferred triple goes through the verifier too.", "El agente de razonamiento propone una categoría para Car. El triple inferido también pasa por el verificador.") },
+  { title: t("Update", "Actualizar"), action: t("Start over", "Volver a empezar"), summary: t("The matcher checks which verified triples already exist. The curator and updater prepare and add the new entries.", "El sistema comprueba qué triples verificados ya existen. El curador y el actualizador preparan y añaden las entradas nuevas.") },
 ] as const;
 const triples = [
   { relation: 'hasPart', object: 'Wheels' },
@@ -12,35 +14,35 @@ const triples = [
 ] as const;
 ---
 <maver-walkthrough class="walkthrough" aria-labelledby="maver-walkthrough-title">
-  <h2 id="maver-walkthrough-title">From a sentence to a graph</h2>
-  <p class="intro-text">Step through the paper’s car example and see which relationships reach the graph.</p>
-  <div class="source"><span>Source sentence</span><blockquote>“Car is equipped with wheels.”</blockquote></div>
+  <h2 id="maver-walkthrough-title">{t("From a sentence to a graph", "De una frase a un grafo")}</h2>
+  <p class="intro-text">{t("Step through the paper’s car example and see which relationships reach the graph.", "Explora el ejemplo del coche y observa qué relaciones se incorporan al grafo.")}</p>
+  <div class="source"><span>{t("Source sentence", "Frase original")}</span><blockquote>“Car is equipped with wheels.”</blockquote></div>
 
-  <div class="stages" role="group" aria-label="Pipeline stages" data-stages hidden>
+  <div class="stages" role="group" aria-label={t("Pipeline stages", "Etapas del proceso")} data-stages hidden>
     {stages.map(({ title }, index) => <button type="button" data-stage={index} aria-pressed={index === 0}>{title}</button>)}
   </div>
 
   <div class="workspace">
     <div class="candidates">
-      <h3>Candidate triples</h3>
+      <h3>{t("Candidate triples", "Triples candidatos")}</h3>
       <p class="stage-summary" data-summary>{stages[0].summary}</p>
       <ul class="ledger">
         {triples.map(({ relation, object }, index) => <li data-candidate={index} hidden={index !== 0}>
           <div class="triple"><span>Car</span><code>{relation}</code><span>{object}</span></div>
-          <span class="verdict" data-verdict>{index === 0 ? 'Normalized' : ''}</span>
+          <span class="verdict" data-verdict>{index === 0 ? t("Normalized", "Normalizado") : ''}</span>
         </li>)}
       </ul>
     </div>
 
     <div class="graph">
-      <h3>Stored graph</h3>
-      <label data-seed-control hidden><input type="checkbox" data-seed checked /> Start with Car classified as Vehicle</label>
-      <div class="graph-board" role="group" aria-label="Relationships stored in the graph">
+      <h3>{t("Stored graph", "Grafo almacenado")}</h3>
+      <label data-seed-control hidden><input type="checkbox" data-seed checked /> {t("Start with Car classified as Vehicle", "Empezar con Car clasificado como Vehicle")}</label>
+      <div class="graph-board" role="group" aria-label={t("Relationships stored in the graph", "Relaciones almacenadas en el grafo")}>
         <span class="graph-node graph-root">Car</span>
         <div class="graph-edges">
           <div class="graph-edge" data-vehicle><code><span>isA</span></code><span class="graph-node">Vehicle</span></div>
           <div class="graph-edge" data-wheels hidden><code><span>hasPart</span></code><span class="graph-node">Wheels</span></div>
-          <p data-empty hidden>Car has no stored relationships yet.</p>
+          <p data-empty hidden>{t("Car has no stored relationships yet.", "Car todavía no tiene relaciones almacenadas.")}</p>
         </div>
       </div>
     </div>
@@ -50,7 +52,7 @@ const triples = [
     <button class="button primary" type="button" data-next>{stages[0].action}</button>
     <p data-status role="status"></p>
   </div>
-  <p class="walkthrough-note">Illustrated walkthrough using preset triples from the architecture figure. The starting-graph toggle lets you compare the same inference with and without a duplicate.</p>
+  <p class="walkthrough-note">{t("Illustrated walkthrough using preset triples from the architecture figure. The starting-graph toggle lets you compare the same inference with and without a duplicate.", "Demostración con triples tomados de la figura de arquitectura. Cambia el grafo inicial para comparar qué ocurre cuando la relación inferida ya existe.")}</p>
   {stages.map(({ action, summary }, index) => <template data-copy={index} data-action={action}>{summary}</template>)}
 </maver-walkthrough>
 
@@ -121,6 +123,7 @@ const triples = [
 </style>
 
 <script>
+  const t = (en: string, es: string) => document.documentElement.lang === 'es' ? es : en;
   class MaverWalkthrough extends HTMLElement {
     connectedCallback() {
       const stages = this.querySelector<HTMLElement>('[data-stages]');
@@ -142,11 +145,11 @@ const triples = [
       const render = (announce = true) => {
         const updated = current === 3;
         const outcomes = [
-          updated ? ['added', 'Added'] : current === 0 ? ['normalized', 'Normalized'] : ['accepted', 'Passed verifier'],
-          ['rejected', 'Rejected by verifier'],
+          updated ? ['added', t("Added", "Añadido")] : current === 0 ? ['normalized', t("Normalized", "Normalizado")] : ['accepted', t("Passed verifier", "Verificación superada")],
+          ['rejected', t("Rejected by verifier", "Rechazado por el verificador")],
           updated
-            ? seed.checked ? ['duplicate', 'Already stored'] : ['added', 'Added']
-            : ['accepted', 'Inferred · passed verifier'],
+            ? seed.checked ? ['duplicate', t("Already stored", "Ya almacenado")] : ['added', t("Added", "Añadido")]
+            : ['accepted', t("Inferred · passed verifier", "Inferido · verificación superada")],
         ];
         candidates.forEach((row, index) => {
           row.hidden = index > current;
@@ -164,8 +167,8 @@ const triples = [
         buttons.forEach((button, index) => { button.setAttribute('aria-pressed', String(index === current)); });
         if (announce) {
           status.textContent = updated
-            ? seed.checked ? 'One relationship added. One duplicate skipped.' : 'Two relationships added.'
-            : buttons[current].textContent + ' stage selected.';
+            ? seed.checked ? t("One relationship added. One duplicate skipped.", "Se añadió una relación y se omitió un duplicado.") : t("Two relationships added.", "Se añadieron dos relaciones.")
+            : buttons[current].textContent;
         }
       };
       buttons.forEach((button, index) => {

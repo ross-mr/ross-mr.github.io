@@ -14,3 +14,16 @@ export async function getResearch() {
   const entries = await getCollection('research', ({ data }) => !data.draft);
   return entries.sort((a, b) => a.data.order - b.data.order);
 }
+
+export function isSpanish(pathname: string) {
+  return pathname === pathTo('es') || pathname.startsWith(pathTo('es/'));
+}
+
+export function localPath(path: string, spanish: boolean) {
+  return pathTo((spanish ? 'es/' : '') + path.replace(/^\//, ''));
+}
+
+export function translator(pathname: string) {
+  const spanish = isSpanish(pathname);
+  return (english: string, translation: string) => spanish ? translation : english;
+}

@@ -1,33 +1,35 @@
 ---
+import { translator } from '../site';
+const t = translator(Astro.url.pathname);
 const stages = [
   {
-    label: 'Review episode',
-    title: 'The cup slipped after release',
+    label: t("Review episode", "Revisar el episodio"),
+    title: t("The cup slipped after release", "La taza resbaló al soltarla"),
     phase: 'episode',
-    details: 'The robot’s log records three events in order.',
-    events: ['A hand touched the cup.', 'The robot opened its gripper.', 'The cup slipped.'],
+    details: t("The robot’s log records three events in order.", "El registro del robot contiene tres eventos en orden."),
+    events: [t("A hand touched the cup.", "Una mano tocó la taza."), t("The robot opened its gripper.", "El robot abrió la pinza."), t("The cup slipped.", "La taza resbaló.")],
   },
   {
-    label: 'Reflect',
-    title: 'What did the robot check?',
+    label: t("Reflect", "Reflexionar"),
+    title: t("What did the robot check?", "¿Qué comprobó el robot?"),
     phase: 'reflection',
-    details: 'The episode records contact as the release cue. Whether the person had a secure grip was still unknown.',
+    details: t("The episode records contact as the release cue. Whether the person had a secure grip was still unknown.", "El episodio registra el contacto como señal para soltar la taza. El robot aún no sabía si la persona la sujetaba con firmeza."),
     events: [],
   },
   {
-    label: 'Retry handover',
-    title: 'The robot checks before releasing',
+    label: t("Retry handover", "Repetir la entrega"),
+    title: t("The robot checks before releasing", "El robot comprueba el agarre antes de soltar"),
     phase: 'retry',
-    details: 'Test what the robot does when it detects contact, then give it a separate grip confirmation.',
+    details: t("Test what the robot does when it detects contact, then give it a separate grip confirmation.", "Prueba qué hace el robot al detectar el contacto y luego confirma el agarre por separado."),
     events: [],
   },
 ] as const;
 ---
 <episode-review class="episode-review" data-phase="episode" aria-labelledby="episode-review-title">
-  <h2 id="episode-review-title">When should I let go?</h2>
-  <p class="intro-text">Review a past handover, then test what the robot checks before releasing the cup again.</p>
+  <h2 id="episode-review-title">{t("When should I let go?", "¿Cuándo debería soltar la taza?")}</h2>
+  <p class="intro-text">{t("Review a past handover, then test what the robot checks before releasing the cup again.", "Revisa una entrega anterior y comprueba qué verifica el robot antes de volver a soltar la taza.")}</p>
 
-  <div class="steps" role="group" aria-label="Review the episode" data-steps hidden>
+  <div class="steps" role="group" aria-label={t("Review the episode", "Revisar el episodio")} data-steps hidden>
     {stages.map(({ label, phase }, index) => <button type="button" class="button secondary" data-stage={phase} aria-pressed={index === 0}>{label}</button>)}
   </div>
 
@@ -35,14 +37,14 @@ const stages = [
     <div class="scene-frame">
     <div class="scene" data-scene aria-hidden="true">
       <span class="actor robot-label">Robot</span>
-      <span class="actor person-label">Person</span>
+      <span class="actor person-label">{t("Person", "Persona")}</span>
       <div class="robot-arm"><b></b><i></i><i></i></div>
       <div class="hand"><i class="sleeve"></i><i class="palm"></i><i class="fingers"></i><i class="thumb"></i></div>
       <div class="cup"><i></i></div>
       <div class="table"></div>
       </div>
       <div class="scene-footer">
-        <span class="cue" data-cue>Episode recorded</span>
+        <span class="cue" data-cue>{t("Episode recorded", "Episodio registrado")}</span>
         <span class="progress" aria-hidden="true"><i data-progress></i></span>
       </div>
     </div>
@@ -52,21 +54,21 @@ const stages = [
         <h3>{title}</h3>
         <p class:list={[phase === 'reflection' && 'reflection']}>{details}</p>
         {events.length > 0 && <>
-          <ol class="event-log" aria-label="Recorded events">{events.map((event) => <li data-event>{event}</li>)}</ol>
-          <button type="button" class="button secondary replay" data-replay hidden>Play handover</button>
+          <ol class="event-log" aria-label={t("Recorded events", "Eventos registrados")}>{events.map((event) => <li data-event>{event}</li>)}</ol>
+          <button type="button" class="button secondary replay" data-replay hidden>{t("Play handover", "Reproducir entrega")}</button>
         </>}
         {phase === 'retry' && <div class="retry-controls">
-          <button type="button" class="button secondary" data-contact>Detect contact</button>
-          <button type="button" class="button primary" data-grip disabled>Confirm grip</button>
-          <p data-result role="status">Holding the cup while waiting for confirmation.</p>
+          <button type="button" class="button secondary" data-contact>{t("Detect contact", "Detectar contacto")}</button>
+          <button type="button" class="button primary" data-grip disabled>{t("Confirm grip", "Confirmar agarre")}</button>
+          <p data-result role="status">{t("Holding the cup while waiting for confirmation.", "El robot sostiene la taza mientras espera la confirmación.")}</p>
         </div>}
       </section>)}
     </div>
   </div>
 
   <details class="notes">
-    <summary>What the robot remembers</summary>
-    <p>The episode stores the event order and the release cue that the controller logged. The robot uses that record to explain its action and identify a check it skipped. This simulation treats grip confirmation as a separate input. It leaves the cause of the slip open.</p>
+    <summary>{t("What the robot remembers", "Qué recuerda el robot")}</summary>
+    <p>{t("The episode stores the event order and the release cue that the controller logged. The robot uses that record to explain its action and identify a check it skipped. This simulation treats grip confirmation as a separate input. It leaves the cause of the slip open.", "El episodio guarda el orden de los eventos y la señal que llevó al controlador a soltar la taza. El robot revisa el registro para detectar una comprobación que omitió. En la simulación, la confirmación del agarre es una señal independiente. La causa del deslizamiento sigue siendo incierta.")}</p>
   </details>
 </episode-review>
 
@@ -191,10 +193,11 @@ const stages = [
 </style>
 
 <script>
+  const t = (en: string, es: string) => document.documentElement.lang === 'es' ? es : en;
   const beats = [
-    { time: 520, cue: 'Contact detected' },
-    { time: 1120, cue: 'Gripper opens' },
-    { time: 1640, cue: 'Cup slips' },
+    { time: 520, cue: t("Contact detected", "Contacto detectado") },
+    { time: 1120, cue: t("Gripper opens", "La pinza se abre") },
+    { time: 1640, cue: t("Cup slips", "La taza resbala") },
   ] as const;
   const duration = 2320;
   const ease = (time: number, start: number, end: number) => {
@@ -245,8 +248,8 @@ const stages = [
           this.removeAttribute('data-contact-ready');
           contactButton.disabled = false;
           confirm.disabled = true;
-          result.textContent = 'Holding the cup while waiting for confirmation.';
-          cue.textContent = this.dataset.phase === 'retry' ? 'Robot supporting cup' : 'Episode recorded';
+          result.textContent = t("Holding the cup while waiting for confirmation.", "El robot sostiene la taza mientras espera la confirmación.");
+          cue.textContent = this.dataset.phase === 'retry' ? t("Robot supporting cup", "El robot sostiene la taza") : t("Episode recorded", "Episodio registrado");
           markEvent(-1);
           for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
           for (const panel of panels) panel.hidden = panel.dataset.panel !== this.dataset.phase;
@@ -257,18 +260,18 @@ const stages = [
         this.setAttribute('data-contact-ready', '');
         contactButton.disabled = true;
         confirm.disabled = false;
-        cue.textContent = 'Contact detected';
-        result.textContent = 'Contact detected. The robot keeps supporting the cup while grip is still unknown.';
+        cue.textContent = t("Contact detected", "Contacto detectado");
+        result.textContent = t("Contact detected. The robot keeps supporting the cup while grip is still unknown.", "Contacto detectado. El robot sigue sosteniendo la taza porque todavía no ha confirmado el agarre.");
       });
       confirm.addEventListener('click', () => {
         confirm.disabled = true;
         this.setAttribute('data-grip-ready', '');
-        cue.textContent = 'Grip confirmed';
-        result.textContent = 'Grip confirmed. The robot can now open its gripper.';
+        cue.textContent = t("Grip confirmed", "Agarre confirmado");
+        result.textContent = t("Grip confirmed. The robot can now open its gripper.", "Agarre confirmado. El robot ya puede abrir la pinza.");
         const release = () => {
           this.setAttribute('data-confirmed', '');
-          cue.textContent = 'Cup transferred';
-          result.textContent = 'Handover complete. The robot released after the grip check.';
+          cue.textContent = t("Cup transferred", "Taza entregada");
+          result.textContent = t("Handover complete. The robot released after the grip check.", "Entrega completada. El robot soltó la taza tras comprobar el agarre.");
         };
         if (reducedMotion.matches) release();
         else this.transfer = window.setTimeout(release, 440);
@@ -279,7 +282,7 @@ const stages = [
         replay.hidden = reducedMotion.matches;
         if (reducedMotion.matches && this.hasAttribute('data-playing')) {
           settle();
-          cue.textContent = 'Episode recorded';
+          cue.textContent = t("Episode recorded", "Episodio registrado");
           markEvent(-1);
         }
       };
@@ -304,7 +307,7 @@ const stages = [
           progress.style.setProperty('--progress', String(Math.max(0, time / duration)));
           const current = beats.filter(({ time: threshold }) => time >= threshold).length - 1;
           if (current !== lastEvent) {
-            cue.textContent = current < 0 ? 'Hand approaches' : beats[current].cue;
+            cue.textContent = current < 0 ? t("Hand approaches", "La mano se acerca") : beats[current].cue;
             markEvent(current);
             lastEvent = current;
           }
@@ -312,7 +315,7 @@ const stages = [
             this.frame = requestAnimationFrame(draw);
           } else {
             settle();
-            replay.textContent = 'Replay handover';
+            replay.textContent = t("Replay handover", "Repetir la animación");
           }
         };
         draw(started);

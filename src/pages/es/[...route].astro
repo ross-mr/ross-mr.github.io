@@ -1,0 +1,37 @@
+---
+import Home from '../index.astro';
+import About from '../about.astro';
+import Contact from '../cv-contact.astro';
+import FavoritePapers from '../favorite-papers.astro';
+import Research from '../research/index.astro';
+import ResearchDetail from '../research/[id].astro';
+import Publications from '../publications/index.astro';
+import PublicationDetail from '../publications/[id].astro';
+import { getCollection } from 'astro:content';
+import { getResearch } from '../../site';
+
+export async function getStaticPaths() {
+  const research = await getResearch();
+  const publications = await getCollection('publications', ({ data }) => !data.draft);
+  return [
+    { params: { route: undefined }, props: { view: 'home' } },
+    ...['about', 'cv-contact', 'favorite-papers', 'research', 'publications'].map((view) => ({
+      params: { route: view }, props: { view },
+    })),
+    ...research.map((entry) => ({ params: { route: `research/${entry.id}` }, props: { view: 'research-detail', entry } })),
+    ...publications.map((entry) => ({ params: { route: `publications/${entry.id}` }, props: { view: 'publication-detail', entry } })),
+  ];
+}
+const { view, entry } = Astro.props;
+const Page = {
+  home: Home,
+  about: About,
+  'cv-contact': Contact,
+  'favorite-papers': FavoritePapers,
+  research: Research,
+  publications: Publications,
+  'research-detail': ResearchDetail,
+  'publication-detail': PublicationDetail,
+}[view];
+---
+<Page entry={entry} />

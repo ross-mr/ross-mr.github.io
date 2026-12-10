@@ -1,25 +1,27 @@
 ---
+import { translator } from '../site';
+const t = translator(Astro.url.pathname);
 interface Props { email: string; endpoint?: string; }
 const { email, endpoint } = Astro.props;
 ---
 <div class="contact-form">
   <form method="post" action={endpoint} data-draft-recipient={endpoint ? undefined : email} hidden={!endpoint}>
     <div class="contact-fields">
-      <label>Your name<input name="name" autocomplete="name" required maxlength="100" /></label>
-      <label>Your email<input type="email" name="email" autocomplete="email" required maxlength="254" /></label>
-      <label class="wide">Subject
+      <label>{t('Your name', 'Tu nombre')}<input name="name" autocomplete="name" required maxlength="100" /></label>
+      <label>{t('Your email', 'Tu correo electrónico')}<input type="email" name="email" autocomplete="email" required maxlength="254" /></label>
+      <label class="wide">{t('Subject', 'Asunto')}
         <select name="subject">
-          <option value="Hello">Say hello</option>
-          <option value="Research">Talk research</option>
-          <option value="Music recommendation">Recommend a song</option>
+          <option value="Hello">{t("Say hello", "Saludar")}</option>
+          <option value="Research">{t("Talk research", "Hablar de investigación")}</option>
+          <option value="Music recommendation">{t("Recommend a song", "Recomendar una canción")}</option>
         </select>
       </label>
-      <label class="wide">Message<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+      <label class="wide">{t('Message', 'Mensaje')}<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
     </div>
-    {!endpoint && <p class="muted">Opens a draft in your email app so you can send it yourself.</p>}
-    <button class="button primary" type="submit">{endpoint ? 'Send message' : 'Open email draft'}</button>
+    {!endpoint && <p class="muted">{t("Opens a draft in your email app so you can send it yourself.", "Abre un borrador en tu aplicación de correo para que puedas enviarlo.")}</p>}
+    <button class="button primary" type="submit">{endpoint ? t('Send message', 'Enviar mensaje') : t('Open email draft', 'Abrir borrador de correo')}</button>
   </form>
-  {!endpoint && <noscript><p>Use the email address above to get in touch.</p></noscript>}
+  {!endpoint && <noscript><p>{t("Use the email address above to get in touch.", "Usa la dirección de correo indicada arriba para ponerte en contacto.")}</p></noscript>}
 </div>
 
 <style>

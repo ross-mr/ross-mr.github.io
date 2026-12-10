@@ -3,15 +3,18 @@ import { render } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import ResearchJourney from '../components/ResearchJourney.astro';
 import PageHeading from '../components/PageHeading.astro';
-import { getProfile, pathTo } from '../site';
+import { getProfile, pathTo, translator, isSpanish } from '../site';
+import { Content as SpanishBio } from '../translations/about.es.md';
+const t = translator(Astro.url.pathname);
+const spanish = isSpanish(Astro.url.pathname);
 const profile = await getProfile();
 const { data } = profile;
 const { Content } = await render(profile);
 ---
-<Site title="About" description={data.introduction}>
+<Site title={t("About", "Sobre mí")} description={data.introduction}>
   <div class="shell interior">
     <div class="about-intro">
-      <PageHeading title="About" lead={data.affiliation} />
+      <PageHeading title={t("About", "Sobre mí")} lead={data.affiliation} />
       <img
         class="about-photo"
         src={pathTo('images/miranda-presenting-420.webp')}
@@ -19,16 +22,16 @@ const { Content } = await render(profile);
         sizes="(max-width: 440px) 90vw, (max-width: 680px) 390px, (max-width: 1150px) 36vw, 420px"
         width="420"
         height="560"
-        alt={`${data.name} presenting a knowledge graph beside a projection screen`}
+        alt={t(`${data.name} presenting a knowledge graph beside a projection screen`, `${data.name} presenta un grafo de conocimiento junto a una pantalla de proyección`)}
       />
       <div id="bio" class="prose about-bio">
-        <Content />
-        {data.lab && <p>I’m part of the <a href={data.lab.url}>{data.lab.name}</a> at IRI.</p>}
-        {data.project && <p>I’m a {data.project.role} on the <a href={data.project.url}>{data.project.name} project</a>.</p>}
+        {spanish ? <SpanishBio /> : <Content />}
+        {data.lab && <p>{t('I’m part of the ', 'Formo parte del ')}<a href={data.lab.url}>{data.lab.name}</a>{t(' at IRI.', ' en el IRI.')}</p>}
+        {data.project && <p>{t('I’m a collaborator on the ', 'Colaboro en el proyecto ')}<a href={data.project.url}>{data.project.name}{t(' project', '')}</a>.</p>}
       </div>
     </div>
     <section id="timeline" class="home-section" aria-labelledby="trajectory">
-      <div class="section-head"><h2 id="trajectory">Research & career timeline</h2></div>
+      <div class="section-head"><h2 id="trajectory">{t('Research & career timeline', 'Trayectoria académica y profesional')}</h2></div>
       <ResearchJourney milestones={data.journey} />
     </section>
   </div>

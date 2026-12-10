@@ -2,8 +2,10 @@
 import Site from '../layouts/Site.astro';
 import ProfilePortrait from '../components/ProfilePortrait.astro';
 import ListeningPick from '../components/ListeningPick.astro';
-import { getProfile, pathTo } from '../site';
+import { getProfile, pathTo, translator, isSpanish, localPath } from '../site';
 const { data } = await getProfile();
+const t = translator(Astro.url.pathname);
+const spanish = isSpanish(Astro.url.pathname);
 
 ---
 <Site>
@@ -11,10 +13,10 @@ const { data } = await getProfile();
     <section class:list={['hero', !data.portrait && 'hero-without-portrait']} aria-labelledby="name">
       <div class="hero-copy">
         <h1 id="name">{data.name}</h1>
-        <p class="intro">{data.introduction}</p>
+        <p class="intro">{t(data.introduction, 'Soy investigadora doctoral en el Institut de Robòtica i Informàtica Industrial (CSIC–UPC). Estudio cómo los robots pueden aprender de sus experiencias, organizarlas y razonar a partir de ellas.')}</p>
         <div class="actions">
-          <a class="button primary" href={pathTo('research/')}>Explore research</a>
-          {data.cv && <a class="hero-cv text-link" href={pathTo(data.cv)}>View CV (PDF)</a>}
+          <a class="button primary" href={localPath('research/', spanish)}>{t('Explore research', 'Explorar investigación')}</a>
+          {data.cv && <a class="hero-cv text-link" href={pathTo(data.cv)}>{t('View CV (PDF)', 'Ver CV (PDF)')}</a>}
         </div>
       </div>
       {data.portrait && <ProfilePortrait name={data.name} portrait={data.portrait} variants={data.portraitVariants} class="home-portrait" priority sizes="(max-width: 680px) 124px, (max-width: 814px) 270px, (max-width: 900px) calc((100vw - 92px) / 2.65), (max-width: 1312px) calc((95vw - 112px) / 2.65), 428px" />}

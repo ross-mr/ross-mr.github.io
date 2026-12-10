@@ -1,28 +1,38 @@
 ---
 import '@fontsource-variable/instrument-sans';
 import '../styles/site.css';
-import { getProfile, pathTo } from '../site';
+import { getProfile, isSpanish, localPath, pathTo, translator } from '../site';
 
 interface Props { title?: string; description?: string; }
 const { title, description } = Astro.props;
 const { data } = await getProfile();
+const spanish = isSpanish(Astro.url.pathname);
+const t = translator(Astro.url.pathname);
 const nav = [
-  ['Home', ''], ['Research', 'research/'], ['Publications', 'publications/'],
-  ['About', 'about/'], ['Favorite papers', 'favorite-papers/'], ['Contact', 'cv-contact/'],
-];
+  [t('Home', 'Inicio'), ''], [t('Research', 'Investigación'), 'research/'],
+  [t('Publications', 'Publicaciones'), 'publications/'], [t('About', 'Sobre mí'), 'about/'],
+  [t('Favorite papers', 'Lecturas favoritas'), 'favorite-papers/'], [t('Contact', 'Contacto'), 'cv-contact/'],
+] as const;
+const route = Astro.url.pathname.slice(localPath('', spanish).length);
+const alternateRoute = route === '404.html' ? '' : route;
+const alternate = localPath(alternateRoute, !spanish);
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={spanish ? "es" : "en"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description ?? data.introduction} />
+    <meta name="description" content={description ?? t(data.introduction, 'Investigación sobre aprendizaje y memoria en robótica.')} />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href={pathTo('miranda-icon-v3.png')} type="image/png" sizes="64x64" />
     <link rel="icon" href={pathTo('miranda-icon-v3.svg')} type="image/svg+xml" sizes="any" />
     {canonical && <link rel="canonical" href={canonical} />}
-    <title>{title ? `${title} | ${data.name}` : `${data.name} | Robotics Research`}</title>
+    {Astro.site && route !== '404.html' && <>
+      <link rel="alternate" hreflang="en" href={new URL(localPath(route, false), Astro.site)} />
+      <link rel="alternate" hreflang="es" href={new URL(localPath(route, true), Astro.site)} />
+    </>}
+    <title>{title ? `${title} | ${data.name}` : `${data.name} | ${t('Robotics Research', 'Investigación en robótica')}`}</title>
     <script is:inline>
       try {
         const theme = localStorage.getItem('mm-theme');
@@ -31,23 +41,27 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t('Skip to content', 'Saltar al contenido')}</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href={pathTo()} aria-label={`${data.name} home`}>MRMR</a>
+        <a class="brand" href={localPath('', spanish)} aria-label={t('Miranda Martínez home', 'Inicio de Miranda Martínez')}>MRMR</a>
         <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
           <span class="menu-icon" aria-hidden="true"></span>
-          <span data-menu-label>Menu</span>
+          <span data-menu-label>{t("Menu", "Menú")}</span>
         </button>
-        <nav id="main-navigation" aria-label="Main navigation">
+        <nav id="main-navigation" aria-label={t("Main navigation", "Navegación principal")}>
           {nav.map(([label, slug]) => {
-            const href = pathTo(slug);
+            const href = localPath(slug, spanish);
             const current = Astro.url.pathname === href ? 'page' :
               slug && Astro.url.pathname.startsWith(href) ? 'location' : undefined;
             return <a href={href} aria-current={current}>{label}</a>;
           })}
         </nav>
-        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <a class="language-switch" href={alternate + Astro.url.search} hreflang={spanish ? 'en' : 'es'} lang={spanish ? 'en' : 'es'} aria-label={spanish ? 'Read in English' : 'Leer en español'}>
+          <span class="language-full">{spanish ? 'English' : 'Español'}</span>
+          <span class="language-short" aria-hidden="true">{spanish ? 'EN' : 'ES'}</span>
+        </a>
+        <button class="theme-toggle" type="button" aria-label={t("Dark mode", "Modo oscuro")} aria-pressed="false" hidden>
           <span class="theme-icon" aria-hidden="true"></span>
         </button>
       </div>
@@ -56,13 +70,19 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <footer class="site-footer">
       <div class="shell footer-inner">
         <span>{data.name}</span>
-        <nav class="footer-links" aria-label="Footer">
-          <a href={pathTo('cv-contact/')}>CV &amp; Contact</a>
-          <a href={`mailto:${data.email}`}>Email</a>
+        <nav class="footer-links" aria-label={t("Footer", "Pie de página")}>
+          <a href={localPath('cv-contact/', spanish)}>{t('CV & Contact', 'CV y contacto')}</a>
+          <a href={`mailto:${data.email}`}>{t("Email", "Correo")}</a>
         </nav>
       </div>
     </footer>
     <script>
+      document.querySelector<HTMLAnchorElement>('.language-switch')?.addEventListener('click', (event) => {
+        if (event.currentTarget instanceof HTMLAnchorElement) {
+          event.currentTarget.hash = location.hash;
+          event.currentTarget.search = location.search;
+        }
+      });
       const revealDemo = () => {
         const demo = document.getElementById(location.hash.slice(1));
         if (demo instanceof HTMLDetailsElement && demo.matches('[data-demo]')) demo.open = true;
@@ -78,7 +98,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
         const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
         const setOpen = (open: boolean) => {
           menu.setAttribute('aria-expanded', String(open));
-          menuLabel.textContent = open ? 'Close' : 'Menu';
+          menuLabel.textContent = document.documentElement.lang === 'es' ? (open ? 'Cerrar' : 'Menú') : (open ? 'Close' : 'Menu');
         };
         menu.hidden = false;
         menu.addEventListener('click', () => setOpen(!isOpen()));

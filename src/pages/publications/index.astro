@@ -3,27 +3,29 @@ import { getCollection } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import MaverCover from '../../components/MaverCover.astro';
 import PageHeading from '../../components/PageHeading.astro';
-import { pathTo } from '../../site';
+import { translator, isSpanish, localPath } from '../../site';
 const papers = (await getCollection('publications', ({ data }) => !data.draft))
   .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
+const t = translator(Astro.url.pathname);
+const spanish = isSpanish(Astro.url.pathname);
 ---
-<Site title="Publications" description="Selected publications by Miranda Martínez.">
+<Site title={t("Publications", "Publicaciones")} description={t("Selected publications by Miranda Martínez.", "Publicaciones seleccionadas de Miranda Martínez.")}>
   <div class="shell interior">
-    <PageHeading title="Publications" lead="Selected papers and their supporting resources." />
+    <PageHeading title={t("Publications", "Publicaciones")} lead={t("Selected papers and their supporting resources.", "Artículos seleccionados y recursos relacionados.")} />
     {papers.map(({ id, data }) => <article class="publication">
-      <a class:list={['publication-entry', id === 'maver-kg' && 'with-cover']} href={pathTo(`publications/${id}/`)} aria-labelledby={`publication-${id}`}>
+      <a class:list={['publication-entry', id === 'maver-kg' && 'with-cover']} href={localPath(`publications/${id}/`, spanish)} aria-labelledby={`publication-${id}`}>
         {id === 'maver-kg' && <div class="publication-cover"><MaverCover /></div>}
         <div class="publication-copy">
           <div class="publication-meta">
             <time datetime={String(data.year)}>{data.year}</time>
             {data.status === 'Published' ?
-              <span class="published-badge">Published</span> : <span>{data.status}</span>}
+              <span class="published-badge">{t('Published', 'Publicado')}</span> : <span>{data.status}</span>}
           </div>
-          <h2 id={`publication-${id}`}>{data.title}</h2>
+          <h2 id={`publication-${id}`} lang="en">{data.title}</h2>
           <p>{data.authors.join(', ')}</p>
           <p class="muted">{data.venue}</p>
-          {data.summary && <p class="publication-summary">{data.summary}</p>}
-          <span class="text-link">Read the paper overview </span>
+          {data.summary && <p class="publication-summary">{id === 'maver-kg' ? t(data.summary, 'Un método multiagente para extraer, verificar y ampliar grafos de conocimiento a partir de texto.') : data.summary}</p>}
+          <span class="text-link">{t('Read the paper overview ', 'Leer la descripción del artículo')}</span>
         </div>
       </a>
     </article>)}

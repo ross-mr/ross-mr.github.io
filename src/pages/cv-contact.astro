@@ -2,34 +2,35 @@
 import Site from '../layouts/Site.astro';
 import CopyIcon from '../components/CopyIcon.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { getProfile, pathTo } from '../site';
+import { getProfile, pathTo, translator } from '../site';
 const { data } = await getProfile();
+const t = translator(Astro.url.pathname);
 const profiles = data.alphaxiv ? [...data.profiles, { label: 'alphaXiv', url: data.alphaxiv }] : data.profiles;
 ---
-<Site title="CV & Contact" description="Academic CV and contact information for Miranda Martínez.">
+<Site title={t("CV & Contact", "CV y contacto")} description={t("Academic CV and contact information for Miranda Martínez.", "CV académico y datos de contacto de Miranda Martínez.")}>
   <div class="shell interior contact-page">
     <header class="contact-hero">
       <div>
-        <h1>Let’s talk.</h1>
+        <h1>{t('Let’s talk.', 'Hablemos.')}</h1>
       </div>
       <div class="contact-address">
-        <p>{data.city}, Spain</p>
+        <p>{data.city}, {t("Spain", "España")}</p>
         <a href={data.affiliationUrl}>{data.affiliation}</a>
         <div class="email-actions">
           <a id="contact-email" href={`mailto:${data.email}`}>{data.email}</a>
-          <CopyIcon target="contact-email" label="Copy email address" />
+          <CopyIcon target="contact-email" label={t("Copy email address", "Copiar correo electrónico")} />
         </div>
       </div>
     </header>
 
 
     <details class="contact-compose">
-      <summary>Write a message <span>(or give me a music recommendation!)</span></summary>
+      <summary>{t("Write a message", "Escríbeme un mensaje")} <span>{t('(or give me a music recommendation!)', '(¡o recomiéndame una canción!)')}</span></summary>
       <ContactForm email={data.email} endpoint={data.contactEndpoint} />
     </details>
 
     {profiles.length > 0 && <section class="contact-section" id="profiles" aria-labelledby="profiles-title">
-      <h2 id="profiles-title">Profiles</h2>
+      <h2 id="profiles-title">{t('Profiles', 'Perfiles')}</h2>
       <ul class="profile-list">
         {profiles.map(({ label, url }) => <li>
           {url ? <a href={url}>{label}</a> : <span>{label}</span>}
@@ -38,8 +39,8 @@ const profiles = data.alphaxiv ? [...data.profiles, { label: 'alphaXiv', url: da
     </section>}
 
     {data.cv && <section class="contact-section" id="cv" aria-labelledby="cv-title">
-      <h2 id="cv-title">Curriculum vitae</h2>
-      <div><a class="button secondary" href={pathTo(data.cv)} download>Download CV (PDF) </a></div>
+      <h2 id="cv-title">{t('Curriculum vitae', 'Currículum')}</h2>
+      <div><a class="button secondary" href={pathTo(data.cv)} download>{t('Download CV (PDF) ', 'Descargar CV (PDF)')}</a></div>
     </section>}
   </div>
 </Site>
