@@ -1,7 +1,7 @@
 ---
 title: Long-term memory and introspection
 topic: Robot cognition
-summary: I study how episodic memory can support robot introspection. Robots can revisit past actions to decide what to check or do next. I use latent and structured representations to explore how robots can encode those experiences.
+summary: I study memory in robots and how it supports cognition over time. My current work focuses on episodic memory and how recalling specific experiences can help robots reflect on their actions and decide what to do next.
 artwork: memory
 status: PhD thesis in progress
 order: 1
@@ -20,6 +20,6 @@ links:
 
 My PhD thesis is titled *Bridging long-term memories with proactive and explainable robot introspection*.
 
-My thesis asks how robots can use long-term memory to reflect on their own behavior and inform future actions. I bring together latent world models and structured knowledge to represent experience, episodic memory to organize and retrieve it, and neurosymbolic reasoning to examine it. Continual learning matters because the robot needs to keep learning as it encounters new situations over time.
+My broader research is about memory as part of robot cognition. I want to understand how robots can build and update memories through experience, retain what matters, and use what they remember as they encounter new situations. I explore latent world models and structured knowledge as ways to represent experience, and neurosymbolic reasoning as a way to reason over it.
 
-I’m particularly interested in how a robot can revisit a specific experience to inspect what it did, what it observed, and what it still needs to check before acting again.
+My current work focuses on episodic memory for introspection. I study how a robot can revisit a specific experience to examine what it did, what it observed, and what it still needs to check before acting again.

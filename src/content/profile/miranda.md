@@ -72,6 +72,6 @@ journey:
       href: /research/robot-memory/
 ---
 
-I’m interested in robot cognition, especially how memory helps robots connect past experience with present decisions. In my current work on episodic memory, I study how a robot can revisit a specific experience to examine what it did, what it observed, and what it should check before acting again. I use latent and structured representations to explore how robots can encode and reason about those experiences.
+My vision is for robots to learn from the time they spend with people. I’m interested in robot cognition because it brings together the abilities this takes: making sense of experience, reflecting on past actions, and adapting when a new situation calls for a different response.
 
 Before starting my PhD in Barcelona, I worked on multi-agent methods for building and verifying knowledge graphs. That work informs how I think about structuring information that robots can reason about.

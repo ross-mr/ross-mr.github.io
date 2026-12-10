@@ -1,5 +1,5 @@
 Mi tesis doctoral se titula *Bridging long-term memories with proactive and explainable robot introspection*.
 
-Mi tesis estudia cómo los robots pueden usar la memoria a largo plazo para reflexionar sobre su propio comportamiento y orientar sus acciones futuras. Combino modelos latentes del mundo y conocimiento estructurado para representar la experiencia, memoria episódica para organizarla y recuperarla, y razonamiento neurosimbólico para examinarla. El aprendizaje continuo es importante porque el robot necesita seguir aprendiendo a medida que se enfrenta a situaciones nuevas.
+Mi investigación aborda la memoria como parte de la cognición robótica. Quiero entender cómo los robots pueden formar y actualizar recuerdos a partir de la experiencia, conservar lo relevante y usar lo que recuerdan al enfrentarse a situaciones nuevas. Exploro modelos latentes del mundo y conocimiento estructurado para representar la experiencia, y razonamiento neurosimbólico para razonar a partir de ella.
 
-Me interesa especialmente cómo un robot puede revisar una experiencia concreta para examinar qué hizo, qué observó y qué necesita comprobar antes de volver a actuar.
+Mi trabajo actual se centra en la memoria episódica para la introspección. Estudio cómo un robot puede revisar una experiencia concreta para examinar qué hizo, qué observó y qué necesita comprobar antes de volver a actuar.

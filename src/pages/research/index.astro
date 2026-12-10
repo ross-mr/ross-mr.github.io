@@ -17,7 +17,7 @@ const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'ro
       <div>
         <p class="eyebrow">{t(thesis.data.status, 'Tesis doctoral en curso')}</p>
         <h2 id="thesis-feature-title">{t(thesis.data.title, 'Memoria a largo plazo e introspección')}</h2>
-        <p>{t(thesis.data.summary, 'Estudio cómo la memoria episódica puede apoyar la introspección robótica: revisar acciones pasadas para decidir qué comprobar o hacer después. Uso representaciones latentes y estructuradas para explorar cómo los robots pueden codificar esas experiencias.')}</p>
+        <p>{t(thesis.data.summary, 'Estudio la memoria en robots y cómo contribuye a la cognición a lo largo del tiempo. Mi trabajo actual se centra en la memoria episódica y en cómo recordar experiencias concretas puede ayudar a los robots a reflexionar sobre sus acciones y decidir qué hacer después.')}</p>
         <div class="actions">
           <a class="button primary" href={localPath(`research/${thesis.id}/`, spanish)}>{t('Read about my PhD', 'Conocer mi investigación doctoral')}</a>
         </div>
