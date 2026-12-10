@@ -40,7 +40,11 @@ const font = fontPreview && fontOptions.has(fontPreview) ? fontPreview : 'avenir
     <header class="site-header">
       <div class="shell header-inner">
         <a class="brand" href={pathTo()} aria-label={`${data.name} home`}>MRMR</a>
-        <nav aria-label="Main navigation">
+        <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span data-menu-label>Menu</span>
+        </button>
+        <nav id="main-navigation" aria-label="Main navigation">
           {nav.map(([label, slug]) => {
             const href = pathTo(slug);
             const current = Astro.url.pathname === href ? 'page' :
@@ -60,6 +64,30 @@ const font = fontPreview && fontOptions.has(fontPreview) ? fontPreview : 'avenir
       </div>
     </footer>
     <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const menuLabel = menu?.querySelector('[data-menu-label]');
+      const header = menu?.closest('.site-header');
+      if (menu && menuLabel && header) {
+        const mobile = matchMedia('(max-width: 850px)');
+        const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+        const setOpen = (open: boolean) => {
+          menu.setAttribute('aria-expanded', String(open));
+          menuLabel.textContent = open ? 'Close' : 'Menu';
+        };
+        menu.hidden = false;
+        menu.addEventListener('click', () => setOpen(!isOpen()));
+        mobile.addEventListener('change', () => setOpen(false));
+        document.addEventListener('click', (event) => {
+          if (isOpen() && event.target instanceof Node && !header.contains(event.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && isOpen()) {
+            setOpen(false);
+            menu.focus();
+          }
+        });
+      }
+
       const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
       if (button) {
         const root = document.documentElement;
