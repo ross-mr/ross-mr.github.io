@@ -5,6 +5,7 @@ import EpisodeReview from '../../components/EpisodeReview.astro';
 import LabArt from '../../components/LabArt.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import ResourceLinks from '../../components/ResourceLinks.astro';
+import SectionIndex from '../../components/SectionIndex.astro';
 import { getResearch, pathTo } from '../../site';
 export async function getStaticPaths() {
   return (await getResearch()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -23,9 +24,10 @@ const isThesis = data.walkthrough === 'robot-memory';
         <h1>{data.title}</h1>
         <p class="thesis-lead">{data.summary}</p>
       </header>
+      <SectionIndex sections={[{ id: 'robot-memory-demo', label: 'Handover demo' }, { id: 'thesis-details', label: 'About the thesis' }]} />
       <div id="robot-memory-demo"><EpisodeReview /></div>
     </> : <PageHeading title={data.title} lead={data.summary} />}
-    <div class:list={['detail-grid', isThesis && 'thesis-details']}>
+    <div id={isThesis ? 'thesis-details' : undefined} class:list={['detail-grid', isThesis && 'thesis-details']}>
       <div class="prose">
         {isThesis && <h2>About the thesis</h2>}
         <Content />
@@ -51,7 +53,7 @@ const isThesis = data.walkthrough === 'robot-memory';
 <style>
   .thesis-page { padding-top: clamp(1.35rem, 3vw, 2.45rem); }
   .thesis-heading { margin-block: .9rem 1.15rem; }
-  .thesis-heading h1 { font-size: clamp(2.2rem, 5vw, 4.3rem); margin-block: .24rem .35rem; }
+  .thesis-heading h1 { font-size: clamp(2.8rem, 7vw, 6rem); line-height: .96; margin-block: .45rem .6rem; }
   .thesis-lead { color: var(--muted); max-width: 62ch; }
   .thesis-details { align-items: start; margin-top: clamp(1.6rem, 4vw, 3rem); padding-top: clamp(1.05rem, 2.5vw, 1.9rem); border-top: 1px solid var(--line); }
   .thesis-context { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1rem, 3vw, 2rem); }
@@ -59,7 +61,7 @@ const isThesis = data.walkthrough === 'robot-memory';
   .thesis-context ul:not(:global(.resource-links)) { list-style: none; margin: .55rem 0 0; padding: 0; display: grid; gap: .35rem; }
   .thesis-context :global(.resource-links) { margin-top: .9rem; }
   @media (max-width: 680px) {
-    .thesis-heading h1 { font-size: clamp(1.95rem, 8.5vw, 3rem); overflow-wrap: anywhere; }
+    .thesis-heading h1 { font-size: clamp(2.55rem, 10.5vw, 4rem); overflow-wrap: anywhere; }
     .thesis-context { border-inline-start: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; }
   }
   #robot-memory-demo { scroll-margin-top: .75rem; }

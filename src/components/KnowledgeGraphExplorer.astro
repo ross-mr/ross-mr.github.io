@@ -55,22 +55,21 @@ const triples = [
 </maver-walkthrough>
 
 <style>
-  .walkthrough { display: block; padding: clamp(1rem, 3.5vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
-  h2 { font-size: clamp(1.55rem, 3.5vw, 2.5rem); }
+  .walkthrough { display: block; padding-block: clamp(.85rem, 2vw, 1.4rem); border-top: 1px solid var(--line); }
+  h2 { font: 400 clamp(2rem, 4vw, 3.4rem)/1 var(--display-font); }
   h3 { font-size: 1.15rem; }
   .intro-text, .stage-summary, .walkthrough-note { color: var(--muted); }
   .intro-text { margin-top: .35rem; }
   .source { margin-block: 1rem; padding: .65rem .85rem; border-inline-start: 3px solid var(--accent); background: var(--band); }
   .source span { font-size: .79rem; color: var(--muted); }
   blockquote { margin: .1rem 0 0; font-size: 1.02rem; }
-  .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; padding: .25rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--band); margin-bottom: .85rem; }
-  .stages button { min-height: 44px; padding: .15rem; border: 1px solid transparent; border-radius: .4rem; background: transparent; color: var(--heading); font: 650 .85rem/1.2 var(--sans); cursor: pointer; }
-  .stages button[aria-pressed="true"] { border-color: var(--line); background: var(--surface); color: var(--accent); }
-  .workspace { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: .75rem; }
-  .workspace > div { border: 1px solid var(--line); border-radius: .75rem; padding: .9rem; }
+  .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; border-bottom: 1px solid var(--line); margin-bottom: .85rem; }
+  .stages button { min-height: 44px; padding: .15rem; border: 1px solid transparent; background: transparent; color: var(--heading); font: 650 .85rem/1.2 var(--sans); cursor: pointer; }
+  .stages button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); }
+  .workspace { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); }
   .stage-summary { margin: .4rem 0 .65rem; font-size: .91rem; }
   .ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-  .ledger li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .65rem; border: 1px solid var(--line); border-radius: .4rem; padding: .3rem .55rem; }
+  .ledger li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .65rem; border-bottom: 1px solid var(--line); padding-block: .4rem; }
   .triple { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; font-size: .86rem; }
   code { color: var(--accent); font-size: .8rem; }
   .verdict { color: var(--muted); font-size: .77rem; }
@@ -118,11 +117,6 @@ const triples = [
   @media (max-width: 720px) {
     .walkthrough { padding: .9rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
     .workspace { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
-    .workspace > div { border: 0; border-radius: 0; padding: 0; }
-    .stages { padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
-    .stages button { border-radius: 0; }
-    .stages button[aria-pressed="true"] { border-color: transparent; border-bottom-color: var(--accent); background: transparent; }
-    .ledger li { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; }
   }
 </style>
 

@@ -4,8 +4,12 @@ import PageHeading from '../components/PageHeading.astro';
 import { pathTo } from '../site';
 ---
 <Site title="Page not found">
-  <div class="shell interior">
+  <div class="shell interior missing-page">
     <PageHeading title="Page not found" lead="This page may have moved or been removed." />
     <a class="button primary" href={pathTo()}>Return home</a>
   </div>
 </Site>
+<style>
+  .missing-page { min-height: 55vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .missing-page :global(.page-heading) { border: 0; padding: 0; margin-bottom: 1.2rem; }
+</style>

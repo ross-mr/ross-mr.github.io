@@ -1,0 +1,81 @@
+---
+interface Props {
+  sections: { id: string; label: string }[];
+}
+const { sections } = Astro.props;
+---
+<section-index style={{ '--section-count': sections.length }}>
+  <nav aria-label="On this page">
+    {sections.map(({ id, label }, index) => <a href={`#${id}`} aria-current={index === 0 ? 'location' : undefined}>{label}</a>)}
+  </nav>
+</section-index>
+
+<style>
+  section-index {
+    display: block; position: sticky; inset-block-start: var(--header-height); z-index: 4;
+    margin-block: 0 clamp(1.15rem, 3vw, 2rem); background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  nav {
+    display: grid; grid-template-columns: repeat(var(--section-count), minmax(0, 1fr)); position: relative; max-width: 39rem;
+  }
+  nav::after {
+    content: ''; pointer-events: none; position: absolute; inset: auto auto -1px 0;
+    height: 2px; width: calc(100% / var(--section-count)); background: var(--accent);
+    transform: translateX(calc(var(--section-index, 0) * 100%)); transition: transform 280ms var(--motion-ease);
+  }
+  a {
+    display: grid; place-items: center; min-height: 48px; padding: .3rem .25rem;
+    color: var(--muted); font-weight: 620; font-size: .88rem; line-height: 1.2; text-align: center; text-decoration: none;
+  }
+  a:hover, a[aria-current] { color: var(--accent); }
+  a:focus-visible { outline-offset: -3px; }
+</style>
+
+<script>
+  class SectionIndex extends HTMLElement {
+    private frame = 0;
+    private listeners?: AbortController;
+
+    connectedCallback() {
+      this.listeners?.abort();
+      this.listeners = new AbortController();
+      const links = [...this.querySelectorAll<HTMLAnchorElement>('a')];
+      const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+      const { signal } = this.listeners;
+      let active = -1;
+      const update = () => {
+        this.frame = 0;
+        const readingLine = this.getBoundingClientRect().bottom + Math.min(115, window.innerHeight * .17);
+        let next = 0;
+        sections.forEach((section, index) => {
+          if (section && section.getBoundingClientRect().top <= readingLine) next = index;
+        });
+        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+          next = links.length - 1;
+        }
+        if (next === active) return;
+        active = next;
+        this.style.setProperty('--section-index', String(active));
+        links.forEach((link, index) => {
+          if (index === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      const queue = () => {
+        if (!this.frame) this.frame = requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', queue, { passive: true, signal });
+      window.addEventListener('resize', queue, { signal });
+      window.addEventListener('pageshow', queue, { signal });
+      queue();
+    }
+
+    disconnectedCallback() {
+      this.listeners?.abort();
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    }
+  }
+
+  customElements.define('section-index', SectionIndex);
+</script>

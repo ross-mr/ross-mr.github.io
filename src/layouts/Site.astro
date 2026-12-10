@@ -60,7 +60,11 @@ const font = fontPreview && fontOptions.has(fontPreview) ? fontPreview : 'avenir
     <main id="main"><slot /></main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a href={`mailto:${data.email}`}>Email</a>
+        <span>{data.name}</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href={pathTo('cv-contact/')}>CV &amp; Contact</a>
+          <a href={`mailto:${data.email}`}>Email</a>
+        </nav>
       </div>
     </footer>
     <script>
@@ -78,6 +82,10 @@ const font = fontPreview && fontOptions.has(fontPreview) ? fontPreview : 'avenir
         menu.addEventListener('click', () => setOpen(!isOpen()));
         mobile.addEventListener('change', () => setOpen(false));
         document.addEventListener('click', (event) => {
+          if (isOpen() && event.target instanceof Element &&
+            (!header.contains(event.target) || event.target.closest('#main-navigation a'))) setOpen(false);
+        });
+        document.addEventListener('focusin', (event) => {
           if (isOpen() && event.target instanceof Node && !header.contains(event.target)) setOpen(false);
         });
         document.addEventListener('keydown', (event) => {

@@ -17,6 +17,7 @@ const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'ro
         <p>{thesis.data.summary}</p>
         <div class="actions">
           <a class="button primary" href={pathTo(`research/${thesis.id}/`)}>Read about my PhD</a>
+          <a class="text-link demo-link" href={pathTo(`research/${thesis.id}/#robot-memory-demo`)}>Try the handover demo ↗</a>
         </div>
       </div>
       <MemoryCover />
@@ -31,9 +32,11 @@ const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'ro
     gap: clamp(1.25rem, 4vw, 3.5rem);
     align-items: center;
   }
-  .thesis-feature h2 { font-size: clamp(1.9rem, 4vw, 3.5rem); margin-block: .45rem; }
+  .thesis-feature h2 { font: 400 clamp(2.35rem, 5.2vw, 4.65rem)/.98 var(--display-font); margin-block: .45rem .7rem; }
   .thesis-feature p:not(.eyebrow) { color: var(--muted); max-width: 53ch; }
   .thesis-feature .actions { align-items: center; }
+  .demo-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .thesis-feature :global(.robot-scene) { border-radius: .55rem; }
   @media (max-width: 720px) {
     .thesis-feature { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
     .thesis-feature .actions { margin-top: .85rem; }

@@ -23,7 +23,7 @@ const papers = (await getCollection('publications', ({ data }) => !data.draft))
           <p>{data.authors.join(', ')}</p>
           <p class="muted">{data.venue}</p>
           {data.summary && <p class="publication-summary">{data.summary}</p>}
-          <span class="text-link">Read the paper overview</span>
+          <span class="text-link">Read the paper overview <span aria-hidden="true">↗</span></span>
         </div>
       </a>
     </article>)}
@@ -39,15 +39,16 @@ const papers = (await getCollection('publications', ({ data }) => !data.draft))
   .publication-entry { display: block; color: var(--ink); text-decoration: none; }
   .publication-entry:hover h2 { color: var(--accent); }
   .publication-entry:hover .text-link, .publication-entry:focus-visible .text-link { text-decoration: underline; }
-  .publication-entry.with-cover { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; gap: clamp(1.15rem, 3.8vw, 3rem); }
-  .publication-cover { min-width: 0; }
+  .publication-entry.with-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); align-items: center; gap: clamp(1.15rem, 5vw, 4rem); }
+  .publication-copy { grid-area: 1 / 1; }
+  .publication-cover { grid-area: 1 / 2; min-width: 0; overflow: hidden; border-radius: .5rem; }
   .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; color: var(--muted); font-size: .88rem; }
-  .publication h2 { font-size: clamp(1.5rem, 3vw, 2.45rem); margin-block: .35rem .55rem; }
+  .publication h2 { font: 400 clamp(2rem, 4.1vw, 3.75rem)/.98 var(--display-font); margin-block: .45rem .7rem; }
   .publication-summary { margin-block: .58rem; color: var(--muted); }
   .publication-copy .text-link { display: inline-block; margin-top: .5rem; }
   @media (max-width: 740px) {
     .publication-entry.with-cover { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
-    .publication-copy { grid-row: 1; }
-    .publication h2 { font-size: clamp(1.35rem, 5vw, 1.8rem); overflow-wrap: anywhere; }
+    .publication-cover { grid-area: 2 / 1; }
+    .publication h2 { font-size: clamp(1.9rem, 7.5vw, 2.75rem); overflow-wrap: anywhere; }
   }
 </style>

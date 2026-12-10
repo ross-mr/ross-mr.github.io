@@ -5,6 +5,7 @@ import PageHeading from '../../components/PageHeading.astro';
 import ResourceLinks from '../../components/ResourceLinks.astro';
 import BibTeX from '../../components/BibTeX.astro';
 import KnowledgeGraphExplorer from '../../components/KnowledgeGraphExplorer.astro';
+import SectionIndex from '../../components/SectionIndex.astro';
 import { pathTo } from '../../site';
 
 export async function getStaticPaths() {
@@ -15,6 +16,10 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const sections = [
+  { id: 'maver-kg-demo', label: 'Walkthrough' },
+  { id: 'paper-overview', label: 'Overview' },
+];
 ---
 <Site title={data.title} description={data.summary ?? data.title}>
   <article class="shell interior paper-page">
@@ -26,12 +31,13 @@ const { Content } = await render(entry);
       <p class="muted">{data.venue}</p>
       <ResourceLinks links={data.links} />
     </div>
+    {data.walkthrough === 'maver-kg' && <SectionIndex sections={sections} />}
     {data.walkthrough === 'maver-kg' && <section class="paper-interactions" id="maver-kg-demo" aria-label="Interactive paper walkthrough">
       <KnowledgeGraphExplorer />
     </section>}
     <div class:list={['paper-details', data.figures.length > 0 && 'detail-grid']}>
-      <div class="paper-content prose"><Content /></div>
-      {(data.figures.length > 0 || data.bibtex) && <aside class="paper-reference" aria-label="Figure and citation">
+      <div id="paper-overview" class="paper-content prose"><Content /></div>
+      {(data.figures.length > 0 || data.bibtex) && <aside id="paper-reference" class="paper-reference" aria-label="Figure and citation">
         {data.figures.map(({ src, alt, caption }) => <figure>
           <a href={pathTo(src)} aria-label={`Open full-size figure. ${alt}`}><img src={pathTo(src)} alt={alt} loading="lazy" /></a>
           <figcaption>{caption}</figcaption>
@@ -43,12 +49,14 @@ const { Content } = await render(entry);
 </Site>
 
 <style>
+  .paper-meta { margin-bottom: 1rem; }
   .paper-meta > * + * { margin-top: .35rem; }
   .paper-details { align-items: start; margin-top: clamp(1.75rem, 4vw, 3rem); }
   .paper-bibtex { margin-top: 1.5rem; }
   .paper-interactions { margin-top: clamp(1.5rem, 4vw, 2.5rem); scroll-margin-top: 1.25rem; }
-  .paper-reference { min-width: 0; }
+  .paper-reference { min-width: 0; border-inline-start: 1px solid var(--line); padding-inline-start: clamp(.85rem, 3vw, 2.25rem); }
   .paper-reference figure + figure { margin-top: 1.5rem; }
-  .paper-reference img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .paper-reference img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .45rem; }
   .paper-reference figcaption { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 680px) { .paper-reference { border-inline-start: 0; padding-inline-start: 0; } }
 </style>
