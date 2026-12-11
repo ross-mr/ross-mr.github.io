@@ -19,8 +19,8 @@ const latestFirst = [...milestones].reverse().map((milestone) => {
 });
 ---
 <ol class="career-timeline">
-  {latestFirst.map(({ title, period, summary, link }, index) => <li>
-    <details name="career-trajectory" open={index === 0}>
+  {latestFirst.map(({ title, period, summary, link }) => <li>
+    <details name="career-trajectory">
       <summary>
         <span class="milestone-period">{period}</span>
         <span class="milestone-title">{title}</span>
@@ -52,7 +52,7 @@ const latestFirst = [...milestones].reverse().map((milestone) => {
   details[open] .milestone-title { color: var(--accent); }
   summary {
     display: grid;
-    grid-template-columns: minmax(0, .35fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr) auto;
     align-items: center;
     gap: .13rem .7rem;
     min-height: 44px;
