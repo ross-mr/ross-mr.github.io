@@ -111,13 +111,14 @@ def load_previews(papers):
             identifier = entry.findtext("a:id", "", ATOM).split("/abs/")[-1]
             unversioned = re.sub(r"v\d+$", "", identifier)
             for arxiv in {identifier, unversioned}.intersection(batch):
-                papers[arxiv]["abstract"] = " ".join(entry.findtext("a:summary", "", ATOM).split())
-                papers[arxiv]["authors"] = ", ".join(
+                abstract = " ".join(entry.findtext("a:summary", "", ATOM).split())
+                authors = ", ".join(
                     author.text for author in entry.findall("a:author/a:name", ATOM) if author.text
                 )
-        missing = [arxiv for arxiv in batch if not papers[arxiv].get("abstract")]
-        if missing:
-            raise ValueError("arXiv did not return every requested abstract")
+                if abstract:
+                    papers[arxiv]["abstract"] = abstract
+                if authors:
+                    papers[arxiv]["authors"] = authors
 
 
 def main():
@@ -125,12 +126,23 @@ def main():
     if not key:
         raise ValueError("Set ALPHAXIV_API_KEY before running the sync")
     papers = select_papers(read_library(key))
-    load_previews(papers)
     target = Path(__file__).resolve().parents[1] / "src/data/alphaxiv-papers.json"
+    if target.exists():
+        for saved in json.loads(target.read_text(encoding="utf-8")):
+            if saved["arxiv"] in papers:
+                for field in ("abstract", "authors"):
+                    if saved.get(field):
+                        papers[saved["arxiv"]][field] = saved[field]
+    try:
+        load_previews(papers)
+    except (RuntimeError, ElementTree.ParseError, OSError) as error:
+        print(f"::warning::Could not refresh arXiv previews: {error}. Publishing the synced paper list.")
     temporary = target.with_suffix(".tmp")
-    temporary.write_text(json.dumps(list(papers.values()), ensure_ascii=False, indent=2) + "\n")
+    temporary.write_text(json.dumps(list(papers.values()), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(target)
     print(f"Synced {len(papers)} public papers.")
+    preview_count = sum(bool(paper.get("abstract")) for paper in papers.values())
+    print(f"Abstract previews available for {preview_count} of {len(papers)} papers.")
 
 
 if __name__ == "__main__":
