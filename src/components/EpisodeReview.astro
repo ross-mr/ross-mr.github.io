@@ -6,7 +6,7 @@ const stages = [
     label: t("Review episode", "Revisar el episodio"),
     title: t("The cup slipped after release", "La taza resbaló al soltarla"),
     phase: 'episode',
-    details: t("The robot’s log records three events in order.", "El registro del robot contiene tres eventos en orden."),
+    details: null,
     events: [t("A hand touched the cup.", "Una mano tocó la taza."), t("The robot opened its gripper.", "El robot abrió la pinza."), t("The cup slipped.", "La taza resbaló.")],
   },
   {
@@ -20,14 +20,13 @@ const stages = [
     label: t("Retry handover", "Repetir la entrega"),
     title: t("The robot checks before releasing", "El robot comprueba el agarre antes de soltar"),
     phase: 'retry',
-    details: t("Test what the robot does when it detects contact, then give it a separate grip confirmation.", "Prueba qué hace el robot al detectar el contacto y luego confirma el agarre por separado."),
+    details: null,
     events: [],
   },
 ] as const;
 ---
 <episode-review class="episode-review" data-phase="episode" aria-labelledby="episode-review-title">
   <h2 id="episode-review-title">{t("When should I let go?", "¿Cuándo debería soltar la taza?")}</h2>
-  <p class="intro-text">{t("Review a past handover, then test what the robot checks before releasing the cup again.", "Revisa una entrega anterior y comprueba qué verifica el robot antes de volver a soltar la taza.")}</p>
 
   <div class="steps" role="group" aria-label={t("Review the episode", "Revisar el episodio")} data-steps hidden>
     {stages.map(({ label, phase }, index) => <button type="button" class="button secondary" data-stage={phase} aria-pressed={index === 0}>{label}</button>)}
@@ -52,7 +51,7 @@ const stages = [
     <div class="evidence">
       {stages.map(({ title, phase, details, events }, index) => <section data-panel={phase} hidden={index !== 0}>
         <h3>{title}</h3>
-        <p class:list={[phase === 'reflection' && 'reflection']}>{details}</p>
+        {details && <p class="reflection">{details}</p>}
         {events.length > 0 && <>
           <ol class="event-log" aria-label={t("Recorded events", "Eventos registrados")}>{events.map((event) => <li data-event>{event}</li>)}</ol>
           <button type="button" class="button secondary replay" data-replay hidden>{t("Play handover", "Reproducir entrega")}</button>
@@ -68,15 +67,14 @@ const stages = [
 
   <details class="notes">
     <summary>{t("What the robot remembers", "Qué recuerda el robot")}</summary>
-    <p>{t("The episode stores the event order and the release cue that the controller logged. The robot uses that record to explain its action and identify a check it skipped. This simulation treats grip confirmation as a separate input. It leaves the cause of the slip open.", "El episodio guarda el orden de los eventos y la señal que llevó al controlador a soltar la taza. El robot revisa el registro para detectar una comprobación que omitió. En la simulación, la confirmación del agarre es una señal independiente. La causa del deslizamiento sigue siendo incierta.")}</p>
+    <p>{t("The log shows why the robot released, not why the cup slipped. This simulation treats grip confirmation as a separate input.", "El registro muestra por qué el robot abrió la pinza, no por qué resbaló la taza. En esta simulación, la confirmación del agarre es una señal independiente.")}</p>
   </details>
 </episode-review>
 
 <style>
   .episode-review { display: block; padding-block: clamp(.85rem, 2vw, 1.4rem); border-top: 1px solid var(--line); }
   h2 { font: 650 clamp(1.45rem, 3vw, 2.45rem)/1.08 var(--display-font); }
-  .intro-text { color: var(--muted); margin: .4rem 0 1.15rem; }
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; border-bottom: 1px solid var(--line); margin-bottom: .85rem; }
+  .steps { margin-top: .65rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; border-bottom: 1px solid var(--line); margin-bottom: .85rem; }
   button { cursor: pointer; }
   .steps button { border-color: transparent; border-radius: 0; padding-inline: .35rem; line-height: 1.25; text-align: center; }
   .steps button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
@@ -165,7 +163,7 @@ const stages = [
   [data-grip-ready] .scene { --hand-reach: -16%; }
   [data-phase="retry"][data-confirmed] .scene { --hand-reach: 20%; --cup-x: 138%; --jaw: 16deg; }
   [data-playing] :is(.hand, .cup, .robot-arm i) { transition: none; }
-  .evidence { min-height: 16.4rem; padding: .3rem 0 .65rem; }
+  .evidence { min-height: 12rem; padding: .3rem 0 .65rem; }
   h3 { font-size: clamp(1.15rem, 2.4vw, 1.5rem); margin-bottom: .45rem; }
   p, li { color: var(--muted); }
   .event-log { list-style: none; margin: .7rem 0; padding: 0; display: grid; gap: .22rem; }
