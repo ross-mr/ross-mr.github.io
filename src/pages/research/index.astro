@@ -24,11 +24,6 @@ const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'ro
       </div>
       <ResearchThread detailed />
     </section>}
-    {data.project && <p class="research-collaboration">
-      {t('I also collaborate on', 'También colaboro en')}{' '}
-      <a class="text-link" href={data.project.url}>{data.project.name}</a>,
-      {' '}{t('a European robotics project focused on autonomous tasks in energy and agriculture.', 'un proyecto europeo de robótica centrado en tareas autónomas en los sectores de la energía y la agricultura.')}
-    </p>}
   </div>
 </Site>
 
@@ -42,11 +37,6 @@ const thesis = (await getResearch()).find(({ data }) => data.walkthrough === 'ro
   .thesis-feature h2 { font: 650 clamp(1.8rem, 4vw, 3.25rem)/.98 var(--display-font); margin-block: .45rem .7rem; }
   .thesis-feature p:not(.eyebrow) { color: var(--muted); max-width: 53ch; }
   .thesis-feature .actions { align-items: center; }
-  .research-collaboration {
-    max-width: 65ch;
-    margin-top: clamp(1.5rem, 4vw, 3rem);
-    color: var(--muted);
-  }
   @media (max-width: 720px) {
     .thesis-feature { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
     .thesis-feature .actions { margin-top: .85rem; }
