@@ -2,10 +2,10 @@
 import { translator } from '../site';
 const t = translator(Astro.url.pathname);
 const stages = [
-  { title: t("Extract", "Extraer"), action: t("Verify candidates", "Verificar candidatos"), summary: t("“Is equipped with” maps to hasPart.", "«Is equipped with» se convierte en hasPart.") },
-  { title: t("Verify", "Verificar"), action: t("Infer a relationship", "Inferir una relación"), summary: t("The verifier checks whether each claim makes sense.", "El verificador comprueba si cada afirmación tiene sentido.") },
-  { title: t("Infer", "Inferir"), action: t("Match and update", "Comparar y actualizar"), summary: t("Inferred claims also go through verification.", "Las relaciones inferidas también pasan por el verificador.") },
-  { title: t("Update", "Actualizar"), action: t("Start over", "Volver a empezar"), summary: t("Only new, verified claims enter the graph.", "Solo se añaden relaciones nuevas y verificadas.") },
+  { title: t("Extract", "Extraer"), action: t("Verify candidates", "Verificar candidatos") },
+  { title: t("Verify", "Verificar"), action: t("Infer a relationship", "Inferir una relación") },
+  { title: t("Infer", "Inferir"), action: t("Match and update", "Comparar y actualizar") },
+  { title: t("Update", "Actualizar"), action: t("Start over", "Volver a empezar") },
 ] as const;
 const triples = [
   { relation: 'hasPart', object: 'Wheels' },
@@ -18,13 +18,12 @@ const triples = [
   <div class="source"><span>{t("Source sentence", "Frase original")}</span><blockquote>“Car is equipped with wheels.”</blockquote></div>
 
   <div class="stages" role="group" aria-label={t("Pipeline stages", "Etapas del proceso")} data-stages hidden>
-    {stages.map(({ title }, index) => <button type="button" data-stage={index} aria-pressed={index === 0}>{title}</button>)}
+    {stages.map(({ title, action }, index) => <button type="button" data-stage={index} data-action={action} aria-pressed={index === 0}>{title}</button>)}
   </div>
 
   <div class="workspace">
     <div class="candidates">
       <h3>{t("Candidate triples", "Triples candidatos")}</h3>
-      <p class="stage-summary" data-summary>{stages[0].summary}</p>
       <ul class="ledger">
         {triples.map(({ relation, object }, index) => <li data-candidate={index} hidden={index !== 0}>
           <div class="triple"><span>Car</span><code>{relation}</code><span>{object}</span></div>
@@ -35,13 +34,13 @@ const triples = [
 
     <div class="graph">
       <h3>{t("Stored graph", "Grafo almacenado")}</h3>
-      <label data-seed-control hidden><input type="checkbox" data-seed checked /> {t("Start with Car classified as Vehicle", "Empezar con Car clasificado como Vehicle")}</label>
+      <label data-seed-control hidden><input type="checkbox" data-seed checked /> {t("Include Car isA Vehicle at the start", "Incluir Car isA Vehicle al inicio")}</label>
       <div class="graph-board" role="group" aria-label={t("Relationships stored in the graph", "Relaciones almacenadas en el grafo")}>
         <span class="graph-node graph-root">Car</span>
         <div class="graph-edges">
           <div class="graph-edge" data-vehicle><code><span>isA</span></code><span class="graph-node">Vehicle</span></div>
           <div class="graph-edge" data-wheels hidden><code><span>hasPart</span></code><span class="graph-node">Wheels</span></div>
-          <p data-empty hidden>{t("Car has no stored relationships yet.", "Car todavía no tiene relaciones almacenadas.")}</p>
+          <p data-empty hidden>{t("No relationships yet.", "Todavía no hay relaciones.")}</p>
         </div>
       </div>
     </div>
@@ -51,15 +50,14 @@ const triples = [
     <button class="button primary" type="button" data-next>{stages[0].action}</button>
     <p data-status role="status"></p>
   </div>
-  <p class="walkthrough-note">{t("Illustrated example with preset triples, not a live model run.", "Ejemplo con triples predefinidos; no ejecuta el modelo.")}</p>
-  {stages.map(({ action, summary }, index) => <template data-copy={index} data-action={action}>{summary}</template>)}
+  <p class="walkthrough-note">{t("Uses preset triples.", "Usa triples predefinidos.")}</p>
 </maver-walkthrough>
 
 <style>
   .walkthrough { display: block; padding-block: clamp(.85rem, 2vw, 1.4rem); border-top: 1px solid var(--line); }
   h2 { font: 650 clamp(1.45rem, 3vw, 2.45rem)/1.08 var(--display-font); }
   h3 { font-size: 1.15rem; }
-  .stage-summary, .walkthrough-note { color: var(--muted); }
+  .walkthrough-note { color: var(--muted); }
   .source { margin-block: 1rem; padding: .65rem .85rem; border-inline-start: 3px solid var(--accent); background: var(--band); }
   .source span { font-size: .79rem; color: var(--muted); }
   blockquote { margin: .1rem 0 0; font-size: 1.02rem; }
@@ -67,7 +65,6 @@ const triples = [
   .stages button { min-height: 44px; padding: .15rem; border: 1px solid transparent; background: transparent; color: var(--heading); font: 650 .85rem/1.2 var(--sans); cursor: pointer; }
   .stages button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); }
   .workspace { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); }
-  .stage-summary { margin: .4rem 0 .65rem; font-size: .91rem; }
   .ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
   .ledger li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .65rem; border-bottom: 1px solid var(--line); padding-block: .4rem; }
   .triple { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; font-size: .86rem; }
@@ -112,7 +109,7 @@ const triples = [
   .graph-edge[data-new] .graph-node { border: 2px solid var(--accent); }
   .footer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin-top: .85rem; }
   .footer-controls button { cursor: pointer; border-radius: .4rem; }
-  .footer-controls p { font-size: .82rem; }
+  .footer-controls p { color: var(--muted); font-size: .82rem; }
   .walkthrough-note { margin-top: .7rem; font-size: .82rem; }
   @media (max-width: 720px) {
     .walkthrough { padding: .9rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
@@ -129,25 +126,23 @@ const triples = [
       const seedControl = this.querySelector<HTMLElement>('[data-seed-control]');
       const seed = this.querySelector<HTMLInputElement>('[data-seed]');
       const next = this.querySelector<HTMLButtonElement>('[data-next]');
-      const summary = this.querySelector<HTMLElement>('[data-summary]');
       const status = this.querySelector<HTMLElement>('[data-status]');
       const vehicle = this.querySelector<HTMLElement>('[data-vehicle]');
       const wheels = this.querySelector<HTMLElement>('[data-wheels]');
       const empty = this.querySelector<HTMLElement>('[data-empty]');
-      if (!stages?.hidden || !footer || !seedControl || !seed || !next || !summary || !status || !vehicle || !wheels || !empty) return;
+      if (!stages?.hidden || !footer || !seedControl || !seed || !next || !status || !vehicle || !wheels || !empty) return;
 
       let current = 0;
       const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-stage]')];
       const candidates = [...this.querySelectorAll<HTMLElement>('[data-candidate]')];
-      const copy = [...this.querySelectorAll<HTMLTemplateElement>('[data-copy]')];
       const render = (announce = true) => {
         const updated = current === 3;
         const outcomes = [
-          updated ? ['added', t("Added", "Añadido")] : current === 0 ? ['normalized', t("Normalized", "Normalizado")] : ['accepted', t("Passed verifier", "Verificación superada")],
-          ['rejected', t("Rejected by verifier", "Rechazado por el verificador")],
+          updated ? ['added', t("Added", "Añadido")] : current === 0 ? ['normalized', t("Normalized", "Normalizado")] : ['accepted', t("Verified", "Verificado")],
+          ['rejected', t("Rejected", "Rechazado")],
           updated
             ? seed.checked ? ['duplicate', t("Already stored", "Ya almacenado")] : ['added', t("Added", "Añadido")]
-            : ['accepted', t("Inferred · passed verifier", "Inferido · verificación superada")],
+            : ['accepted', t("Inferred · verified", "Inferido · verificación superada")],
         ];
         candidates.forEach((row, index) => {
           row.hidden = index > current;
@@ -160,13 +155,12 @@ const triples = [
         wheels.hidden = !updated;
         wheels.toggleAttribute('data-new', updated);
         empty.hidden = seed.checked || updated;
-        summary.textContent = copy[current].content.textContent;
-        next.textContent = copy[current].dataset.action ?? '';
+        next.textContent = buttons[current].dataset.action ?? '';
         buttons.forEach((button, index) => { button.setAttribute('aria-pressed', String(index === current)); });
         if (announce) {
           status.textContent = updated
             ? seed.checked ? t("One relationship added. One duplicate skipped.", "Se añadió una relación y se omitió un duplicado.") : t("Two relationships added.", "Se añadieron dos relaciones.")
-            : buttons[current].textContent;
+            : '';
         }
       };
       buttons.forEach((button, index) => {
