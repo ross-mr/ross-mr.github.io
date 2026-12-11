@@ -1,7 +1,7 @@
 export const spanishJourney: Record<string, [string, string, string, string?]> = {
   'Mechatronics Engineering at Universidad La Salle': [
     'Ingeniería Mecatrónica en la Universidad La Salle', 'Enero de 2019 – junio de 2023',
-    'Estudié ingeniería mecatrónica en Ciudad de México, formé parte del equipo de robótica y colaboré en el desarrollo de un prototipo de brazo robótico de bajo coste.',
+    'Me gradué en Ingeniería Mecatrónica en Ciudad de México.',
   ],
   'AI Engineering at Jönköping University': [
     'Ingeniería de IA en la Universidad de Jönköping', 'Agosto de 2023 – junio de 2025',

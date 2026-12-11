@@ -7,12 +7,12 @@ const spanish = isSpanish(Astro.url.pathname);
 const profile = await getProfile();
 const { data } = profile;
 ---
-<Site title={t("About", "Sobre mí")} description={t('How I went from building robots to studying what they remember.', 'Cómo pasé de construir robots a estudiar lo que recuerdan.')}>
+<Site title={t("About", "Sobre mí")} description={t('What draws me to robot memory.', 'Qué me interesa de la memoria en robots.')}>
   <div class="shell interior about-page">
     <div class="about-intro">
       <div id="bio" class="prose about-bio">
         <h1>{t('About', 'Sobre mí')}</h1>
-        <p>{t('I started out building robots in Mexico City. In Sweden, I worked on turning engineering documents into knowledge machines could use. Now, in Barcelona, I study what robots can learn from their own experience.', 'Empecé construyendo robots en Ciudad de México. En Suecia trabajé en convertir documentos de ingeniería en conocimiento que pudieran usar las máquinas. Ahora, en Barcelona, estudio qué pueden aprender los robots de su propia experiencia.')}</p>
+        <p>{t('A robot can repeat the same motion and get a different result. I’m interested in how remembering what happened before changes how it sees the world: what it notices, what it expects, and what it does next.', 'Un robot puede repetir el mismo movimiento y obtener un resultado distinto. Me interesa cómo recordar lo que pasó cambia su manera de ver el mundo: en qué se fija, qué espera y qué hace después.')}</p>
         <a class="text-link" href={localPath('cv-contact/', spanish)}>{t('CV & contact', 'CV y contacto')}</a>
       </div>
       <img

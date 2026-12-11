@@ -45,7 +45,7 @@ interests:
 journey:
   - title: Mechatronics Engineering at Universidad La Salle
     period: January 2019–June 2023
-    summary: I studied mechatronics engineering in Mexico City, joined the robotics team and helped develop a low-cost robotic arm prototype.
+    summary: I earned my degree in mechatronics engineering in Mexico City.
   - title: AI Engineering at Jönköping University
     period: August 2023–June 2025
     summary: I moved to Sweden for a master’s in AI Engineering, where I focused on knowledge representation and machine learning.
