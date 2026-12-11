@@ -35,7 +35,7 @@ const latestFirst = [...milestones].reverse().map((milestone) => {
 
 <style>
   .career-timeline { margin: 0; padding: 0 0 0 .4rem; list-style: none; }
-  li { border-inline-start: 1px solid var(--line); padding: 0 0 0 .8rem; position: relative; }
+  li { border-inline-start: 1px solid var(--line); position: relative; }
   li::before {
     content: '';
     width: .68rem;
@@ -46,6 +46,7 @@ const latestFirst = [...milestones].reverse().map((milestone) => {
     top: 1.05rem;
     background: var(--paper);
     border: 1px solid var(--accent);
+    pointer-events: none;
   }
   li:has(details[open])::before { background: var(--accent); }
   details { border-bottom: 1px solid var(--line); transition: border-color var(--motion-time); }
@@ -57,6 +58,7 @@ const latestFirst = [...milestones].reverse().map((milestone) => {
     gap: .13rem .7rem;
     min-height: 44px;
     padding: .48rem .6rem;
+    padding-inline-start: 1.4rem;
     color: var(--heading);
     cursor: pointer;
     list-style: none;
@@ -73,12 +75,13 @@ const latestFirst = [...milestones].reverse().map((milestone) => {
   }
   details[open] summary::after { transform: translateY(.15rem) rotate(225deg); }
   summary:hover { color: var(--accent); }
+  summary:focus-visible { outline-offset: -2px; border-radius: .2rem; }
   .milestone-period { color: var(--accent); font-size: .88rem; font-weight: 630; }
   .milestone-title { font-size: clamp(1rem, 1.8vw, 1.16rem); font-weight: 650; }
-  .milestone-detail { padding: .1rem .6rem .65rem; color: var(--muted); }
+  .milestone-detail { padding: .1rem .6rem .65rem 1.4rem; color: var(--muted); }
   .milestone-detail a { display: inline-block; margin-top: .55rem; }
   @media (max-width: 550px) {
-    summary { grid-template-columns: 1fr auto; }
+    summary { grid-template-columns: minmax(0, 1fr) auto; }
     .milestone-period { grid-column: 1 / -1; }
   }
 </style>
