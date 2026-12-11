@@ -17,11 +17,11 @@ const { data } = profile;
       </div>
       <img
         class="about-photo"
-        src={pathTo('images/miranda-presenting-420.webp')}
-        srcset={`${pathTo('images/miranda-presenting-420.webp')} 420w, ${pathTo('images/miranda-presenting-840.webp')} 840w`}
+        src={pathTo('images/miranda-presenting-crop-420.webp')}
+        srcset={`${pathTo('images/miranda-presenting-crop-420.webp')} 420w, ${pathTo('images/miranda-presenting-crop-840.webp')} 840w`}
         sizes="(max-width: 480px) 90vw, (max-width: 680px) 430px, 320px"
         width="420"
-        height="560"
+        height="439"
         alt={t(`${data.name} presenting a knowledge graph beside a projection screen`, `${data.name} presenta un grafo de conocimiento junto a una pantalla de proyección`)}
       />
     </div>
@@ -39,9 +39,9 @@ const { data } = profile;
   }
   .about-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, 20rem));
+    grid-template-columns: minmax(0, 24rem) minmax(0, min(42%, 20rem));
     align-items: center;
-    gap: clamp(.85rem, 3vw, 2rem);
+    gap: 1.15rem;
   }
   .about-photo {
     display: block;
@@ -49,10 +49,9 @@ const { data } = profile;
     height: auto;
     aspect-ratio: 5 / 3;
     object-fit: cover;
-    object-position: center 47%;
+    object-position: center 27%;
     border-radius: .5rem;
   }
-  .about-bio { max-width: 54ch; }
   .about-timeline { margin-top: clamp(1rem, 3vw, 2rem); }
   .about-timeline .section-head { margin-bottom: .45rem; }
   h1 { font-size: clamp(2.5rem, 7vw, 5rem); margin-bottom: .6rem; }
@@ -62,7 +61,6 @@ const { data } = profile;
     .about-photo {
       max-width: 430px;
       aspect-ratio: 11 / 5;
-      object-position: center 46%;
     }
   }
 </style>
