@@ -59,6 +59,11 @@ const { data } = profile;
     line-height: 1.55;
   }
   .about-bio .text-link { display: inline-block; margin-top: .65rem; }
+  @media (min-width: 901px) {
+    .shell.about-page {
+      width: calc(100% - 2 * clamp(2rem, 3vw, 4rem));
+    }
+  }
   @media (max-width: 680px) {
     .about-intro { grid-template-columns: minmax(0, 1fr); }
   }
